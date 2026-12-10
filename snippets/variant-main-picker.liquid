@@ -152,6 +152,9 @@
                   <span class="variant-option__numbered-caption" aria-hidden="true">
                     {{- product_option_value.name | escape -}}
                   </span>
+                  <span class="variant-option__numbered-chip" aria-hidden="true">
+                    {{- product_option_value.name | escape -}}
+                  </span>
                 {% else %}
                   {% if product_option_value.available == true %}
                     <span
@@ -390,8 +393,11 @@
     object-fit: cover;
   }
 
-  /* Caption is the shade's real name on one line; the swatch column widens to fit it */
+  /* Caption is the shade's real name on one line, cut with an ellipsis at the swatch column width */
   .variant-option__numbered-caption {
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-size: var(--font-size--xs);
     font-weight: 500;
     line-height: 1.25;
@@ -431,8 +437,37 @@
     );
   }
 
+  /* Full shade name in a chip above the swatch on hover / keyboard focus */
+  .variant-option__numbered-chip {
+    position: absolute;
+    inset-block-end: calc(100% + 8px);
+    /* Physical left: centring with translate(-50%) is direction-independent */
+    left: 50%;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    font-size: var(--font-size--xs);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity var(--animation-speed) var(--animation-easing),
+      transform var(--animation-speed) var(--animation-easing);
+  }
+
+  .variant-option__numbered:hover .variant-option__numbered-chip,
+  .variant-option__numbered:has(:focus-visible) .variant-option__numbered-chip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .variant-option__numbered-swatch {
+    .variant-option__numbered-swatch,
+    .variant-option__numbered-chip {
       transition: none;
     }
 
