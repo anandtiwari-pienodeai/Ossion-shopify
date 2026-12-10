@@ -390,14 +390,13 @@
     object-fit: cover;
   }
 
-  /* Caption is the shade's real name, so it wraps within the swatch column */
+  /* Caption is the shade's real name on one line; the swatch column widens to fit it */
   .variant-option__numbered-caption {
-    max-width: 72px;
     font-size: var(--font-size--xs);
     font-weight: 500;
     line-height: 1.25;
     text-align: center;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
   }
 
