@@ -11,6 +11,7 @@
   "sections": {
     "about_hero": {
       "type": "ossian-about-banner",
+      "name": "Ossion About Banner",
       "settings": {
         "overlay": 55,
         "min_height": 460,
@@ -19,7 +20,7 @@
         "card_style": "full",
         "features_layout": "side",
         "eyebrow": "About Ossion",
-        "heading": "Professional|[Care for] Real|People",
+        "heading": "SCIENCE BACKED |[Hair & Skin Care]",
         "heading_as_h1": true,
         "text": "<p>Salon-inspired hair and skin care, crafted with science, innovation and a passion for self-care.</p>",
         "button_label": "Our Range",
@@ -37,8 +38,8 @@
         "image_ratio_mobile": "4 / 3",
         "background": "#f2f6fc",
         "eyebrow": "about us",
-        "heading": "Professional Roots. Personalised for You.",
-        "text": "<p>The ocean is a symbol of balance, adaptability, and strength, constantly moving yet always in harmony. It renews with every tide and transforms the world around it protecting what lies within.<br/><br/>At Ossion Professional, we bring the same philosophy to beauty. Like the ocean,<br/>our complete range of solutions are designed to flow seamlessly with individuality, respecting the uniqueness of every person.&nbsp;<br/><br/>They adapt to diverse needs, delivering consistent results while safeguarding the natural health of hair and skin.</p>",
+        "heading": "PROFESSIONAL ROOTS PERSONALISED FOR YOU",
+        "text": "<p>The ocean is a symbol of balance, adaptability, and strength, constantly moving yet always in harmony.</p><p>It renews with every tide and transforms the world around it protecting what lies within.<br/><br/>At Ossion Professional, we bring the same philosophy to beauty. Like the ocean, our complete range of solutions are designed to flow seamlessly with individuality, respecting the uniqueness of every person.&nbsp;<br/><br/>They adapt to diverse needs, delivering consistent results while safeguarding the natural health of hair and skin.</p>",
         "button_label": "Explore Products",
         "button_link": "shopify://collections/all",
         "anchor_id": "our-story"
@@ -97,28 +98,28 @@
           "type": "feature",
           "settings": {
             "icon": "molecule",
-            "title": "High Performance Formulations"
+            "title": "Science-Led Care"
           }
         },
         "sci_safe": {
           "type": "feature",
           "settings": {
             "icon": "shield",
-            "title": "Safe & Dermatologically Considered Ingredients"
+            "title": "Professional Quality"
           }
         },
         "sci_grade": {
           "type": "feature",
           "settings": {
             "icon": "badge",
-            "title": "Professional Grade Quality"
+            "title": "Thoughtful Ingredients"
           }
         },
         "sci_results": {
           "type": "feature",
           "settings": {
             "icon": "sparkle",
-            "title": "Visible & Long-Lasting Results"
+            "title": "Made for You"
           }
         }
       },
@@ -129,16 +130,17 @@
         "sci_results"
       ],
       "settings": {
+        "image": "shopify://shop_images/Untitled-2_43c6fc88-51b7-41ca-9e7c-6d35a2242d65.png",
         "overlay": 55,
         "min_height": 460,
         "min_height_mobile": 960,
         "color_theme": "dark",
         "card_style": "full",
         "features_layout": "side",
-        "eyebrow": "The Ossion Science",
-        "heading": "Advanced|[Formulas.]|[Visible Results.]",
+        "eyebrow": "Science Behind Beautiful Hair & Skin",
+        "heading": "Care You Can Trust",
         "heading_as_h1": false,
-        "text": "<p>We combine modern science with carefully selected ingredients to create safe, effective and professional grade solutions for hair and skin care.</p>",
+        "text": "<p>At Ossion, we combine professional expertise, modern science and carefully selected ingredients to create effective hair and skin care solutions designed for real people and real results.<br/><br/></p>",
         "button_label": "Discover Our Science",
         "button_link": "/pages/ossion-science",
         "button_style": "solid"
@@ -247,8 +249,8 @@
         "image_ratio_mobile": "4 / 3",
         "background": "#f2f6fc",
         "eyebrow": "Why Choose Ossion",
-        "heading": "Science That Cares for Your Hair",
-        "text": "<p>We combine marine-based actives with advanced hair science to create professional formulas designed for effective, visible hair care.</p>",
+        "heading": "SCIENCE THAT CARES FOR YOUR HAIR",
+        "text": "<p>We combine marine-based actives with advanced hair science to createprofessional formulas designed for effective, visible hair care.</p>",
         "button_label": "",
         "button_link": "",
         "anchor_id": ""
@@ -265,9 +267,9 @@
         "card_style": "full",
         "features_layout": "side",
         "eyebrow": "Our Promise",
-        "heading": "Where Marine Science Meets Hair Care",
+        "heading": "WHERE MARINE SCIENCE MEETS HAIR CARE",
         "heading_as_h1": false,
-        "text": "<p>Advanced marine-based actives and thoughtful formulations come together to deliverprofessional care designed for healthier-looking, more beautiful hair.<br/><br/><br/><br/></p>",
+        "text": "<p>Advanced marine-based actives and thoughtful formulations come together to deliver professional care designed for healthier-looking, more beautiful hair.<br/><br/><br/><br/></p>",
         "button_label": "Shop Now",
         "button_link": "shopify://collections/all",
         "button_style": "solid"

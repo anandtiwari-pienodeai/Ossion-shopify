@@ -1,7 +1,7 @@
 {%- comment -%}
   Ossion Brand Pillars — an image panel on the left (separate desktop / mobile images),
-  a scrollable row of numbered pillar
-  cards on the right with prev/next buttons and a progress bar.
+  a row of pillar cards on the right. On desktop the cards share the row (no scrolling);
+  below 990px they swipe, with prev/next buttons and a progress bar.
   Every image is set in the theme editor.
 {%- endcomment -%}
 
@@ -72,7 +72,6 @@
             {%- liquid
               assign b = block.settings
               assign opacity = b.overlay_opacity | default: 70 | divided_by: 100.0
-              assign card_index = forloop.index | prepend: '0' | slice: -2, 2
             -%}
             <a
               href="{{ b.button_link | default: '#' }}"
@@ -89,13 +88,12 @@
                     alt: '',
                     loading: 'lazy',
                     widths: '400, 600, 800',
-                    sizes: '(min-width: 990px) 320px, 78vw'
+                    sizes: '(min-width: 990px) 20vw, 78vw'
                 }}
               {%- endif -%}
               <span class="pillar-card__shade" aria-hidden="true"></span>
 
               <span class="pillar-card__top">
-                <span class="pillar-card__index">{{ card_index }}</span>
                 {%- if b.label != blank -%}
                   <span class="pillar-card__label">{{ b.label }}</span>
                 {%- endif -%}
@@ -318,25 +316,7 @@
     padding: clamp(22px, 2vw, 30px) clamp(20px, 2vw, 30px) 0;
   }
 
-  .pillar-card__index {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-  }
-
-  .pillar-card__index::after {
-    content: '';
-    width: 38px;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.85;
-  }
-
   .pillar-card__label {
-    margin-top: 14px;
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.26em;
@@ -461,6 +441,24 @@
     border-radius: 4px;
     background: #1f5fe0;
     transition: left 0.15s linear, width 0.2s;
+  }
+
+  /* ---------- Desktop: every card fits the row, so there is nothing to scroll ---------- */
+  @media (min-width: 990px) {
+    .bpillars__track {
+      overflow: hidden;
+      scroll-snap-type: none;
+    }
+
+    .pillar-card {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .bpillars__edge-next,
+    .bpillars__controls {
+      display: none;
+    }
   }
 
   /* ---------- Tablet / mobile: stack ---------- */

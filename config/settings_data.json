@@ -9,15 +9,12 @@
  */
 {
   "current": {
-    "salon_enquiry_whatsapp": "918178506575",
-    "empty_cart_collection": "best-seller-care-products",
-    "empty_cart_button_link": "/collections/best-seller-care-products",
     "logo": "shopify://shop_images/OSSION_PROFESSIONAL.png",
     "logo_height": 36,
     "logo_height_mobile": 28,
-    "type_body_font": "catamaran_n4",
+    "type_body_font": "assistant_n4",
     "type_subheading_font": "catamaran_n4",
-    "type_heading_font": "catamaran_n4",
+    "type_heading_font": "assistant_n4",
     "type_accent_font": "catamaran_n4",
     "type_size_paragraph": "16",
     "type_line_height_paragraph": "body-loose",
@@ -63,6 +60,8 @@
     "auto_open_cart_drawer": true,
     "show_cart_note": false,
     "show_add_discount_code": true,
+    "empty_cart_button_link": "/collections/best-seller-care-products",
+    "empty_cart_collection": "best-seller-care-products",
     "drawer_drop_shadow": true,
     "icon_stroke": "default",
     "input_border_width": 1,
@@ -72,6 +71,7 @@
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
     "currency_code_enabled_cart_items": false,
+    "salon_enquiry_whatsapp": "918178506575",
     "product_corner_radius": 0,
     "card_corner_radius": 4,
     "show_variant_image": false,
@@ -81,6 +81,14 @@
     "variant_button_border_width": 1,
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
+    "sections": {
+      "password-footer": {
+        "type": "password-footer",
+        "settings": {
+          "color_scheme": ""
+        }
+      }
+    },
     "content_for_index": [],
     "color_schemes": {
       "scheme-1": {

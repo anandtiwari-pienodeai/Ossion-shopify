@@ -74,7 +74,7 @@
       "type": "ossian-transformation-banner",
       "settings": {
         "image": "shopify://shop_images/sciecne_banner_b071998f-388f-44d4-8bb5-c0255e783114.png",
-        "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-12_at_22.00.04.jpg",
+        "image_mobile": "shopify://shop_images/science_Mobile_size.png",
         "alt": "Salon Choice — Real Transformations. Professional care, real results.",
         "link": "shopify://collections/hair-care"
       }
@@ -110,6 +110,7 @@
         "hero_salon"
       ],
       "disabled": true,
+      "name": "Ossion About Banner",
       "settings": {
         "image": "shopify://shop_images/Hydration_Science_by_the_Sea.png",
         "overlay": 55,
@@ -135,7 +136,7 @@
           "settings": {
             "image": "shopify://shop_images/Sunlit_Golden_Kelp_Forest.png",
             "icon": "waves",
-            "title": "Marine-Based Nourishing Technology",
+            "title": "MARINE-BASED NOURISHING TECHNOLOGY",
             "text": "Inspired by the power of the ocean, our marine-derived ingredients help nourish and condition the hair, leaving it softer, healthier-looking and beautifully hydrated."
           }
         },
@@ -144,7 +145,7 @@
           "settings": {
             "image": "shopify://shop_images/Microscopic_Blue-Wrapped_Hair_Strand.png",
             "icon": "molecule",
-            "title": "Fibre Plex Complex",
+            "title": "FIBRE PLEX COMPLEX",
             "text": "Helps care for the hair fibre during chemical treatments, supporting stronger-looking hair and helping reduce the appearance of breakage."
           }
         },
@@ -153,7 +154,7 @@
           "settings": {
             "image": "shopify://shop_images/waterdrops-background.jpg",
             "icon": "waves",
-            "title": "Silk Amino Acids",
+            "title": "SILK AMINO ACIDS",
             "text": "Works deep within the hair to help restore softness, smoothness and shine, leaving every strand feeling beautifully conditioned."
           }
         },
@@ -162,8 +163,17 @@
           "settings": {
             "image": "shopify://shop_images/2.svg",
             "icon": "sparkle",
-            "title": "Anti-Yellow Technology",
+            "title": "ANTI-YELLOW TECHNOLOGY",
             "text": "Helps balance unwanted yellow tones in blonde and lightened hair, for a cleaner, brighter and more polished finish."
+          }
+        },
+        "card_GeJBqB": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "icon": "waves",
+            "title": "Marine-Based Nourishing Technology",
+            "text": "Powered by ocean-derived actives to deeply nourish, hydrate and strengthen hair from within."
           }
         }
       },
@@ -171,11 +181,13 @@
         "card_marine",
         "card_plex",
         "card_silk",
-        "card_yellow"
+        "card_yellow",
+        "card_GeJBqB"
       ],
+      "name": "Ossion Science Cards",
       "settings": {
         "eyebrow": "Our Technology",
-        "heading": "Science That Works With Your Hair",
+        "heading": "SCIENCE THAT WORKS WITH YOUR HAIR",
         "text": "Advanced formulas designed with carefully selected ingredients to care for your hair from root to tip — helping improve strength, softness, smoothness and shine.",
         "background": "#ffffff"
       }
@@ -213,9 +225,10 @@
         "step_fiber",
         "step_results"
       ],
+      "name": "Ossion Science Steps",
       "settings": {
         "eyebrow": "The Science Behind The Results",
-        "heading": "How Our Technology Works",
+        "heading": "HOW OUR TECHNOLOGY WORKS",
         "text": "Advanced technology meets professional hair care — designed to protect, strengthen and transform hair from within.",
         "background": "#f4f8fe"
       }
@@ -250,6 +263,7 @@
         "marine_scalp",
         "marine_strong"
       ],
+      "name": "Ossion About Banner",
       "settings": {
         "overlay": 55,
         "min_height": 440,
@@ -258,7 +272,7 @@
         "card_style": "full",
         "features_layout": "below",
         "eyebrow": "Nature Meets Innovation",
-        "heading": "The Power|of Marine Actives",
+        "heading": "THE POWER OF MARINE ACTIVES",
         "heading_as_h1": false,
         "text": "<p>Rich in essential minerals, antioxidants and nutrients, marine actives help nourish the scalp, strengthen hair and enhance overall hair vitality.</p>",
         "button_label": "",
@@ -295,7 +309,7 @@
           "type": "result",
           "settings": {
             "before_image": "shopify://shop_images/skin_care_bf_1.png",
-            "after_image": "shopify://shop_images/skin_care_af_1_71d59f49-5b22-4ebc-b791-c0fb4f956a1c.png",
+            "after_image": "shopify://shop_images/skin_care_af_1.png",
             "before_label": "Before",
             "after_label": "After",
             "title": "Healthier Look",
@@ -308,9 +322,10 @@
         "result_colour",
         "result_smooth"
       ],
+      "name": "Ossion Science Results",
       "settings": {
         "eyebrow": "Real Transformations",
-        "heading": "Visible Results. Healthier Hair.",
+        "heading": "VISIBLE RESULTS. HEALTHIER HAIR.",
         "text": "Advanced science for stronger, smoother and more vibrant hair.",
         "background": "#ffffff"
       }
@@ -318,6 +333,7 @@
     "science_cta": {
       "type": "ossian-about-banner",
       "disabled": true,
+      "name": "Ossion About Banner",
       "settings": {
         "image": "shopify://shop_images/image_208_1.png",
         "overlay": 55,

@@ -41,7 +41,7 @@
           "settings": {
             "icon": "mail",
             "title": "Email",
-            "value": "<p>support@ossion.com</p>",
+            "value": "<p><a href=\"mailto:ossionindia@gmail.com\">ossionindia@gmail.com</a></p>",
             "link": "mailto:support@ossion.com",
             "note": "We typically reply within 24 hours."
           }
@@ -51,7 +51,7 @@
           "settings": {
             "icon": "phone",
             "title": "Call Us",
-            "value": "<p>+91 98765 43210</p>",
+            "value": "<p>+91 7683078622</p>",
             "link": "tel:+919876543210",
             "note": "Mon – Sat, 10:00 AM – 6:00 PM (IST)"
           }
@@ -61,7 +61,8 @@
           "settings": {
             "icon": "pin",
             "title": "Our Office",
-            "value": "<p>Plot No. 123, Sector 44<br>Gurugram, Haryana 122003<br>India</p>",
+            "value": "<p><strong>Delhi:</strong> 807, Gopal Heights, Netaji Subhash Place, Pitampura, New Delhi 110034</p><p><strong>Mumbai:</strong> 1607, Lotus Link Square, D N Nagar, New Link Road, Andheri (W), Mumbai 400053</p>",
+            "link": "",
             "note": ""
           }
         },
@@ -71,6 +72,7 @@
             "icon": "chat",
             "title": "Live Chat",
             "value": "<p>Chat with us on our website</p>",
+            "link": "",
             "note": "Mon – Sat, 10:00 AM – 6:00 PM (IST)"
           }
         }
@@ -84,7 +86,24 @@
         "method_office",
         "method_chat"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Get in touch",
+        "heading": "We’re here",
+        "heading_accent": "to help",
+        "body": "Have a question about our products, your order, or anything else? Our team is always happy to assist you.",
+        "form_heading": "Send us a message",
+        "form_text": "Fill in the details below and we’ll get back to you as soon as possible.",
+        "subjects": "Product enquiry\nOrder & delivery\nReturns & refunds\nSalon partnership\nOther",
+        "ways_heading": "Other ways to reach us",
+        "ways_text": "Prefer a different way? Connect with us here.",
+        "map_query": "Sector 44, Gurugram, Haryana 122003",
+        "map_zoom": 14,
+        "directions_url": "",
+        "location_eyebrow": "Visit us",
+        "location_heading": "Our Location",
+        "location_text": "We’d love to hear from you or meet you in person. Drop by our office during business hours.",
+        "location_button": "Get Directions"
+      }
     }
   },
   "order": [

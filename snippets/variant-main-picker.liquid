@@ -48,7 +48,7 @@
             endif
           endif
 
-          # Ossion: color options can render as square swatches captioned "Col no: 01"
+          # Ossion: color options can render as square swatches captioned with the shade name
           assign option_name_lc = product_option.name | downcase | strip
           if block_settings.color_option_style == 'numbered_swatches' and product_option.values.size > 1
             if option_name_lc == 'color' or option_name_lc == 'colour' or option_name_lc == 'shade'
@@ -139,22 +139,7 @@
                     mode: 'unscaled'
                   %}
                 {% elsif variant_style == 'numbered' %}
-                  {%- liquid
-                    # Caption shows the shade code that starts the value name ("4.35 Mahogany
-                    # Golden Brown" → 4.35, "HL9000 …" → HL9000), so it survives reordering.
-                    # Names without a leading code fall back to the position (01, 02, …).
-                    assign shade_code = product_option_value.name | strip | split: ' ' | first
-                    assign shade_code_digits = shade_code | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
-                    if shade_code != blank and shade_code_digits.size < shade_code.size
-                      assign swatch_number = shade_code
-                    else
-                      assign swatch_number = forloop.index
-                      if swatch_number < 10
-                        assign swatch_number = '0' | append: swatch_number
-                      endif
-                    endif
-                    assign swatch_image = product_option_value.swatch.image
-                  -%}
+                  {%- assign swatch_image = product_option_value.swatch.image -%}
                   <span
                     class="variant-option__numbered-swatch"
                     style="--numbered-swatch-color: {{ product_option_value.swatch.color | default: 'var(--color-variant-background)' }};"
@@ -165,7 +150,7 @@
                     {%- endif -%}
                   </span>
                   <span class="variant-option__numbered-caption" aria-hidden="true">
-                    {{- 'products.product.color_number' | t: number: swatch_number -}}
+                    {{- product_option_value.name | escape -}}
                   </span>
                 {% else %}
                   {% if product_option_value.available == true %}
@@ -349,7 +334,7 @@
     justify-content: right;
   }
 
-  /* Numbered colour swatches ("Col no: 01"), enabled by the variant picker's colour option style */
+  /* Colour swatches captioned with the shade name, enabled by the variant picker's colour option style */
   .variant-option--numbered {
     display: flex;
     flex-wrap: wrap;
@@ -405,11 +390,15 @@
     object-fit: cover;
   }
 
+  /* Caption is the shade's real name, so it wraps within the swatch column */
   .variant-option__numbered-caption {
+    max-width: 72px;
     font-size: var(--font-size--xs);
     font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
     color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
-    white-space: nowrap;
   }
 
   .variant-option__numbered:hover .variant-option__numbered-swatch {
