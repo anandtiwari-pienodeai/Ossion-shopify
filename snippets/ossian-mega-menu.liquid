@@ -6,7 +6,7 @@
     2. "Salon Rituals" (heading editable per menu): the first products of the hovered child's collection (or the
        parent's collection when the child isn't a collection link), plus the child's
        own sub-links when it has any. A product with a Color/Colour/Shade option is
-       listed as one row per shade, each linking to that shade's variant. The line under
+       one product row followed by a grid of shade swatches, each linking to that shade's variant. The line under
        a product name shows its size: the custom.size product metafield, else
        custom.tagline / custom.subtitle, else its Size/Volume/Weight option values.
        The description is never used.
@@ -108,7 +108,7 @@
                   endfor
                 endif
 
-                # Colour products (e.g. Chromatic Dream) list one row per shade instead of one product row
+                # Colour products (e.g. Chromatic Dream) show one row plus a swatch grid of their shades
                 assign shade_option = null
                 for option in product.options_with_values
                   assign option_name_lc = option.name | downcase | strip
@@ -121,28 +121,59 @@
                 endfor
               -%}
               {%- if shade_option -%}
-                {%- for shade in shade_option.values -%}
-                  {%- liquid
-                    assign shade_url = shade.variant.url | default: product.url
-                    assign shade_image = shade.variant.featured_image | default: shade.swatch.image | default: product.featured_image
-                  -%}
-                  <li>
-                    <a href="{{ shade_url }}" class="ossian-mega__product">
-                      <span class="ossian-mega__product-media">
-                        {%- if shade_image != blank -%}
-                          {{ shade_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: '', widths: '90, 180, 270', sizes: '116px' }}
-                        {%- endif -%}
-                      </span>
-                      <span class="ossian-mega__product-info">
-                        <span class="ossian-mega__product-title">{{ shade.name | escape }}</span>
-                        <span class="ossian-mega__product-sub">{{ product.title }}</span>
-                      </span>
-                      <span class="ossian-mega__product-arrow" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                      </span>
-                    </a>
-                  </li>
-                {%- endfor -%}
+                {%- liquid
+                  assign selected_shade = shade_option.selected_value | default: shade_option.values.first
+                  assign shade_group_id = 'OssianMegaShades-' | append: menu_id | append: '-' | append: forloop.parentloop.index | append: '-' | append: product.id
+                -%}
+                <li class="ossian-mega__shade-product">
+                  <a href="{{ product.url }}" class="ossian-mega__product">
+                    <span class="ossian-mega__product-media">
+                      {%- if product.featured_image != blank -%}
+                        {{ product.featured_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: product.title, widths: '90, 180, 270', sizes: '116px' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="ossian-mega__product-info">
+                      <span class="ossian-mega__product-title">{{ product.title }}</span>
+                      {%- if subtitle != blank -%}
+                        <span class="ossian-mega__product-sub">{{ subtitle }}</span>
+                      {%- endif -%}
+                    </span>
+                    <span class="ossian-mega__product-arrow" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+
+                  {%- # One swatch per shade, each linking to that shade's variant. Hovering one shows its name in the label. -%}
+                  <div class="ossian-mega__shades" data-mega-shades>
+                    <p class="ossian-mega__shades-label" id="{{ shade_group_id }}">
+                      <span class="ossian-mega__shades-option">{{ shade_option.name | escape }}</span>
+                      <span data-mega-shade-current data-default="{{ selected_shade.name | escape }}">{{ selected_shade.name | escape }}</span>
+                    </p>
+                    <ul class="ossian-mega__shade-grid" role="list" aria-labelledby="{{ shade_group_id }}">
+                      {%- for shade in shade_option.values -%}
+                        {%- liquid
+                          assign shade_url = shade.variant.url | default: product.url
+                          assign shade_image = shade.swatch.image | default: shade.variant.featured_image
+                        -%}
+                        <li>
+                          <a
+                            href="{{ shade_url }}"
+                            class="ossian-mega__shade{% if shade.name == selected_shade.name %} is-selected{% endif %}"
+                            data-mega-shade="{{ shade.name | escape }}"
+                            title="{{ shade.name | escape }}"
+                          >
+                            <span class="ossian-mega__shade-media"{% if shade_image == blank and shade.swatch.color %} style="background-color: {{ shade.swatch.color }};"{% endif %}>
+                              {%- if shade_image != blank -%}
+                                {{ shade_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', widths: '40, 80', sizes: '36px' }}
+                              {%- endif -%}
+                            </span>
+                            <span class="ossian-mega__shade-name">{{ shade.name | escape }}</span>
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </li>
                 {%- continue -%}
               {%- endif -%}
               <li>
