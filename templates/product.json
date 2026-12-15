@@ -609,6 +609,16 @@
         "hair_product_types": "Shampoo, Conditioner, Hair Mask, Hair Spa, Hair Color, Blonder, Developer, Nano Silk"
       }
     },
+    "ossian_marine_banner_p6Ctht": {
+      "type": "ossian-marine-banner",
+      "settings": {
+        "powered_by_label": "POWERED BY",
+        "brand_name": "MARINE TECHNOLOGY",
+        "description": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
+        "cta_label": "Explore Our Science",
+        "cta_url": "shopify://pages/ossion-science"
+      }
+    },
     "ossian_pdp_reviews": {
       "type": "ossian-pdp-reviews",
       "blocks": {
@@ -912,6 +922,7 @@
     },
     "ossian_marine_banner_pdp": {
       "type": "ossian-marine-banner",
+      "disabled": true,
       "settings": {
         "powered_by_label": "POWERED BY",
         "brand_name": "MARINE TECHNOLOGY",
@@ -1104,6 +1115,7 @@
     "main",
     "ossian_pdp_tabs",
     "ossian_trust_ticker_c6cjNm",
+    "ossian_marine_banner_p6Ctht",
     "ossian_pdp_reviews",
     "ossian_pdp_benefits",
     "ossian_instagram_VgRpe7",
