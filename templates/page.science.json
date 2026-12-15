@@ -186,9 +186,9 @@
       ],
       "name": "Ossion Science Cards",
       "settings": {
-        "eyebrow": "Our Technology",
-        "heading": "SCIENCE THAT WORKS WITH YOUR HAIR",
-        "text": "Advanced formulas designed with carefully selected ingredients to care for your hair from root to tip — helping improve strength, softness, smoothness and shine.",
+        "eyebrow": "The problem we are solving",
+        "heading": "Why conventional hair care is structurally limited",
+        "text": "The hair shaft is made of keratin, a coiled protein structure with three layers: the medulla (core), cortex (body), and cuticle (outer shell). When you process hair with colour, bleach, heat, or alkaline chemicals, you break disulfide bonds in the cortex. The cuticle lifts. Moisture escapes. Tensile strength drops.\nMost repair products address this with silicones and film-forming polymers. They coat the cuticle from the outside, which reduces friction and adds shine. That's why your hair feels better after using them — but the cortex is still damaged. The effect disappears when you wash.\nMarine bioactives work differently because they're structurally compatible with keratin in a way synthetic compounds aren't. The marine environment is high in the same amino acids that make up human hair: cysteine, glycine, and hydroxyproline. Compounds that thrive in that environment have evolved mechanisms to protect, cross-link, and rebuild protein structures under stress. That's the biological basis for why they work in hair care — and why the results persist.",
         "background": "#ffffff"
       }
     },
