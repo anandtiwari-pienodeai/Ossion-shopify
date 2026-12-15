@@ -85,24 +85,6 @@
         </div>
 
         <div class="salon-enquiry__field">
-          <label for="SalonEnquiry-gst">{{ 'salon_enquiry.fields.gst_number' | t }} <span aria-hidden="true">*</span></label>
-          <input
-            id="SalonEnquiry-gst"
-            name="gst_number"
-            type="text"
-            inputmode="text"
-            autocapitalize="characters"
-            autocomplete="off"
-            spellcheck="false"
-            maxlength="15"
-            required
-            aria-describedby="SalonEnquiry-gst-hint SalonEnquiry-gst-error"
-          >
-          <p class="salon-enquiry__hint" id="SalonEnquiry-gst-hint">{{ 'salon_enquiry.fields.gst_hint' | t }}</p>
-          <p class="salon-enquiry__error" id="SalonEnquiry-gst-error" hidden></p>
-        </div>
-
-        <div class="salon-enquiry__field">
           <label for="SalonEnquiry-phone">{{ 'salon_enquiry.fields.contact_number' | t }} <span aria-hidden="true">*</span></label>
           <div class="salon-enquiry__phone">
             <span class="salon-enquiry__phone-prefix" aria-hidden="true">+91</span>
@@ -156,7 +138,6 @@
         "salonDetails": {{ 'salon_enquiry.message.salon_details' | t | json }},
         "salonName": {{ 'salon_enquiry.fields.salon_name' | t | json }},
         "ownerName": {{ 'salon_enquiry.fields.owner_name' | t | json }},
-        "gstNumber": {{ 'salon_enquiry.fields.gst_number' | t | json }},
         "contactNumber": {{ 'salon_enquiry.fields.contact_number' | t | json }},
         "productDetails": {{ 'salon_enquiry.message.product_details' | t | json }},
         "productName": {{ 'salon_enquiry.message.product_name' | t | json }},
@@ -168,7 +149,6 @@
         "thanks": {{ 'salon_enquiry.message.thanks' | t | json }},
         "errors": {
           "required": {{ 'salon_enquiry.errors.required' | t | json }},
-          "gst": {{ 'salon_enquiry.errors.gst' | t | json }},
           "phone": {{ 'salon_enquiry.errors.phone' | t | json }},
           "summary": {{ 'salon_enquiry.errors.summary' | t | json }},
           "notConfigured": {{ 'salon_enquiry.errors.not_configured' | t | json }}
@@ -461,11 +441,6 @@
     border-color: var(--salon-enquiry-accent);
     outline: none;
     box-shadow: 0 0 0 3px rgb(30 58 95 / 0.15);
-  }
-
-  .salon-enquiry__field input[name='gst_number'] {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
 
   .salon-enquiry__field input::placeholder {

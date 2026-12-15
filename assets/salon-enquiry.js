@@ -34,27 +34,6 @@ import { ThemeEvents } from '@theme/events';
  * @property {string} image
  */
 
-const GSTIN_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-// 2-digit state code (01–38, 97 other territory, 99 centre), PAN (5 letters, 4 digits, 1 letter),
-// entity number, the fixed "Z", then the check character.
-const GSTIN_PATTERN = /^(0[1-9]|[12][0-9]|3[0-8]|97|99)[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
-
-/**
- * Validates an Indian GSTIN: format plus its mod-36 check character.
- * @param {string} value - Uppercased GSTIN without spaces
- * @returns {boolean}
- */
-export function isValidGstin(value) {
-  if (!GSTIN_PATTERN.test(value)) return false;
-
-  let sum = 0;
-  for (let index = 0; index < 14; index++) {
-    const product = GSTIN_CHARS.indexOf(value.charAt(index)) * (index % 2 ? 2 : 1);
-    sum += Math.floor(product / 36) + (product % 36);
-  }
-  return GSTIN_CHARS.charAt((36 - (sum % 36)) % 36) === value.charAt(14);
-}
-
 /**
  * Normalises an Indian mobile number to 10 digits, or returns null when invalid.
  * Accepts spaces, dashes and a leading +91, 91 or 0.
@@ -243,11 +222,6 @@ class SalonEnquiryComponent extends DialogComponent {
     const input = event.target;
     if (!(input instanceof HTMLInputElement)) return;
 
-    if (input.name === 'gst_number') {
-      const cleaned = input.value.toUpperCase().replace(/[^0-9A-Z]/g, '');
-      if (cleaned !== input.value) input.value = cleaned;
-    }
-
     // Re-check a field the shopper is correcting so its error clears as soon as it is valid.
     if (input.getAttribute('aria-invalid') === 'true') this.#validateField(input);
   };
@@ -269,8 +243,6 @@ class SalonEnquiryComponent extends DialogComponent {
 
     if (value === '') {
       message = errors.required || 'This field is required.';
-    } else if (input.name === 'gst_number' && !isValidGstin(value.toUpperCase())) {
-      message = errors.gst || 'Enter a valid 15-character GSTIN.';
     } else if (input.name === 'contact_number' && !normaliseIndianMobile(value)) {
       message = errors.phone || 'Enter a valid 10-digit mobile number.';
     }
@@ -373,7 +345,6 @@ class SalonEnquiryComponent extends DialogComponent {
       s.salonDetails,
       `${s.salonName}: ${field('salon_name')}`,
       `${s.ownerName}: ${field('owner_name')}`,
-      `${s.gstNumber}: ${field('gst_number').toUpperCase()}`,
       `${s.contactNumber}: ${phone ? `+91 ${phone}` : field('contact_number')}`,
       '',
       s.productDetails,

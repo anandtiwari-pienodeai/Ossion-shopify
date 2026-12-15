@@ -370,14 +370,11 @@
     "fields": {
       "salon_name": "Salon Name",
       "owner_name": "Owner Name",
-      "gst_number": "GST Number",
       "contact_number": "Contact Number",
-      "gst_hint": "The 15-character GSTIN on your GST registration certificate",
       "phone_placeholder": "10-digit mobile number"
     },
     "errors": {
       "required": "This field is required.",
-      "gst": "This GSTIN isn't valid. Check the 15 characters for typos.",
       "phone": "Enter a valid 10-digit Indian mobile number.",
       "summary": "Please correct the highlighted fields.",
       "not_configured": "WhatsApp enquiries aren't available right now. Please contact us directly."

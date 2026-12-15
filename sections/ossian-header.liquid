@@ -453,6 +453,7 @@
       closeAll();
       trigger.setAttribute('aria-expanded', 'true');
       mega.hidden = false;
+      mega.querySelectorAll('.ossian-mega__products').forEach(function (list) { list.scrollTop = 0; });
     }
 
     item.addEventListener('mouseenter', function () {
@@ -472,7 +473,13 @@
         el.classList.toggle('is-active', el === childLink);
       });
       mega.querySelectorAll('[data-mega-panel]').forEach(function (panel) {
-        panel.hidden = panel.dataset.megaPanel !== index;
+        var show = panel.dataset.megaPanel === index;
+        /* A newly shown list starts at its first product, not where it was last scrolled */
+        if (show && panel.hidden) {
+          var list = panel.querySelector('.ossian-mega__products');
+          if (list) list.scrollTop = 0;
+        }
+        panel.hidden = !show;
       });
     }
 
@@ -1033,7 +1040,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 24px;
+    /* 8px + the list's 16px inner padding = the original 24px gap */
+    margin-bottom: 8px;
   }
 
   .ossian-mega__side-title {
@@ -1041,20 +1049,6 @@
     font-size: clamp(1.25rem, 1.4vw, 1.5rem);
     font-weight: 700;
     color: #1e3a5f;
-  }
-
-  .ossian-mega__side-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: rgb(30 58 95 / 0.8);
-    font-size: 1rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .ossian-mega__side-all:hover {
-    color: #1f5fa8;
   }
 
   .ossian-mega__chips {
@@ -1089,10 +1083,15 @@
     flex: 0 1 auto;
     gap: var(--mega-product-gap);
     min-height: 0;
-    max-height: calc(var(--mega-thumb) * 108 / 116 * 2.5 + var(--mega-product-gap) * 2);
+    --mega-list-fade: 16px;
+    max-height: calc(var(--mega-thumb) * 108 / 116 * 2.5 + var(--mega-product-gap) * 2 + var(--mega-list-fade) * 2);
     list-style: none;
     margin: 0;
-    padding: 0 6px 0 0;
+    /* Inner padding so a scrolled row fades out instead of being cut flush under the heading */
+    padding-block: var(--mega-list-fade);
+    padding-inline: 0 6px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--mega-list-fade), #000 calc(100% - var(--mega-list-fade)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--mega-list-fade), #000 calc(100% - var(--mega-list-fade)), transparent);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -2272,7 +2271,7 @@
           "type": "text",
           "id": "bestsellers_heading",
           "label": "Products heading",
-          "default": "Bestsellers"
+          "default": "Salon Rituals"
         },
         {
           "type": "range",
