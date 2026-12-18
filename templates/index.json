@@ -53,7 +53,7 @@
         "pillar_science": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/2_c7fb6d8f-f512-49c0-908e-787869bc53eb.png",
+            "image": "shopify://shop_images/hair_care.webp",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -67,7 +67,7 @@
         "pillar_haircare": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/3_2cd9d309-9455-43e1-bbb8-9be80112d7fb.png",
+            "image": "shopify://shop_images/skin_care.webp",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -81,7 +81,7 @@
         "pillar_promise": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/4_8328d8ff-90aa-4da1-891a-6f5e753c6c06.png",
+            "image": "shopify://shop_images/science.webp",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -95,7 +95,7 @@
         "pillar_sustainability": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/Untitled_Design_55.jpg",
+            "image": "shopify://shop_images/about_us.webp",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -116,7 +116,7 @@
       "name": "Brand Pillars",
       "settings": {
         "section_height": 680,
-        "hero_image": "shopify://shop_images/Untitled-1_a72fc38a-24a7-41da-a9b4-eb8b80fe7e35.png",
+        "hero_image": "shopify://shop_images/1_ff62fbcb-d7e4-4454-b0e5-063fa6934829.png",
         "hero_image_mobile": "shopify://shop_images/Untitled-1_a72fc38a-24a7-41da-a9b4-eb8b80fe7e35.png",
         "hero_alt": "OSSION Professional — Salon science at its best",
         "hero_link": ""
@@ -994,7 +994,7 @@
       ],
       "name": "Available On",
       "settings": {
-        "heading": "500+ Salon Partners"
+        "heading": "Salon Heritage"
       }
     },
     "ossian_newsletter": {
