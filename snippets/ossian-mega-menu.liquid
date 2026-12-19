@@ -8,8 +8,8 @@
        own sub-links when it has any. A product with a Color/Colour/Shade option is
        one product row followed by a grid of shade swatches, each linking to that shade's variant. The line under
        a product name shows its size: the custom.size product metafield, else
-       custom.tagline / custom.subtitle, else its Size/Volume/Weight option values.
-       The description is never used.
+       custom.tagline / custom.subtitle, else its Size/Volume/Weight option values, else the
+       description's first paragraph when it is a short size line (6 words or fewer).
     3. Optional (show_promo): a promo image panel (or eyebrow, heading, text, button beside an image). Content
        comes from a matching "Mega menu promo" block, falling back to the linked collection.
 
@@ -97,7 +97,8 @@
             {%- for product in side_collection.products limit: products_limit -%}
               {%- liquid
                 # Size line under the product name: custom.size metafield, then tagline/subtitle,
-                # then the product's Size/Volume/Weight option values. Never the description.
+                # then the product's Size/Volume/Weight option values, then (until custom.size is filled
+                # in) the description's first paragraph when it is a short size line like "10 Volume | 1000ml".
                 assign subtitle = product.metafields.custom.size.value | default: product.metafields.custom.tagline | default: product.metafields.custom.subtitle
                 if subtitle == blank
                   for option in product.options_with_values
@@ -107,6 +108,14 @@
                       break
                     endif
                   endfor
+                endif
+                if subtitle == blank and product.description != blank
+                  # Descriptions pad this line with non-breaking spaces: turn them into spaces and collapse
+                  assign first_paragraph = product.description | replace: '<br>', '</p>' | replace: '<br/>', '</p>' | replace: '<br />', '</p>' | split: '</p>' | first | strip_html | replace: '&nbsp;', ' ' | replace: ' ', ' '
+                  assign first_paragraph_words = first_paragraph | split: ' '
+                  if first_paragraph_words.size > 0 and first_paragraph_words.size <= 6
+                    assign subtitle = first_paragraph_words | join: ' '
+                  endif
                 endif
 
                 # Colour products (e.g. Chromatic Dream) show one row plus a swatch grid of their shades
