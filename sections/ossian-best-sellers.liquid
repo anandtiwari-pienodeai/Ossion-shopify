@@ -98,6 +98,8 @@
                   </div>
                 {%- endif -%}
 
+                {%- render 'ossian-product-size', product: product, class: 'obs__size' -%}
+
                 <div class="obs__pricing">
                   <span class="obs__price">{{ product.price | money }}</span>
                   {%- if product.compare_at_price > product.price -%}
@@ -438,6 +440,10 @@
   border-radius: 5px;
   background: #fff;
 }
+
+/* Size sits just above the price; together they stay at the bottom of the card */
+.obs__size { margin-top: auto; }
+.obs__size + .obs__pricing { margin-top: 10px; }
 
 /* ===================== PRICING ===================== */
 .obs__pricing {

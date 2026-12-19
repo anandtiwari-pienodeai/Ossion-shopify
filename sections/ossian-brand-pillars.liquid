@@ -2,7 +2,9 @@
   Ossion Brand Pillars — an image panel on the left (separate desktop / mobile images),
   a row of pillar cards on the right. On desktop the cards share the row (no scrolling);
   below 990px they swipe, with prev/next buttons and a progress bar.
-  Every image is set in the theme editor.
+  Every image is set in the theme editor. A card can also have a Shopify-hosted video: it plays
+  muted and looped while the card is on screen, with the card image as its cover; with reduced
+  motion (or no JavaScript) only the cover shows.
 {%- endcomment -%}
 
 {%- liquid
@@ -90,6 +92,45 @@
                     widths: '400, 600, 800',
                     sizes: '(min-width: 990px) 20vw, 78vw'
                 }}
+              {%- endif -%}
+              {%- if b.video != blank -%}
+                {%- liquid
+                  if b.image != blank
+                    assign video_poster = b.image | image_url: width: 800
+                  else
+                    assign video_poster = b.video.preview_image | image_url: width: 800
+                  endif
+                -%}
+                {{
+                  b.video
+                  | video_tag:
+                    poster: video_poster,
+                    autoplay: false,
+                    loop: true,
+                    controls: false,
+                    muted: true,
+                    playsinline: true,
+                    preload: 'none',
+                    class: 'pillar-card__img pillar-card__video',
+                    aria-hidden: 'true',
+                    tabindex: '-1',
+                    data-bpillars-video: ''
+                }}
+              {%- elsif b.video_url != blank -%}
+                {%- # Direct MP4 link (e.g. a cdn.shopify.com/videos URL, as the reels use) -%}
+                <video
+                  class="pillar-card__img pillar-card__video"
+                  {% if b.image != blank %}poster="{{ b.image | image_url: width: 800 }}"{% endif %}
+                  loop
+                  muted
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                  tabindex="-1"
+                  data-bpillars-video
+                >
+                  <source src="{{ b.video_url | escape }}" type="video/mp4">
+                </video>
               {%- endif -%}
               <span class="pillar-card__shade" aria-hidden="true"></span>
 
@@ -183,6 +224,30 @@
         track.scrollBy({ left: step(), behavior: 'smooth' });
       });
     });
+
+    /* Card videos: play only while visible, never with reduced motion */
+    var videos = root.querySelectorAll('[data-bpillars-video]');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (videos.length && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target;
+          if (entry.isIntersecting && !reduceMotion.matches) {
+            var playing = video.play();
+            if (playing && playing.catch) playing.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      videos.forEach(function (video) {
+        video.muted = true;
+        observer.observe(video);
+      });
+      reduceMotion.addEventListener('change', function () {
+        if (reduceMotion.matches) videos.forEach(function (video) { video.pause(); });
+      });
+    }
 
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -507,6 +572,10 @@
     }
   }
 
+  .pillar-card__video {
+    pointer-events: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .pillar-card__img {
       transition: none;
@@ -568,7 +637,19 @@
           "type": "image_picker",
           "id": "image",
           "label": "Image",
-          "info": "Portrait image, about 640 × 1400. Keep the top darker or plain for the text."
+          "info": "Portrait image, about 640 × 1400. Keep the top darker or plain for the text. With a video, this is its cover image."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Optional. Plays muted on a loop in place of the image while the card is on screen. Portrait, short (5–15 s) and under 10 MB works best."
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL (MP4)",
+          "info": "Used when no video is selected above, e.g. a cdn.shopify.com/videos/… link from Content → Files."
         },
         {
           "type": "text",

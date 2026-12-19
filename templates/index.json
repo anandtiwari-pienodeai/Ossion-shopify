@@ -54,6 +54,7 @@
           "type": "pillar",
           "settings": {
             "image": "shopify://shop_images/hair_care.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/b80438b456884b9281b824f621c0f630.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",

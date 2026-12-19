@@ -208,6 +208,16 @@
     color: var(--oyml-ink);
   }
 
+  /* Size sits just above the price row; together they stay at the bottom of the card */
+  .oyml-card__size {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .oyml-card__size + .oyml-card__foot {
+    margin-top: 0;
+  }
+
   .oyml-card__foot {
     display: flex;
     align-items: center;

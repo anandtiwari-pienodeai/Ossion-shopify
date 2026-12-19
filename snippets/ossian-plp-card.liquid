@@ -135,6 +135,8 @@
         </div>
       {%- endif -%}
 
+      {%- render 'ossian-product-size', product: card_product, class: 'ossian-plp-card__size' -%}
+
       <div class="ossian-plp-card__pricing">
         <span class="ossian-plp-card__price">{{ variant.price | money }}</span>
         {%- if variant.compare_at_price > variant.price -%}
@@ -369,6 +371,10 @@
   border-radius: 5px;
   background: #fff;
 }
+
+/* Size sits just above the price; together they stay at the bottom of the card */
+.ossian-plp-card__size { margin-top: auto; }
+.ossian-plp-card__size + .ossian-plp-card__pricing { margin-top: 10px; }
 
 /* ===================== PRICING ===================== */
 .ossian-plp-card__pricing {

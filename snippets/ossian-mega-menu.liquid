@@ -10,12 +10,13 @@
        a product name shows its size: the custom.size product metafield, else
        custom.tagline / custom.subtitle, else its Size/Volume/Weight option values.
        The description is never used.
-    3. A promo image panel (or eyebrow, heading, text, button beside an image). Content
+    3. Optional (show_promo): a promo image panel (or eyebrow, heading, text, button beside an image). Content
        comes from a matching "Mega menu promo" block, falling back to the linked collection.
 
   @param {object} link - Top-level linklist link (with child links)
   @param {string} menu_id - Unique id used to pair the trigger and panel
   @param {object} [promo] - Matching mega_menu_promo block
+  @param {boolean} [show_promo] - Render column 3 (the promo panel). Off: two columns only.
 {%- enddoc -%}
 
 {%- liquid
@@ -50,7 +51,7 @@
 -%}
 
 <div
-  class="ossian-mega"
+  class="ossian-mega{% unless show_promo %} ossian-mega--no-promo{% endunless %}"
   data-mega-menu="{{ menu_id }}"
   hidden
 >
@@ -203,7 +204,9 @@
     {%- endfor -%}
   </div>
 
-  {%- if promo_cover -%}
+  {%- if show_promo != true -%}
+    {%- # Promo panel turned off in the header settings: menu + products only -%}
+  {%- elsif promo_cover -%}
     {%- comment -%} Image only: the banner carries its own copy, so the whole image is the link {%- endcomment -%}
     <a
       href="{{ promo_url }}"

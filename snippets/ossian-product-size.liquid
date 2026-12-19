@@ -1,0 +1,70 @@
+{%- doc -%}
+  Size pill(s) for product cards ("250 ml"). The size comes from the product's `custom.size`
+  metafield, else from the values of its first Size / Volume / Weight / Net quantity option
+  (one pill per value, up to three). Renders nothing when neither exists. The same source as the
+  header mega menu and the product page size badge, so one value updates all three.
+
+  @param {object} product - The product to show the size of
+  @param {string} [class] - Extra class on the wrapper, for card-specific spacing
+
+  @example
+  {% render 'ossian-product-size', product: product, class: 'obs__size' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign size_values = blank
+  assign metafield_size = product.metafields.custom.size.value | strip
+  if metafield_size != blank
+    assign size_values = metafield_size | split: '|||'
+  else
+    for option in product.options_with_values
+      assign option_name = option.name | downcase | strip
+      if option_name == 'size' or option_name == 'volume' or option_name == 'weight' or option_name == 'net quantity' or option_name == 'pack size'
+        assign size_values = option.values
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if size_values != blank and size_values.size > 0 -%}
+  <ul class="ossian-size-pills{% if class %} {{ class }}{% endif %}" role="list">
+    {%- for size_value in size_values limit: 3 -%}
+      <li class="ossian-size-pill">{{ size_value | escape }}</li>
+    {%- endfor -%}
+    {%- if size_values.size > 3 -%}
+      <li class="ossian-size-pill ossian-size-pill--more">+{{ size_values.size | minus: 3 }}</li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .ossian-size-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ossian-size-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 2px 10px;
+    border: 1.5px solid #1e3a5f;
+    border-radius: 6px;
+    color: #1e3a5f;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .ossian-size-pill--more {
+    border-color: rgb(30 58 95 / 0.3);
+    font-weight: 600;
+  }
+{% endstylesheet %}

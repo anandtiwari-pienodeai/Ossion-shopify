@@ -212,7 +212,8 @@
                   {%- render 'ossian-mega-menu',
                     link: link,
                     menu_id: menu_id,
-                    promo: mega_promo
+                    promo: mega_promo,
+                    show_promo: section.settings.mega_menu_show_promo
                   -%}
                 {%- else -%}
                   <a
@@ -854,6 +855,11 @@
     box-shadow: 0 24px 60px rgba(10, 23, 48, 0.18);
     overflow: hidden;
     color: #1e3a5f;
+  }
+
+  /* Promo panel off: menu (left) + products (right) */
+  .ossian-mega--no-promo {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
   }
 
   .ossian-mega[hidden] {
@@ -2060,6 +2066,13 @@
       "label": "Menu (fallback)",
       "default": "main-menu",
       "info": "Used when no Nav Item blocks are added. Nested sub-menus in this linklist render as dropdowns on desktop and accordions in the mobile drawer."
+    },
+    {
+      "type": "checkbox",
+      "id": "mega_menu_show_promo",
+      "label": "Show promo panel in mega menus",
+      "info": "The image panel on the right of desktop dropdowns. Off: dropdowns show only the menu and products.",
+      "default": false
     },
     {
       "type": "header",

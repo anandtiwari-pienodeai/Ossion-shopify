@@ -63,6 +63,8 @@
       </p>
     {%- endif -%}
 
+    {%- render 'ossian-product-size', product: product, class: 'ossian-search-card__size' -%}
+
     <div class="ossian-search-card__footer">
       <span class="ossian-search-card__price">
         {%- if product.price_varies -%}From {% endif -%}

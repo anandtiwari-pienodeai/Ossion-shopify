@@ -41,12 +41,24 @@
       {%- endif -%}
 
       <ul class="ofo__contact" role="list">
-        {%- if section.settings.address != blank -%}
-          <li>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 0 12 6.5a2.5 2.5 0 0 0 0 5Z"/></svg>
-            <span>{{ section.settings.address | escape }}</span>
-          </li>
-        {%- endif -%}
+        {%- # Up to two addresses; text before the first ": " (e.g. "Delhi: …") shows as a bold city label -%}
+        {%- assign footer_addresses = section.settings.address | append: '||' | append: section.settings.address_2 | split: '||' -%}
+        {%- for footer_address in footer_addresses -%}
+          {%- assign footer_address = footer_address | strip -%}
+          {%- if footer_address != blank -%}
+            {%- assign address_parts = footer_address | split: ': ' -%}
+            <li class="ofo__address">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 0 12 6.5a2.5 2.5 0 0 0 0 5Z"/></svg>
+              <address>
+                {%- if address_parts.size > 1 -%}
+                  <strong>{{ address_parts.first | escape }}:</strong> {{ footer_address | remove_first: address_parts.first | remove_first: ': ' | escape }}
+                {%- else -%}
+                  {{ footer_address | escape }}
+                {%- endif -%}
+              </address>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
         {%- if section.settings.email != blank -%}
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -347,6 +359,12 @@
 
 .ofo__contact svg { width: 18px; height: 18px; flex-shrink: 0; color: #fff; }
 
+/* Full postal addresses wrap over several lines: pin the icon to the first line */
+.ofo__address { align-items: flex-start; }
+.ofo__address svg { margin-block-start: 0.15em; }
+.ofo__address address { font-style: normal; line-height: 1.5; }
+.ofo__address strong { font-weight: 700; color: #fff; }
+
 .ofo__social {
   display: flex;
   flex-wrap: wrap;
@@ -590,7 +608,8 @@
     { "type": "text", "id": "brand_name", "label": "Brand name", "default": "OSSION" },
     { "type": "text", "id": "brand_tagline", "label": "Brand tagline", "default": "PROFESSIONAL" },
     { "type": "textarea", "id": "brand_description", "label": "Description", "default": "Professional hair care solutions for stronger, healthier and more beautiful hair." },
-    { "type": "text", "id": "address", "label": "Address", "default": "Delhi, India" },
+    { "type": "text", "id": "address", "label": "Address", "default": "Delhi, India", "info": "Start with a city and colon (e.g. Delhi: 807, …) to show the city in bold." },
+    { "type": "text", "id": "address_2", "label": "Second address", "info": "Optional, e.g. Mumbai: 1607, …" },
     { "type": "text", "id": "email", "label": "Email", "default": "contact@ossion.com" },
     { "type": "text", "id": "phone", "label": "Phone", "default": "800908199" },
     { "type": "header", "content": "Social Links" },

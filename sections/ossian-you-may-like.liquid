@@ -113,6 +113,8 @@
                   </p>
                 {%- endif -%}
 
+                {%- render 'ossian-product-size', product: product, class: 'oyml-card__size' -%}
+
                 <div class="oyml-card__foot">
                   <span class="oyml-card__price">
                     {{ variant.price | default: product.price | money }}
