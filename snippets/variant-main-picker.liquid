@@ -55,6 +55,73 @@
               assign variant_style = 'numbered'
             endif
           endif
+          # Ossion: shade chart style keeps the numbered swatches and adds a "Color shades" popup
+          # with the framed chart (snippets/ossian-shade-chart.liquid)
+          assign show_shade_chart = false
+          if block_settings.color_option_style == 'shade_chart' and product_option.values.size > 1
+            if option_name_lc == 'color' or option_name_lc == 'colour' or option_name_lc == 'shade'
+              assign variant_style = 'numbered'
+              assign show_shade_chart = true
+            endif
+          endif
+
+          # Shade chart rows: families share a 4-column row like the printed chart; the swatches
+          # break onto a new line where a new chart row starts (codes listed in shade_row_starts),
+          # under a label naming that row's families. shade_row_labels holds "key::Name · Name"
+          # entries separated by "§", one per row.
+          assign shade_row_starts = ','
+          assign shade_row_labels = ''
+          if show_shade_chart
+            assign shade_cols_used = 0
+            assign shade_lines = block_settings.shade_groups | newline_to_br | split: '<br />'
+            for shade_line in shade_lines
+              assign shade_parts = shade_line | split: '|'
+              if shade_parts.size < 3
+                continue
+              endif
+              assign shade_codes = ','
+              assign shade_code_list = shade_parts[2] | split: ','
+              for shade_code in shade_code_list
+                assign clean_code = shade_code | strip | downcase
+                assign shade_codes = shade_codes | append: clean_code | append: ','
+              endfor
+              assign shade_count = 0
+              assign shade_first = ''
+              for shade_value in product_option.values
+                assign value_key = shade_value.name | split: ' ' | first | downcase
+                assign value_key = ',' | append: value_key | append: ','
+                if shade_codes contains value_key
+                  if shade_count == 0
+                    assign shade_first = value_key
+                  endif
+                  assign shade_count = shade_count | plus: 1
+                endif
+              endfor
+              if shade_count == 0
+                continue
+              endif
+              assign shade_span = shade_count
+              if shade_span > 4
+                assign shade_span = 4
+              endif
+              assign shade_name = shade_parts[0] | strip
+              assign shade_next = shade_cols_used | plus: shade_span
+              if shade_cols_used == 0 or shade_next > 4
+                assign shade_row_starts = shade_row_starts | append: shade_first
+                assign shade_cols_used = shade_span
+                if shade_row_labels != blank
+                  assign shade_row_labels = shade_row_labels | append: '§'
+                endif
+                assign shade_row_labels = shade_row_labels | append: shade_first | append: '::' | append: shade_name
+              else
+                assign shade_cols_used = shade_next
+                assign shade_row_labels = shade_row_labels | append: ' · ' | append: shade_name
+              endif
+              if shade_count >= 4
+                assign shade_cols_used = 4
+              endif
+            endfor
+          endif
 
           if variant_style == 'buttons' and settings.variant_button_width == 'equal-width-buttons'
             assign fieldset_id = section.id | append: '-' | append: product_resource.id | append: '-' | append: product_option.name | handleize
@@ -64,8 +131,15 @@
         -%}
 
         {%- if product_option.values.size == 1 and variant_style != 'swatch' -%}
+          {%- liquid
+            # Ossion: size-like single values also show beside the PDP quantity (ossian-pdp-net-weight)
+            assign single_size_class = ''
+            if option_name_lc == 'net weight' or option_name_lc == 'size' or option_name_lc == 'volume' or option_name_lc == 'weight' or option_name_lc == 'net quantity' or option_name_lc == 'pack size'
+              assign single_size_class = ' variant-option--size'
+            endif
+          -%}
           <div
-            class="variant-option"
+            class="variant-option{{ single_size_class }}"
             data-testid="variant-option-single"
           >
             {{- product_option.name | escape -}}
@@ -91,6 +165,22 @@
               {%- endif %}
             </legend>
             {%- for product_option_value in product_option.values -%}
+              {%- if show_shade_chart -%}
+                {%- assign value_key = product_option_value.name | split: ' ' | first | downcase -%}
+                {%- assign value_key = ',' | append: value_key | append: ',' -%}
+                {%- if shade_row_starts contains value_key -%}
+                  {%- assign row_label = '' -%}
+                  {%- assign row_entries = shade_row_labels | split: '§' -%}
+                  {%- for row_entry in row_entries -%}
+                    {%- assign row_pair = row_entry | split: '::' -%}
+                    {%- if row_pair.first == value_key -%}
+                      {%- assign row_label = row_pair.last -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <span class="variant-option__row-label" aria-hidden="true">{{ row_label | escape }}</span>
+                {%- endif -%}
+              {%- endif -%}
               {% if product_option_value.size > longest_value and option_id_attribute %}
                 {% assign longest_value = product_option_value.size %}
               {% endif %}
@@ -182,6 +272,13 @@
               {% endstyle %}
             {% endif %}
           </fieldset>
+          {%- if show_shade_chart -%}
+            {%- render 'ossian-shade-chart',
+              product_option: product_option,
+              product_resource: product_resource,
+              block: block
+            -%}
+          {%- endif -%}
         {%- elsif block_settings.variant_style == 'dropdowns' -%}
           {%
             # There is an opportunity to build a custom select component that will allow us to style the select element further (animation for dropdown, swatches shown in the dropdown options, etc)
@@ -345,6 +442,23 @@
     margin: 0;
     padding: 0;
     border: none;
+  }
+
+  /* Family names above each row of swatches; full width so the row starts on a new line,
+     the negative margin pulls the swatches up under their label */
+  .variant-option__row-label {
+    flex-basis: 100%;
+    margin-block-end: -6px;
+    font-size: var(--font-size--xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+
+  .variant-option__row-label:not(:first-of-type) {
+    margin-block-start: 4px;
   }
 
   .variant-option--numbered legend {

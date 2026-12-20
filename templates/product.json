@@ -199,7 +199,7 @@
               "settings": {
                 "variant_style": "buttons",
                 "show_swatches": false,
-                "color_option_style": "numbered_swatches",
+                "color_option_style": "shade_chart",
                 "alignment": "left",
                 "padding-block-start": 0,
                 "padding-block-end": 0,

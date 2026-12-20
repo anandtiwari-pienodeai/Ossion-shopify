@@ -1,0 +1,18 @@
+{%- doc -%}
+  "Color shades" button placed above the product page buy buttons. Opens the shade chart popup
+  that the variant picker renders (snippets/ossian-shade-chart.liquid, which also owns its styles);
+  hidden by sections/product-information.liquid when the picker has no shade chart.
+
+  @example
+  {% render 'ossian-shade-chart-trigger' %}
+{%- enddoc -%}
+
+<button
+  type="button"
+  class="shade-chart-popup__open shade-chart-popup__open--trigger"
+  aria-haspopup="dialog"
+  data-shade-chart-trigger
+>
+  <svg class="shade-chart-popup__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+  {{- 'products.product.color_shades' | t -}}
+</button>

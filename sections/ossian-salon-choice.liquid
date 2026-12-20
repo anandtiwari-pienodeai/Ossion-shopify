@@ -177,6 +177,7 @@
           ba_sizes: sc2_ba_sizes,
           before_image: p_before,
           after_image: p_after,
+          split: ss.ba_split,
           icon_blocks: icon_blocks,
           product: b.feat_product,
           image: b.feat_image,
@@ -199,6 +200,7 @@
           ba_sizes: sc2_ba_sizes,
           before_image: p_before,
           after_image: p_after,
+          split: ss.ba_split,
           icon_blocks: icon_blocks,
           product: ss.feat_product,
           image: s_image,
@@ -219,6 +221,7 @@
         ba_sizes: sc2_ba_sizes,
         before_image: ss.before_image,
         after_image: ss.after_image,
+        split: ss.ba_split,
         icon_blocks: icon_blocks,
         product: ss.feat_product,
         image: s_image,
@@ -274,8 +277,7 @@
       if (!panel) return;
       panel.hidden = !on;
       if (on) {
-        var compare = panel.querySelector('[data-sc2-compare]');
-        if (compare) setPos(compare, 50);
+        panel.querySelectorAll('[data-sc2-compare]').forEach(function (compare) { setPos(compare, 50); });
       }
     });
     if (focus) tab.focus();
@@ -510,13 +512,42 @@
 .sc2__bac-after {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sc2__bac-img,
+.sc2__bac-ph {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  user-select: none;
-  pointer-events: none;
 }
+
+/* Split cards: the image is twice the card's width, showing its left or right half.
+   Physical left on purpose: it picks a half of the photo, not a reading direction. */
+.sc2__bac--half .sc2__bac-img {
+  left: 0;
+  right: auto;
+  width: 200%;
+  max-width: none;
+}
+
+.sc2__bac--half-2 .sc2__bac-img { left: -100%; }
+
+/* One wide slider, or two side by side (stacked on mobile) */
+.sc2__bac-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sc2__bac-pair--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .sc2__bac-before { z-index: 1; }
 .sc2__bac-after  { z-index: 2; clip-path: inset(0 0 0 50%); }
@@ -855,6 +886,11 @@
 @media (min-width: 901px) {
   /* Wider slider column, so keep it from getting too tall */
   .sc2__bac { aspect-ratio: 2 / 1; }
+  .sc2__bac-pair--2 .sc2__bac { aspect-ratio: 1 / 1; }
+}
+
+@media (min-width: 581px) and (max-width: 900px) {
+  .sc2__bac-pair--2 .sc2__bac { aspect-ratio: 1 / 1; }
 }
 
 /* ── Tablet ───────────────────────────────────────────── */
@@ -895,6 +931,7 @@
   }
 
   .sc2__bac { aspect-ratio: 7 / 5; }
+  .sc2__bac-pair--2 { grid-template-columns: minmax(0, 1fr); }
 
   .sc2__bac-tag {
     top: 12px;
@@ -1020,6 +1057,13 @@
       "type": "image_picker",
       "id": "after_image",
       "label": "After image"
+    },
+    {
+      "type": "checkbox",
+      "id": "ba_split",
+      "label": "Split into two sliders",
+      "info": "For before/after images with two people side by side (about 1800 × 900). Each half gets its own slider with Before and After labels.",
+      "default": true
     },
     {
       "type": "range",

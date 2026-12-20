@@ -4,11 +4,16 @@
   option (one pill per value, up to three). Never the description. Renders nothing when neither exists. The same source as the
   header mega menu and the product page size badge, so one value updates all three.
 
+  With `inline: true` it renders the size as text to append to the product name instead
+  ("Shampoo – 300ml"), skipped when the title already contains it.
+
   @param {object} product - The product to show the size of
   @param {string} [class] - Extra class on the wrapper, for card-specific spacing
+  @param {boolean} [inline] - Render as text after the product name instead of pills
+  @param {boolean} [label] - Render as a bare text span (e.g. beside the product type), using `class`
 
   @example
-  {% render 'ossian-product-size', product: product, class: 'obs__size' %}
+  <h3>{{ product.title }}{% render 'ossian-product-size', product: product, inline: true %}</h3>
 {%- enddoc -%}
 
 {%- liquid
@@ -27,7 +32,36 @@
   endif
 -%}
 
-{%- if size_values != blank and size_values.size > 0 -%}
+{%- if label -%}
+  {%- if size_values != blank and size_values.size > 0 -%}
+    <span class="ossian-size-label{% if class %} {{ class }}{% endif %}">
+      {%- for size_value in size_values limit: 3 -%}
+        {%- unless forloop.first %} / {% endunless -%}
+        {{- size_value | strip | escape -}}
+      {%- endfor -%}
+    </span>
+  {%- endif -%}
+{%- elsif inline -%}
+  {%- liquid
+    if size_values != blank and size_values.size > 0
+      assign size_text = ''
+      for size_value in size_values limit: 3
+        assign size_value = size_value | strip
+        if forloop.first == false
+          assign size_text = size_text | append: ' / '
+        endif
+        assign size_text = size_text | append: size_value
+      endfor
+      # Titles like "Shampoo 300 ml" already carry the size
+      assign title_key = product.title | downcase | remove: ' '
+      assign first_key = size_values.first | downcase | remove: ' '
+      unless title_key contains first_key
+        assign size_text = size_text | escape
+        echo '<span class="ossian-size-inline"> – ' | append: size_text | append: '</span>'
+      endunless
+    endif
+  -%}
+{%- elsif size_values != blank and size_values.size > 0 -%}
   <ul class="ossian-size-pills{% if class %} {{ class }}{% endif %}" role="list">
     {%- for size_value in size_values limit: 3 -%}
       <li class="ossian-size-pill">{{ size_value | escape }}</li>
@@ -60,6 +94,11 @@
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .ossian-size-inline,
+  .ossian-size-label {
     white-space: nowrap;
   }
 

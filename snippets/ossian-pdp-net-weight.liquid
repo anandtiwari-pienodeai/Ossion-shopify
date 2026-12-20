@@ -1,0 +1,38 @@
+{%- doc -%}
+  "Net Weight 300gm" shown beside the product page quantity selector. Uses the selected value of the
+  first Net Weight / Size / Volume / Weight / Net quantity / Pack size option, else the product's
+  `custom.size` metafield. Renders nothing when neither exists. Layout lives in
+  sections/product-information.liquid, which also hides the variant picker's duplicate
+  single-value row (`variant-option--size`).
+
+  @param {object} product - The product to show the weight of
+
+  @example
+  {% render 'ossian-pdp-net-weight', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign weight_label = blank
+  assign weight_value = blank
+  for option in product.options_with_values
+    assign option_name = option.name | downcase | strip
+    if option_name == 'net weight' or option_name == 'size' or option_name == 'volume' or option_name == 'weight' or option_name == 'net quantity' or option_name == 'pack size'
+      assign weight_label = option.name
+      assign weight_value = option.selected_value
+      break
+    endif
+  endfor
+  if weight_value == blank
+    assign weight_value = product.metafields.custom.size.value | strip
+  endif
+  if weight_label == blank
+    assign weight_label = 'products.product.net_weight' | t
+  endif
+-%}
+
+{%- if weight_value != blank -%}
+  <p class="ossian-net-weight">
+    <span class="ossian-net-weight__label">{{ weight_label | escape }}</span>
+    <span class="ossian-net-weight__value">{{ weight_value | escape }}</span>
+  </p>
+{%- endif -%}

@@ -212,6 +212,7 @@
   },
   "info": {
     "color_option_style": "Applies to options named Color, Colour or Shade. Captions read \"Col no: 01\", \"Col no: 02\"…",
+    "shade_groups": "One family per line: Name | header color | shade numbers. The number is the first word of each shade (\"4.35 Mahogany Golden Brown\" → 4.35). Shades not listed appear at the end.",
     "cart_badge_tag": "Products with this tag show it as a badge in the cart drawer, e.g. Bestseller. Leave empty for no badge.",
     "cart_delivery_compare": "Optional. Shown crossed out next to the delivery text.",
     "actions_display_style": "Icons are always used on mobile",
@@ -441,6 +442,7 @@
   },
   "options": {
     "numbered_swatches": "Numbered swatches",
+    "shade_chart": "Numbered swatches + shade chart popup",
     "same_as_other_options": "Same as other options",
     "above_carousel": "Above carousel",
     "accent": "Accent",
@@ -865,6 +867,8 @@
   },
   "settings": {
     "color_option_style": "Color option style",
+    "shade_chart_logo": "Shade chart logo",
+    "shade_groups": "Shade families",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

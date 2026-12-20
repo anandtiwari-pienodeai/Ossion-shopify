@@ -59,9 +59,27 @@
         {
           "value": "numbered_swatches",
           "label": "t:options.numbered_swatches"
+        },
+        {
+          "value": "shade_chart",
+          "label": "t:options.shade_chart"
         }
       ],
       "default": "default"
+    },
+    {
+      "type": "image_picker",
+      "id": "shade_chart_logo",
+      "label": "t:settings.shade_chart_logo",
+      "visible_if": "{{ block.settings.color_option_style == 'shade_chart' }}"
+    },
+    {
+      "type": "textarea",
+      "id": "shade_groups",
+      "label": "t:settings.shade_groups",
+      "info": "t:info.shade_groups",
+      "default": "Fundamentals | #4d4d4d | 1, 3, 4, 5, 6, 7\nWarm Brown | #a8692a | 4.35, 6.34\nCool Brown | #6e5f55 | 4.15, 5.15\nGold/Copper | #c58d5a | 5.3\nRed | #e5363c | 4.56, 6.62\nIridescent | #9b3fa8 | 4.26\nHigh Lift | #e9dfc4 | HL900, HL9000\nAsh | #b8c1bf | 9.11",
+      "visible_if": "{{ block.settings.color_option_style == 'shade_chart' }}"
     },
     {
       "type": "text_alignment",

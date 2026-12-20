@@ -114,8 +114,14 @@
     </div>
 
     <div class="ossian-plp-card__info">
-      {%- if card_product.type != blank -%}
-        <p class="ossian-plp-card__type">{{ card_product.type | upcase }}</p>
+      {%- capture size_label -%}{%- render 'ossian-product-size', product: card_product, label: true, class: 'ossian-plp-card__size' -%}{%- endcapture -%}
+      {%- if card_product.type != blank or size_label != blank -%}
+        <div class="ossian-plp-card__meta">
+          {%- if card_product.type != blank -%}
+            <p class="ossian-plp-card__type">{{ card_product.type | upcase }}</p>
+          {%- endif -%}
+          {{- size_label -}}
+        </div>
       {%- endif -%}
 
       <h3 class="ossian-plp-card__name">{{ card_product.title }}</h3>
@@ -135,13 +141,22 @@
         </div>
       {%- endif -%}
 
-      {%- render 'ossian-product-size', product: card_product, class: 'ossian-plp-card__size' -%}
-
       <div class="ossian-plp-card__pricing">
-        <span class="ossian-plp-card__price">{{ variant.price | money }}</span>
-        {%- if variant.compare_at_price > variant.price -%}
-          <s class="ossian-plp-card__compare">{{ variant.compare_at_price | money }}</s>
-          {%- assign pct = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price -%}
+        {%- liquid
+          # Compare-at price: the shown variant's, else the product's when only another variant has one
+          assign card_price = variant.price
+          assign card_compare = variant.compare_at_price
+          if card_compare == blank or card_compare <= card_price
+            if card_product.compare_at_price > card_product.price
+              assign card_price = card_product.price
+              assign card_compare = card_product.compare_at_price
+            endif
+          endif
+        -%}
+        <span class="ossian-plp-card__price">{{ card_price | money }}</span>
+        {%- if card_compare > card_price -%}
+          <s class="ossian-plp-card__compare">{{ card_compare | money }}</s>
+          {%- assign pct = card_compare | minus: card_price | times: 100 | divided_by: card_compare -%}
           <span class="ossian-plp-card__discount">{{ pct }}% off</span>
         {%- endif -%}
       </div>
@@ -304,15 +319,33 @@
   display: flex;
   flex-direction: column;
   padding: 14px 16px 12px;
+  background: #f2f0ef;
+}
+
+/* Product type on the left, size on the right */
+.ossian-plp-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
 }
 
 .ossian-plp-card__type {
+  min-width: 0;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #146a7d;
-  margin: 0 0 6px;
+  margin: 0;
+}
+
+.ossian-plp-card__size {
+  margin-inline-start: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e3a5f;
 }
 
 .ossian-plp-card__name {
@@ -353,10 +386,14 @@
 }
 
 /* ===================== TAGS ===================== */
+/* One row only: chips that would wrap to a second row are clipped away whole */
 .ossian-plp-card__tags {
+  --tag-height: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
+  max-height: var(--tag-height);
+  overflow: hidden;
   margin-bottom: 12px;
 }
 
@@ -367,14 +404,18 @@
   text-transform: uppercase;
   border: 1px solid #ccc;
   color: #444;
-  padding: 4px 9px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--tag-height);
+  max-width: 100%;
+  padding: 0 9px;
   border-radius: 5px;
   background: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
-/* Size sits just above the price; together they stay at the bottom of the card */
-.ossian-plp-card__size { margin-top: auto; }
-.ossian-plp-card__size + .ossian-plp-card__pricing { margin-top: 10px; }
 
 /* ===================== PRICING ===================== */
 .ossian-plp-card__pricing {
@@ -382,7 +423,6 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: auto;
   padding-top: 4px;
 }
 
@@ -467,9 +507,16 @@
     padding: 9px 10px 6px;
   }
 
-  .ossian-plp-card__type {
+  .ossian-plp-card__meta {
     margin-bottom: 3px;
+  }
+
+  .ossian-plp-card__type {
     font-size: 9px;
+  }
+
+  .ossian-plp-card__size {
+    font-size: 10px;
   }
 
   .ossian-plp-card__name {
@@ -494,12 +541,13 @@
 
   /* Smaller tags, at most two, so 2-up cards don't grow one tag per line */
   .ossian-plp-card__tags {
+    --tag-height: 18px;
     gap: 4px;
     margin-bottom: 6px;
   }
 
   .ossian-plp-card__tag {
-    padding: 3px 5px;
+    padding: 0 5px;
     font-size: 8.5px;
     letter-spacing: 0;
     white-space: nowrap;

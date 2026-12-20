@@ -99,7 +99,10 @@
               </a>
 
               <div class="oyml-card__body">
-                <h3 class="oyml-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+                <h3 class="oyml-card__title"><a href="{{ product.url }}">
+                  {{- product.title | escape -}}
+                  {%- render 'ossian-product-size', product: product, inline: true -%}
+                </a></h3>
                 {%- if subtitle != blank -%}
                   <p class="oyml-card__sub">{{ subtitle | escape }}</p>
                 {%- endif -%}
@@ -112,8 +115,6 @@
                     <span class="visually-hidden">{{ 'content.ossian_ymal.rating_label' | t: rating: rating, count: rating_count }}</span>
                   </p>
                 {%- endif -%}
-
-                {%- render 'ossian-product-size', product: product, class: 'oyml-card__size' -%}
 
                 <div class="oyml-card__foot">
                   <span class="oyml-card__price">

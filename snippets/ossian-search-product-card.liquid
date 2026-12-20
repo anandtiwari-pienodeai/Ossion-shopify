@@ -47,7 +47,10 @@
     {%- if product.vendor != blank -%}
       <p class="ossian-search-card__vendor">{{ product.vendor }}</p>
     {%- endif -%}
-    <a href="{{ product.url }}" class="ossian-search-card__title" data-search-product-link>{{ product.title }}</a>
+    <a href="{{ product.url }}" class="ossian-search-card__title" data-search-product-link>
+      {{- product.title -}}
+      {%- render 'ossian-product-size', product: product, inline: true -%}
+    </a>
 
     {%- if rating != blank -%}
       <p class="ossian-search-card__rating">
@@ -62,8 +65,6 @@
         {%- endif -%}
       </p>
     {%- endif -%}
-
-    {%- render 'ossian-product-size', product: product, class: 'ossian-search-card__size' -%}
 
     <div class="ossian-search-card__footer">
       <span class="ossian-search-card__price">
