@@ -89,10 +89,12 @@
 
                 <h3 class="obs__name">{{ product.title }}</h3>
 
-                <div class="obs__rating" aria-label="4.9 stars">
+                {%- capture rating_data -%}{%- render 'ossian-product-rating', product: product, placeholder: true -%}{%- endcapture -%}
+                {%- assign rating_parts = rating_data | split: '|' -%}
+                <div class="obs__rating" aria-label="{{ rating_parts[0] }} stars">
                   <span class="obs__stars" aria-hidden="true">★★★★★</span>
-                  <span class="obs__rating-val">4.9</span>
-                  <span class="obs__rating-count">(210)</span>
+                  <span class="obs__rating-val">{{ rating_parts[0] }}</span>
+                  <span class="obs__rating-count">({{ rating_parts[1] }})</span>
                 </div>
 
                 {%- if display_tags != blank -%}

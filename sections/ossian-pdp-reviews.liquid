@@ -1,13 +1,25 @@
 {{ 'section-ossian-pdp-reviews.css' | asset_url | stylesheet_tag }}
 {%- comment -%}
   Ossian PDP Reviews — horizontally scrolling customer review carousel.
-  Reviews are theme blocks, so placeholder content can be shipped before the
-  store has real Judge.me data. See the Judge.me override at the end of the
-  stylesheet for the app widget itself.
+  Each product shows its own reviews from the product metafield `custom.reviews`
+  (a list of "Product review" metaobjects with fields author, rating, date, title,
+  body, verified, image). Products without any fall back to the section's review
+  blocks, so placeholder content still shows. See the Judge.me override at the end
+  of the stylesheet for the app widget itself.
 {%- endcomment -%}
 
-{%- assign review_blocks = section.blocks | where: 'type', 'review' -%}
-{%- assign review_count = review_blocks.size -%}
+{%- liquid
+  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign product_reviews = product.metafields.custom.reviews.value
+  assign use_product_reviews = false
+  if product_reviews != blank and product_reviews.size > 0
+    assign use_product_reviews = true
+    assign review_items = product_reviews
+  else
+    assign review_items = review_blocks
+  endif
+  assign review_count = review_items.size
+-%}
 
 {%- assign total_score = 0 -%}
 {%- assign c5 = 0 -%}
@@ -15,8 +27,15 @@
 {%- assign c3 = 0 -%}
 {%- assign c2 = 0 -%}
 {%- assign c1 = 0 -%}
-{%- for block in review_blocks -%}
-  {%- assign r = block.settings.rating | times: 1 -%}
+{%- for item in review_items -%}
+  {%- liquid
+    if use_product_reviews
+      # Works with an Integer or a Rating field
+      assign r = item.rating.value.value | default: item.rating.value | times: 1
+    else
+      assign r = item.settings.rating | times: 1
+    endif
+  -%}
   {%- assign total_score = total_score | plus: r -%}
   {%- case r -%}
     {%- when 5 -%}{%- assign c5 = c5 | plus: 1 -%}
@@ -95,23 +114,46 @@
         </button>
 
         <div class="opr__carousel" data-opr-track tabindex="0" role="region" aria-label="Customer reviews">
-          {%- for block in review_blocks -%}
-            {%- assign rating = block.settings.rating | times: 1 -%}
-            {%- assign author = block.settings.author | default: 'Verified Buyer' -%}
-            <article class="opr__card" {{ block.shopify_attributes }}>
+          {%- for item in review_items -%}
+            {%- liquid
+              # One shape for both sources: product review metaobjects or section blocks
+              if use_product_reviews
+                assign rating = item.rating.value.value | default: item.rating.value | times: 1
+                assign author = item.author.value | default: 'Verified Buyer'
+                assign review_verified = item.verified.value
+                assign review_date = item.date.value
+                if review_date != blank
+                  assign review_date = review_date | date: '%-d %b %Y'
+                endif
+                assign review_title = item.title.value
+                assign review_body = item.body.value
+                assign review_image = item.image.value
+                assign review_attributes = ''
+              else
+                assign rating = item.settings.rating | times: 1
+                assign author = item.settings.author | default: 'Verified Buyer'
+                assign review_verified = item.settings.verified
+                assign review_date = item.settings.date
+                assign review_title = item.settings.title
+                assign review_body = item.settings.body
+                assign review_image = item.settings.image
+                assign review_attributes = item.shopify_attributes
+              endif
+            -%}
+            <article class="opr__card" {{ review_attributes }}>
               <div class="opr__card-top">
-                <span class="opr__avatar" aria-hidden="true">{{ author | strip | slice: 0 | upcase }}</span>
+                <span class="opr__avatar" aria-hidden="true">{{ author | strip | slice: 0 | upcase | escape }}</span>
                 <div class="opr__who">
-                  <span class="opr__author">{{ author }}</span>
-                  {%- if block.settings.verified -%}
+                  <span class="opr__author">{{ author | escape }}</span>
+                  {%- if review_verified -%}
                     <span class="opr__verified">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                       Verified Purchase
                     </span>
                   {%- endif -%}
                 </div>
-                {%- if block.settings.date != blank -%}
-                  <span class="opr__date">{{ block.settings.date }}</span>
+                {%- if review_date != blank -%}
+                  <span class="opr__date">{{ review_date | escape }}</span>
                 {%- endif -%}
               </div>
 
@@ -121,20 +163,20 @@
                 {%- endfor -%}
               </div>
 
-              {%- if block.settings.title != blank -%}
-                <h3 class="opr__card-title">{{ block.settings.title }}</h3>
+              {%- if review_title != blank -%}
+                <h3 class="opr__card-title">{{ review_title | escape }}</h3>
               {%- endif -%}
 
-              {%- if block.settings.body != blank -%}
-                <p class="opr__card-body">{{ block.settings.body }}</p>
+              {%- if review_body != blank -%}
+                <p class="opr__card-body">{{ review_body | escape | newline_to_br }}</p>
               {%- endif -%}
 
-              {%- if block.settings.image != blank -%}
+              {%- if review_image != blank -%}
                 <div class="opr__card-media">
                   {{
-                    block.settings.image
+                    review_image
                     | image_url: width: 320
-                    | image_tag: class: 'opr__card-img', loading: 'lazy', widths: '160,320,480', alt: block.settings.title
+                    | image_tag: class: 'opr__card-img', loading: 'lazy', widths: '160,320,480', alt: review_title
                   }}
                 </div>
               {%- endif -%}

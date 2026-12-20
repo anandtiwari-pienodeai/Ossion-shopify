@@ -60,21 +60,11 @@
   {%- endif -%}
 {%- endfor -%}
 
-{%- comment -%} Rating — real review metafields when present, otherwise the same defaults the home page card shows {%- endcomment -%}
-{%- assign rating_raw = card_product.metafields.reviews.rating.value -%}
-{%- assign rating_display = '4.9' -%}
-{%- if rating_raw != blank -%}
-  {%- if rating_raw.rating != blank -%}
-    {%- assign rating_display = rating_raw.rating -%}
-  {%- else -%}
-    {%- assign rating_display = rating_raw -%}
-  {%- endif -%}
-{%- endif -%}
-{%- assign rating_count_raw = card_product.metafields.reviews.rating_count.value -%}
-{%- assign rating_count_display = '210' -%}
-{%- if rating_count_raw != blank -%}
-  {%- assign rating_count_display = rating_count_raw -%}
-{%- endif -%}
+{%- comment -%} Rating — the product's own reviews, else stored rating, else a per-product placeholder {%- endcomment -%}
+{%- capture rating_data -%}{%- render 'ossian-product-rating', product: card_product, placeholder: true -%}{%- endcapture -%}
+{%- assign rating_parts = rating_data | split: '|' -%}
+{%- assign rating_display = rating_parts[0] -%}
+{%- assign rating_count_display = rating_parts[1] -%}
 
 <div class="ossian-plp-card">
   <a href="{{ variant.url | default: card_product.url }}" class="ossian-plp-card__link">
