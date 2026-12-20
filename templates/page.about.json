@@ -300,7 +300,7 @@
       ],
       "settings": {
         "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
-        "image_side": "left",
+        "image_side": "right",
         "bleed": true,
         "image_ratio": "4 / 3",
         "image_ratio_mobile": "4 / 3",
