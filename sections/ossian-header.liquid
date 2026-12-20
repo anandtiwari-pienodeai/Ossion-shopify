@@ -433,8 +433,16 @@
     if (!header || !nav || !inner) return;
     var headerRect = header.getBoundingClientRect();
     var innerRect = inner.getBoundingClientRect();
-    mega.style.left = Math.max(20, nav.getBoundingClientRect().left - headerRect.left - 14) + 'px';
-    mega.style.right = Math.max(20, headerRect.right - innerRect.right + 20) + 'px';
+    var left = Math.max(20, nav.getBoundingClientRect().left - headerRect.left - 14);
+    var right = Math.max(20, headerRect.right - innerRect.right + 20);
+    /* Without the promo panel, keep the menu + products columns at the width they had beside it
+       (2.5 of the 3.6 column fractions) instead of stretching across the freed space */
+    if (mega.classList.contains('ossian-mega--no-promo')) {
+      var full = headerRect.width - left - right;
+      right += Math.max(0, full - Math.max(full * 2.5 / 3.6, 640));
+    }
+    mega.style.left = left + 'px';
+    mega.style.right = right + 'px';
   }
 
   document.querySelectorAll('.ossian-navbar__menu-item--mega').forEach(function (item) {
@@ -859,7 +867,7 @@
 
   /* Promo panel off: menu (left) + products (right) */
   .ossian-mega--no-promo {
-    grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr);
   }
 
   .ossian-mega[hidden] {

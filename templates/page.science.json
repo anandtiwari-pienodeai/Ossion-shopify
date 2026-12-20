@@ -358,8 +358,26 @@
     "ossian_transformation_banner_FAEMUT": {
       "type": "ossian-transformation-banner",
       "settings": {
-        "image": "shopify://shop_images/Science_Banner_copy.webp",
+        "image": "shopify://shop_images/how_it_works_94e11744-9d94-4e9b-b0c8-c1dfbbb64cee.webp",
         "image_mobile": "shopify://shop_images/how_it_works_mobile_size.webp",
+        "alt": "Salon Choice — Real Transformations. Professional care, real results.",
+        "link": "shopify://collections/hair-care"
+      }
+    },
+    "ossian_transformation_banner_YNCDyt": {
+      "type": "ossian-transformation-banner",
+      "settings": {
+        "image": "shopify://shop_images/ingredients_b6b5368d-d6be-4714-af5c-87a87805b658.webp",
+        "image_mobile": "shopify://shop_images/ingredients_mobile_size.webp",
+        "alt": "Salon Choice — Real Transformations. Professional care, real results.",
+        "link": "shopify://collections/hair-care"
+      }
+    },
+    "ossian_transformation_banner_F7Ld4C": {
+      "type": "ossian-transformation-banner",
+      "settings": {
+        "image": "shopify://shop_images/ingredients_b6b5368d-d6be-4714-af5c-87a87805b658.webp",
+        "image_mobile": "shopify://shop_images/sustainability.webp",
         "alt": "Salon Choice — Real Transformations. Professional care, real results.",
         "link": "shopify://collections/hair-care"
       }
@@ -563,6 +581,8 @@
     "science_steps",
     "ossian_science_cards_6Uj8df",
     "ossian_transformation_banner_FAEMUT",
+    "ossian_transformation_banner_YNCDyt",
+    "ossian_transformation_banner_F7Ld4C",
     "ossian_science_cards_gQcEn4",
     "science_marine",
     "science_results",

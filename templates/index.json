@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "ossian_hero_slider": {
@@ -17,7 +8,7 @@
           "settings": {
             "media_type": "image",
             "image": "shopify://shop_images/Category_banner_color.png",
-            "image_mobile": "shopify://shop_images/Category_banner_skin_care.png",
+            "image_mobile": "shopify://shop_images/Science_banner_mobile_size_0ef4ceed-196b-4fa0-a967-34c1d0e1ef91.webp",
             "link": "",
             "link_label": ""
           }
@@ -54,7 +45,7 @@
           "type": "pillar",
           "settings": {
             "image": "shopify://shop_images/hair_care.webp",
-            "video_url": "https://cdn.shopify.com/videos/c/o/v/b80438b456884b9281b824f621c0f630.mp4",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/d435e9e75d364502a5a38aca9aef1d2e.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -69,6 +60,7 @@
           "type": "pillar",
           "settings": {
             "image": "shopify://shop_images/skin_care.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/749175fb5c064ef3a75b8f0ba0681edf.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -83,6 +75,7 @@
           "type": "pillar",
           "settings": {
             "image": "shopify://shop_images/science.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/abf593cff82a4f6cba1cfb3857f25f69.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -97,6 +90,7 @@
           "type": "pillar",
           "settings": {
             "image": "shopify://shop_images/about_us.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/4b6d8f110e694aa1aaee55cbe84b4efa.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
@@ -117,7 +111,7 @@
       "name": "Brand Pillars",
       "settings": {
         "section_height": 680,
-        "hero_image": "shopify://shop_images/1_ff62fbcb-d7e4-4454-b0e5-063fa6934829.png",
+        "hero_image": "shopify://shop_images/ossion_after_main_banner.webp",
         "hero_image_mobile": "shopify://shop_images/Untitled-1_a72fc38a-24a7-41da-a9b4-eb8b80fe7e35.png",
         "hero_alt": "OSSION Professional — Salon science at its best",
         "hero_link": ""
@@ -202,7 +196,7 @@
       "type": "ossian-transformation-banner",
       "settings": {
         "image": "shopify://shop_images/Main_banner_457913a1-b1bb-484e-9bd8-44c6391743e0.png",
-        "image_mobile": "shopify://shop_images/Mobile_size_ec6ce474-ca48-4f29-b5c3-e8cd79273f8c.png",
+        "image_mobile": "shopify://shop_images/hair_banner_webp.webp",
         "alt": "Salon Choice — Real Transformations. Professional care, real results.",
         "link": "shopify://collections/hair-care"
       }
@@ -212,7 +206,7 @@
       "name": "Transformation Banner",
       "settings": {
         "image": "shopify://shop_images/Banner_3_841da071-4eea-4b29-8204-6521889c1ac4.png",
-        "image_mobile": "shopify://shop_images/mobile_size_dff6000f-85ec-4837-bec4-9170bb5708a4.png",
+        "image_mobile": "shopify://shop_images/skin_banner.webp",
         "alt": "",
         "link": "shopify://collections/skin-care"
       }

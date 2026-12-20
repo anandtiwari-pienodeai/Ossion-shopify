@@ -256,6 +256,63 @@
         "anchor_id": ""
       }
     },
+    "ossian_about_split_rm7YWG": {
+      "type": "ossian-about-split",
+      "blocks": {
+        "feature_98yehD": {
+          "type": "feature",
+          "settings": {
+            "icon": "check",
+            "title": "Marine-Based Actives",
+            "text": "Powered by ocean-inspired ingredients selected for hair care"
+          }
+        },
+        "feature_j7BfYY": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Advanced Hair Science",
+            "text": "Technology-driven formulas for stronger, healthier-looking hair."
+          }
+        },
+        "feature_an98YD": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "title": "Professional Performance",
+            "text": "Salon-inspired care designed to deliver reliable results."
+          }
+        },
+        "feature_8xGw4n": {
+          "type": "feature",
+          "settings": {
+            "icon": "people",
+            "title": "Made for Every Hair",
+            "text": "Thoughtfully developed for everyday hair care needs."
+          }
+        }
+      },
+      "block_order": [
+        "feature_98yehD",
+        "feature_j7BfYY",
+        "feature_an98YD",
+        "feature_8xGw4n"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
+        "image_side": "left",
+        "bleed": true,
+        "image_ratio": "4 / 3",
+        "image_ratio_mobile": "4 / 3",
+        "background": "#f2f6fc",
+        "eyebrow": "Why Choose Ossion",
+        "heading": "SCIENCE THAT CARES FOR YOUR HAIR",
+        "text": "<p>We combine marine-based actives with advanced hair science to createprofessional formulas designed for effective, visible hair care.</p>",
+        "button_label": "",
+        "button_link": "",
+        "anchor_id": ""
+      }
+    },
     "about_promise": {
       "type": "ossian-about-banner",
       "name": "Ossion About Banner",
@@ -283,6 +340,7 @@
     "about_science",
     "about_expertise",
     "about_trust",
+    "ossian_about_split_rm7YWG",
     "about_promise"
   ]
 }

@@ -1,8 +1,7 @@
 {%- doc -%}
   Size pill(s) for product cards ("250 ml"). The size comes from the product's `custom.size`
-  metafield, else from the values of its first Size / Volume / Weight / Net quantity option
-  (one pill per value, up to three), else the description's first paragraph when it is a short
-  size line (6 words or fewer). Renders nothing when none of these exists. The same source as the
+  metafield, else from the values of its first Net Weight / Size / Volume / Weight / Net quantity
+  option (one pill per value, up to three). Never the description. Renders nothing when neither exists. The same source as the
   header mega menu and the product page size badge, so one value updates all three.
 
   @param {object} product - The product to show the size of
@@ -20,21 +19,11 @@
   else
     for option in product.options_with_values
       assign option_name = option.name | downcase | strip
-      if option_name == 'size' or option_name == 'volume' or option_name == 'weight' or option_name == 'net quantity' or option_name == 'pack size'
+      if option_name == 'net weight' or option_name == 'size' or option_name == 'volume' or option_name == 'weight' or option_name == 'net quantity' or option_name == 'pack size'
         assign size_values = option.values
         break
       endif
     endfor
-  endif
-
-  # Until custom.size is filled in: the description's first paragraph, when it is a short size line
-  # ("800ml", "10 Volume | 1000ml"). Descriptions pad it with non-breaking spaces, so collapse those.
-  if size_values == blank and product.description != blank
-    assign first_paragraph = product.description | replace: '<br>', '</p>' | replace: '<br/>', '</p>' | replace: '<br />', '</p>' | split: '</p>' | first | strip_html | replace: '&nbsp;', ' ' | replace: ' ', ' '
-    assign first_paragraph_words = first_paragraph | split: ' '
-    if first_paragraph_words.size > 0 and first_paragraph_words.size <= 6
-      assign size_values = first_paragraph_words | join: ' ' | split: '|||'
-    endif
   endif
 -%}
 
