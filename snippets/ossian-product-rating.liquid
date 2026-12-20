@@ -1,6 +1,7 @@
 {%- doc -%}
   Outputs a product's rating as "average|count" (e.g. "4.7|3") for card markup to split.
-  Source order: the product's own reviews (custom.reviews metaobjects), then the
+  Source order: Judge.me (judgeme.badge metafield) when it has reviews, then the
+  product's own reviews (custom.reviews metaobjects), then the
   standard reviews.rating / reviews.rating_count metafields, then — only when
   placeholder is true — a stable per-product placeholder between 4.3 and 4.9.
   Outputs nothing when there is no rating and placeholder is false.
@@ -16,7 +17,13 @@
   assign count = 0
   assign own_reviews = product.metafields.custom.reviews.value
 
-  if own_reviews != blank and own_reviews.size > 0
+  assign jm_badge = product.metafields.judgeme.badge | append: ''
+  assign jm_count = jm_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+
+  if jm_count > 0
+    assign avg = jm_badge | split: "data-average-rating='" | last | split: "'" | first | times: 1.0 | round: 1
+    assign count = jm_count
+  elsif own_reviews != blank and own_reviews.size > 0
     assign total = 0
     for review in own_reviews
       assign r = review.rating.value.value | default: review.rating.value | times: 1

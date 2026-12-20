@@ -19,6 +19,32 @@
     assign review_items = review_blocks
   endif
   assign review_count = review_items.size
+
+  # Judge.me: the app keeps each product's rating summary in judgeme.badge and the
+  # review list markup in judgeme.widget. When the product has Judge.me reviews they
+  # replace the reviews above; the cards are built from that markup by
+  # assets/ossian-judgeme-reviews.js in this section's own card design.
+  assign use_judgeme = false
+  assign jm_count = 0
+  if section.settings.judgeme_enabled
+    assign jm_badge = product.metafields.judgeme.badge | append: ''
+    assign jm_count = jm_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+    assign jm_avg = jm_badge | split: "data-average-rating='" | last | split: "'" | first | plus: 0
+    # Review text comes from the judgeme.widget metafield or, when that is empty
+    # (current Judge.me installs leave it empty), from Judge.me's widget API, which
+    # needs the public token. Without either, keep showing this section's reviews.
+    assign jm_widget = product.metafields.judgeme.widget | append: ''
+    assign jm_has_markup = false
+    if jm_widget contains 'jdgm-rev'
+      assign jm_has_markup = true
+    endif
+    if jm_count > 0
+      if jm_has_markup or section.settings.judgeme_public_token != blank
+        assign use_judgeme = true
+        assign review_count = jm_count
+      endif
+    endif
+  endif
 -%}
 
 {%- assign total_score = 0 -%}
@@ -46,7 +72,11 @@
   {%- endcase -%}
 {%- endfor -%}
 
-{%- if review_count > 0 -%}
+{%- if use_judgeme -%}
+  {%- assign avg_raw = jm_avg | times: 1.0 -%}
+  {%- assign avg_display = avg_raw | round: 1 -%}
+  {%- assign avg_stars = avg_raw | round -%}
+{%- elsif review_count > 0 -%}
   {%- assign avg_raw = total_score | times: 1.0 | divided_by: review_count -%}
   {%- assign avg_display = avg_raw | round: 1 -%}
   {%- assign avg_stars = avg_raw | round -%}
@@ -59,6 +89,15 @@
 
 <section class="opr" id="opr-{{ section.id }}" data-opr>
   <div class="page-width opr__inner">
+  <ossian-judgeme-reviews
+    class="opr__app"
+    {% if use_judgeme %}
+      data-source="judgeme"
+      data-shop-domain="{{ shop.permanent_domain }}"
+      data-product-handle="{{ product.handle }}"
+      data-public-token="{{ section.settings.judgeme_public_token | escape }}"
+    {% endif %}
+  >
 
     <div class="opr__header">
       <div class="opr__headings">
@@ -91,12 +130,12 @@
             </p>
           </div>
 
-          <div class="opr__bars">
+          <div class="opr__bars"{% if use_judgeme %} hidden data-opr-bars{% endif %}>
             {%- assign bar_counts = c5 | append: ',' | append: c4 | append: ',' | append: c3 | append: ',' | append: c2 | append: ',' | append: c1 | split: ',' -%}
             {%- for bar_count in bar_counts -%}
               {%- assign star_label = 5 | minus: forloop.index0 -%}
               {%- assign pct = bar_count | times: 100 | divided_by: review_count -%}
-              <div class="opr__bar-row">
+              <div class="opr__bar-row" data-opr-bar="{{ star_label }}">
                 <span class="opr__bar-label">{{ star_label }}★</span>
                 <span class="opr__bar-track"><span class="opr__bar-fill" style="width: {{ pct }}%;"></span></span>
                 <span class="opr__bar-count">{{ bar_count }}</span>
@@ -105,7 +144,81 @@
           </div>
         </div>
       {%- endif -%}
+
+      {%- if section.settings.judgeme_enabled -%}
+        <button type="button" class="opr__write-btn" data-opr-write aria-haspopup="dialog" aria-controls="opr-dialog-{{ section.id }}" hidden>
+          {{ 'content.ossian_reviews.write_review' | t }}
+        </button>
+      {%- endif -%}
     </div>
+
+    {%- if section.settings.judgeme_enabled -%}
+      {%- comment -%} Popup form; posts to Judge.me's public review endpoint {%- endcomment -%}
+      <dialog class="opr__dialog" id="opr-dialog-{{ section.id }}" data-opr-dialog aria-labelledby="opr-form-title-{{ section.id }}">
+      <form
+        class="opr__form"
+        id="opr-form-{{ section.id }}"
+        data-opr-form
+        data-shop-domain="{{ shop.permanent_domain }}"
+        data-product-id="{{ product.id }}"
+        data-msg-submitting="{{ 'content.ossian_reviews.submitting' | t | escape }}"
+        data-msg-missing="{{ 'content.ossian_reviews.missing_fields' | t | escape }}"
+        data-msg-success="{{ 'content.ossian_reviews.success' | t | escape }}"
+        data-msg-error="{{ 'content.ossian_reviews.error' | t | escape }}"
+        novalidate
+      >
+        <div class="opr__form-head">
+          <h3 class="opr__form-title" id="opr-form-title-{{ section.id }}">{{ 'content.ossian_reviews.form_title' | t }}</h3>
+          <button type="button" class="opr__close" data-opr-cancel aria-label="{{ 'content.ossian_reviews.close' | t }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <fieldset class="opr__form-rating">
+          <legend class="opr__form-label">{{ 'content.ossian_reviews.rating' | t }}</legend>
+          <div class="opr__rate">
+            {%- for i in (1..5) -%}
+              <input type="radio" id="opr-rate-{{ section.id }}-{{ i }}" name="rating" value="{{ i }}" required>
+              <label for="opr-rate-{{ section.id }}-{{ i }}">
+                <span class="visually-hidden">{{ 'content.ossian_reviews.stars' | t: count: i }}</span>
+                {{ star_svg }}
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+
+        <div class="opr__form-row">
+          <label class="opr__field">
+            <span class="opr__form-label">{{ 'content.ossian_reviews.name' | t }}</span>
+            <input type="text" name="name" autocomplete="name" required maxlength="80">
+          </label>
+          <label class="opr__field">
+            <span class="opr__form-label">{{ 'content.ossian_reviews.email' | t }}</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+        </div>
+
+        <label class="opr__field">
+          <span class="opr__form-label">{{ 'content.ossian_reviews.title' | t }}</span>
+          <input type="text" name="title" maxlength="100">
+        </label>
+
+        <label class="opr__field">
+          <span class="opr__form-label">{{ 'content.ossian_reviews.body' | t }}</span>
+          <textarea name="body" rows="4" required maxlength="5000"></textarea>
+        </label>
+
+        <p class="opr__form-note">{{ 'content.ossian_reviews.email_note' | t }}</p>
+
+        <div class="opr__form-actions">
+          <button type="submit" class="opr__submit" data-opr-submit>{{ 'content.ossian_reviews.submit' | t }}</button>
+          <button type="button" class="opr__cancel" data-opr-cancel>{{ 'content.ossian_reviews.cancel' | t }}</button>
+        </div>
+
+        <p class="opr__form-status" role="status" data-opr-status></p>
+      </form>
+      </dialog>
+    {%- endif -%}
 
     {%- if review_count > 0 -%}
       <div class="opr__carousel-wrap">
@@ -114,6 +227,10 @@
         </button>
 
         <div class="opr__carousel" data-opr-track tabindex="0" role="region" aria-label="Customer reviews">
+          {%- if use_judgeme -%}
+            {%- comment -%} Judge.me's review markup; the script turns each review into a card {%- endcomment -%}
+            <template data-opr-source>{{ product.metafields.judgeme.widget }}</template>
+          {%- else -%}
           {%- for item in review_items -%}
             {%- liquid
               # One shape for both sources: product review metaobjects or section blocks
@@ -182,6 +299,7 @@
               {%- endif -%}
             </article>
           {%- endfor -%}
+          {%- endif -%}
         </div>
 
         <button class="opr__nav opr__nav--next" type="button" data-opr-next aria-label="Next reviews">
@@ -190,6 +308,36 @@
       </div>
     {%- endif -%}
 
+    {%- if section.settings.judgeme_enabled -%}
+      {%- comment -%} Card skeleton the script fills for each Judge.me review {%- endcomment -%}
+      <template data-opr-card>
+        <article class="opr__card">
+          <div class="opr__card-top">
+            <span class="opr__avatar" aria-hidden="true" data-field="initial"></span>
+            <div class="opr__who">
+              <span class="opr__author" data-field="author"></span>
+              <span class="opr__verified" data-field="verified" hidden>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified Purchase
+              </span>
+            </div>
+            <span class="opr__date" data-field="date"></span>
+          </div>
+          <div class="opr__stars" role="img" data-field="stars">
+            {%- for i in (1..5) -%}
+              <span class="opr__star" data-star="{{ i }}">{{ star_svg }}</span>
+            {%- endfor -%}
+          </div>
+          <h3 class="opr__card-title" data-field="title"></h3>
+          <p class="opr__card-body" data-field="body"></p>
+          <div class="opr__card-media" data-field="media" hidden>
+            <img class="opr__card-img" src="data:," alt="" loading="lazy" width="160" height="160">
+          </div>
+        </article>
+      </template>
+      <script type="module" src="{{ 'ossian-judgeme-reviews.js' | asset_url }}"></script>
+    {%- endif -%}
+  </ossian-judgeme-reviews>
   </div>
 </section>
 
@@ -280,8 +428,22 @@
       "default": "Customer Reviews"
     },
     {
+      "type": "checkbox",
+      "id": "judgeme_enabled",
+      "label": "Use Judge.me reviews",
+      "info": "Shows Judge.me reviews in this design when the product has any, and adds a Write a review form that sends reviews to Judge.me.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "judgeme_public_token",
+      "label": "Judge.me public API token",
+      "info": "Judge.me → Settings → Integrations → Developers → API token. Use the Public token, never the Private one. Needed to load review text into this design.",
+      "visible_if": "{{ section.settings.judgeme_enabled }}"
+    },
+    {
       "type": "paragraph",
-      "content": "The rating average and breakdown are calculated from the review blocks below."
+      "content": "Without Judge.me reviews, the product's own Reviews field is shown, else the review blocks below. The rating average and breakdown are calculated from whichever reviews are shown."
     }
   ],
   "blocks": [
