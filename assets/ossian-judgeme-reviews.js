@@ -101,6 +101,10 @@ class OssianJudgemeReviews extends HTMLElement {
       shop_domain: shopDomain,
       handle: productHandle,
       per_page: '20',
+      // Judge.me caches this response without varying on Origin, so a copy cached for
+      // another address (preview, myshopify.com, custom domain) fails CORS. Keying the
+      // URL by origin gives each address its own cached copy.
+      origin: window.location.origin,
     }).toString();
 
     try {
