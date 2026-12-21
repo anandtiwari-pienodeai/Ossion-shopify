@@ -11,6 +11,7 @@
   "sections": {
     "about_hero": {
       "type": "ossian-about-banner",
+      "disabled": true,
       "name": "Ossion About Banner",
       "settings": {
         "overlay": 55,
@@ -30,6 +31,7 @@
     },
     "about_story": {
       "type": "ossian-about-split",
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/expo_stall_5714527c-2ce1-4030-a58e-58b82a19a8d8.png",
         "image_side": "right",
@@ -87,6 +89,7 @@
         "value_gentle",
         "value_everyone"
       ],
+      "disabled": true,
       "settings": {
         "background": "#eef3fb"
       }
@@ -129,6 +132,7 @@
         "sci_grade",
         "sci_results"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/Untitled-2_43c6fc88-51b7-41ca-9e7c-6d35a2242d65.png",
         "overlay": 55,
@@ -192,6 +196,7 @@
         "card_color",
         "card_pro"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Our Expertise",
         "heading": "Complete Care for Hair & Skin",
@@ -204,34 +209,38 @@
       "blocks": {
         "trust_quality": {
           "type": "feature",
+          "disabled": true,
           "settings": {
             "icon": "check",
-            "title": "Marine-Based Actives",
-            "text": "Powered by ocean-inspired ingredients selected for hair care"
+            "title": "",
+            "text": ""
           }
         },
         "trust_ingredients": {
           "type": "feature",
+          "disabled": true,
           "settings": {
             "icon": "leaf",
-            "title": "Advanced Hair Science",
-            "text": "Technology-driven formulas for stronger, healthier-looking hair."
+            "title": "",
+            "text": ""
           }
         },
         "trust_loved": {
           "type": "feature",
+          "disabled": true,
           "settings": {
-            "icon": "heart",
+            "icon": "check",
             "title": "Professional Performance",
-            "text": "Salon-inspired care designed to deliver reliable results."
+            "text": ""
           }
         },
         "trust_you": {
           "type": "feature",
+          "disabled": true,
           "settings": {
             "icon": "people",
-            "title": "Made for Every Hair",
-            "text": "Thoughtfully developed for everyday hair care needs."
+            "title": "",
+            "text": ""
           }
         }
       },
@@ -248,9 +257,9 @@
         "image_ratio": "4 / 3",
         "image_ratio_mobile": "4 / 3",
         "background": "#f2f6fc",
-        "eyebrow": "Why Choose Ossion",
-        "heading": "SCIENCE THAT CARES FOR YOUR HAIR",
-        "text": "<p>We combine marine-based actives with advanced hair science to createprofessional formulas designed for effective, visible hair care.</p>",
+        "eyebrow": "about us",
+        "heading": "",
+        "text": "<p>Born from a Vision. Built on Science. Driven by Purpose.<br/>Ossion was founded on a simple observation: Indian consumers and salon professionals deserve access to professional-quality beauty solutions without having to compromise between performance and affordability.<br/>Across the country, we recognised a significant gap. International professional brands had established a strong presence in metropolitan markets, often at premium price points, while many affordable domestic alternatives left room for improvement in performance, formulation and consistency. For middle-class Indian consumers and the salon professionals who serve them, the choice was often limited.</p>",
         "button_label": "",
         "button_link": "",
         "anchor_id": ""
@@ -298,6 +307,7 @@
         "feature_an98YD",
         "feature_8xGw4n"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
         "image_side": "right",
@@ -315,6 +325,7 @@
     },
     "about_promise": {
       "type": "ossian-about-banner",
+      "disabled": true,
       "name": "Ossion About Banner",
       "settings": {
         "overlay": 90,
