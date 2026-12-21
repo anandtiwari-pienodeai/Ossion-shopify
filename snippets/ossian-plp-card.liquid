@@ -105,22 +105,12 @@
 
     <div class="ossian-plp-card__info">
       {%- capture size_label -%}{%- render 'ossian-product-size', product: card_product, label: true, class: 'ossian-plp-card__size' -%}{%- endcapture -%}
-      {%- if card_product.type != blank or size_label != blank -%}
-        <div class="ossian-plp-card__meta">
-          {%- if card_product.type != blank -%}
-            <p class="ossian-plp-card__type">{{ card_product.type | upcase }}</p>
-          {%- endif -%}
-          {{- size_label -}}
-        </div>
+      {%- if card_product.type != blank -%}
+        <p class="ossian-plp-card__type">{{ card_product.type | upcase }}</p>
       {%- endif -%}
 
       <h3 class="ossian-plp-card__name">{{ card_product.title }}</h3>
-
-      <div class="ossian-plp-card__rating" aria-label="{{ rating_display }} stars">
-        <span class="ossian-plp-card__stars" aria-hidden="true">★★★★★</span>
-        <span class="ossian-plp-card__rating-val">{{ rating_display }}</span>
-        <span class="ossian-plp-card__rating-count">({{ rating_count_display }})</span>
-      </div>
+      {{- size_label -}}
 
       {%- if display_tags != blank -%}
         <div class="ossian-plp-card__tags">
@@ -130,6 +120,12 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
+
+      <div class="ossian-plp-card__rating" aria-label="{{ rating_display }} stars">
+        <span class="ossian-plp-card__stars" aria-hidden="true">★★★★★</span>
+        <span class="ossian-plp-card__rating-val">{{ rating_display }}</span>
+        <span class="ossian-plp-card__rating-count">({{ rating_count_display }})</span>
+      </div>
 
       <div class="ossian-plp-card__pricing">
         {%- liquid
@@ -312,15 +308,7 @@
   background: #f2f0ef;
 }
 
-/* Product type on the left, size on the right */
-.ossian-plp-card__meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 0 0 6px;
-}
-
+/* Product type above the name, size (quantity) below it */
 .ossian-plp-card__type {
   min-width: 0;
   font-size: 10px;
@@ -328,11 +316,12 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #146a7d;
-  margin: 0;
+  margin: 0 0 4px;
 }
 
 .ossian-plp-card__size {
-  margin-inline-start: auto;
+  display: block;
+  margin: -5px 0 6px;
   font-size: 11px;
   font-weight: 700;
   color: #1e3a5f;
@@ -355,7 +344,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .ossian-plp-card__stars {
@@ -384,7 +373,7 @@
   gap: 5px;
   max-height: var(--tag-height);
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .ossian-plp-card__tag {
@@ -413,7 +402,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 6px;
-  padding-top: 4px;
+  padding-top: 0;
 }
 
 .ossian-plp-card__price {
@@ -497,15 +486,13 @@
     padding: 9px 10px 6px;
   }
 
-  .ossian-plp-card__meta {
-    margin-bottom: 3px;
-  }
-
   .ossian-plp-card__type {
+    margin-bottom: 3px;
     font-size: 9px;
   }
 
   .ossian-plp-card__size {
+    margin: -2px 0 6px;
     font-size: 10px;
   }
 
