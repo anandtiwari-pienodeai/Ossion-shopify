@@ -130,18 +130,34 @@
       endif
       assign qc_label = block.settings.button_label | default: 'Get started'
     -%}
+    {%- liquid
+      if journey == 'skin'
+        assign q_steps = 4
+      else
+        assign q_steps = 6
+      endif
+    -%}
     <article class="ossian-science__qc{% if block.settings.image == blank %} ossian-science__qc--no-image{% endif %}" {{ block.shopify_attributes }}>
       <div class="ossian-science__qc-inner">
         <div class="ossian-science__qc-body">
-          {%- if block.settings.title != blank or block.settings.subtitle != blank -%}
-            <div class="ossian-science__qc-head">
-              {%- if block.settings.title != blank -%}
-                <h3 class="ossian-science__qc-title">{{ block.settings.title | escape }}</h3>
-              {%- endif -%}
-              {%- if block.settings.subtitle != blank -%}
-                <p class="ossian-science__qc-subtitle">{{ block.settings.subtitle | escape }}</p>
-              {%- endif -%}
-            </div>
+          <div class="ossian-science__qc-brand">
+            {%- if block.settings.logo != blank -%}
+              {{ block.settings.logo | image_url: width: 300 | image_tag: class: 'ossian-science__qc-logo', widths: '150,300', sizes: '90px', loading: 'lazy', alt: shop.name }}
+            {%- else -%}
+              <img class="ossian-science__qc-logo" src="{{ 'ossion-quiz-logo.png' | asset_url }}&width=300" alt="{{ shop.name | escape }}" width="720" height="143" loading="lazy">
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="ossian-science__qc-title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            <span class="ossian-science__qc-step">{{ 'ossian_quiz.step_of' | t: current: 1, total: q_steps }}</span>
+          </div>
+          <ol class="ossian-science__qc-dots" aria-hidden="true">
+            {%- for i in (1..q_steps) -%}
+              <li class="ossian-science__qc-dot{% if forloop.first %} ossian-science__qc-dot--active{% endif %}"></li>
+            {%- endfor -%}
+          </ol>
+          {%- if block.settings.subtitle != blank -%}
+            <p class="ossian-science__qc-subtitle">{{ block.settings.subtitle | escape }}</p>
           {%- endif -%}
           {%- if block.settings.show_question -%}
             <p class="ossian-science__qc-question">{{ q_title_key | t }}</p>
@@ -162,7 +178,7 @@
                 <li class="ossian-science__qc-option">
                   <span class="ossian-science__qc-option-media" aria-hidden="true">
                     {%- if o_image != blank -%}
-                      {{ o_image | image_url: width: 160 | image_tag: class: 'ossian-science__qc-option-img', widths: '80,160', sizes: '60px', loading: 'lazy', alt: '' }}
+                      {{ o_image | image_url: width: 160 | image_tag: class: 'ossian-science__qc-option-img', widths: '80,160', sizes: '48px', loading: 'lazy', alt: '' }}
                     {%- elsif o_fallback != blank -%}
                       <img class="ossian-science__qc-option-img" src="{{ o_fallback }}" alt="" width="160" height="160" loading="lazy">
                     {%- else -%}
@@ -195,7 +211,7 @@
               | image_tag:
                 class: 'ossian-science__qc-img',
                 widths: '300,450,600,800,1000',
-                sizes: '(min-width: 1600px) 14vw, (min-width: 700px) 22vw, 90vw',
+                sizes: '(min-width: 990px) 12vw, (min-width: 750px) 20vw, 90vw',
                 loading: 'lazy',
                 alt: block.settings.image.alt
             }}
@@ -480,7 +496,9 @@
   --qc-slate: #5b6577;
   --qc-border: #d6e1f6;
   --qc-wash: #dfe7fd;
+  --qc-pad: clamp(14px, 1.4vw, 24px);
   position: relative;
+  isolation: isolate;
   container-type: inline-size;
   overflow: hidden;
   background: #f7f8fd;
@@ -490,65 +508,130 @@
 
 .ossian-science__qc:hover { box-shadow: 0 36px 80px rgba(6, 20, 45, 0.5); }
 
+/* Lavender curve behind the photo, as on the quiz page */
+.ossian-science__qc::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -20%;
+  bottom: -20%;
+  right: 0;
+  width: 58%;
+  border-radius: 50% 0 0 50%;
+  background: linear-gradient(180deg, #e8eefc, var(--qc-wash));
+}
+
+.ossian-science__qc--no-image::before { display: none; }
+
+/* Mini quiz screen: content left, photo right */
 .ossian-science__qc-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 34%;
   height: 100%;
 }
 
-/* No position here: the link overlay must size to the whole card, not just the text column */
+.ossian-science__qc--no-image .ossian-science__qc-inner { grid-template-columns: minmax(0, 1fr); }
+
+/* No position on the content: the link overlay must size to the whole card */
 .ossian-science__qc-body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: clamp(18px, 2vw, 32px);
+  padding: var(--qc-pad);
+  padding-inline-end: 10px;
 }
 
-.ossian-science__qc-head {
+.ossian-science__qc-brand {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  margin-bottom: clamp(12px, 1.4vw, 20px);
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.ossian-science__qc-logo {
+  display: block;
+  width: auto;
+  height: 22px;
 }
 
 .ossian-science__qc-title {
   margin: 0;
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid #b9c4dc;
+  font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.4;
   color: var(--qc-ink);
 }
 
+.ossian-science__qc-step {
+  margin-inline-start: auto;
+  font-size: 0.7rem;
+  color: var(--qc-ink);
+  white-space: nowrap;
+}
+
+.ossian-science__qc-dots {
+  display: flex;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.ossian-science__qc-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 1.5px solid #8a96b4;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ossian-science__qc-dot + .ossian-science__qc-dot { margin-inline-start: 12px; }
+
+.ossian-science__qc-dot + .ossian-science__qc-dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 12px;
+  height: 1px;
+  background: #b9c4dc;
+}
+
+.ossian-science__qc-dot--active { border-color: var(--qc-ink); background: var(--qc-ink); }
+
 .ossian-science__qc-subtitle {
-  margin: 0;
-  padding-inline-start: 14px;
-  border-inline-start: 1px solid #b9c4dc;
-  font-size: 0.85rem;
-  line-height: 1.4;
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--qc-slate);
 }
 
 .ossian-science__qc-question {
   margin: 0 0 6px;
-  font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem);
+  font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.45rem);
   font-weight: 800;
   line-height: 1.15;
   color: var(--qc-ink);
 }
 
 .ossian-science__qc-desc {
-  margin: 0 0 clamp(14px, 1.4vw, 20px);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  line-height: 1.4;
   color: var(--qc-slate);
 }
 
 .ossian-science__qc-options {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  margin: 0 0 clamp(16px, 1.6vw, 22px);
+  gap: 7px;
+  margin: 0 0 14px;
   padding: 0;
   list-style: none;
 }
@@ -556,11 +639,12 @@
 .ossian-science__qc-option {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   min-width: 0;
-  padding: 10px 14px 10px 10px;
+  padding: 6px 10px 6px 6px;
   border: 1px solid var(--qc-border);
-  background: rgb(255 255 255 / 0.75);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.85);
   box-shadow: 0 6px 18px rgb(30 60 140 / 0.05);
 }
 
@@ -570,8 +654,8 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--qc-wash);
   color: var(--qc-ink);
@@ -585,33 +669,35 @@
 }
 
 .ossian-science__qc-option-icon { display: inline-flex; }
-.ossian-science__qc-option-icon svg { width: 22px; height: 22px; }
+.ossian-science__qc-option-icon svg { width: 17px; height: 17px; }
 
 .ossian-science__qc-option-text {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
   min-width: 0;
 }
 
 .ossian-science__qc-option-label {
-  font-size: 0.98rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--qc-ink);
 }
 
 .ossian-science__qc-option-hint {
-  font-size: 0.8rem;
+  overflow: hidden;
+  font-size: 0.66rem;
   line-height: 1.3;
   color: var(--qc-slate);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ossian-science__qc-option-check {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+  width: 15px;
+  height: 15px;
   box-sizing: border-box;
   border: 1.5px solid #6d7686;
   border-radius: 50%;
@@ -622,12 +708,13 @@
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-top: auto;
-  padding: 12px 26px;
+  padding: 9px 20px;
+  border-radius: 999px;
   background: var(--qc-ink);
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   transition: background 0.2s;
@@ -648,22 +735,12 @@
   outline-offset: 3px;
 }
 
-/* Narrow card: image on top */
+/* Photo with a curved left edge */
 .ossian-science__qc-media {
   position: relative;
-  order: -1;
   min-width: 0;
-  height: 240px;
   overflow: hidden;
-}
-
-/* Curved wash behind the model, as on the quiz page */
-.ossian-science__qc-media::before {
-  content: '';
-  position: absolute;
-  inset: 25% -15% -40% -15%;
-  border-radius: 50% 50% 0 0;
-  background: var(--qc-wash);
+  clip-path: ellipse(100% 75% at 100% 50%);
 }
 
 .ossian-science__qc-img {
@@ -676,43 +753,30 @@
   object-position: center 20%;
 }
 
-/* Narrow card (desktop row): answers two per row, compact */
-@container (max-width: 559px) {
-  .ossian-science__qc-media { height: 200px; }
-  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .ossian-science__qc-option { gap: 8px; padding: 8px; }
-  .ossian-science__qc-option-media { width: 36px; height: 36px; }
-  .ossian-science__qc-option-icon svg { width: 18px; height: 18px; }
-  .ossian-science__qc-option-label { font-size: 0.85rem; }
-  .ossian-science__qc-option-hint { font-size: 0.7rem; }
-  .ossian-science__qc-option-check { display: none; }
-  .ossian-science__qc-question { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); }
-  .ossian-science__qc-desc { font-size: 0.82rem; }
+/* Wide card (tablet): answers two per row, larger type, like the full quiz */
+@container (min-width: 600px) {
+  .ossian-science__qc-inner { grid-template-columns: minmax(0, 1fr) 36%; }
+  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ossian-science__qc-option { padding: 8px 12px 8px 8px; border-radius: 14px; }
+  .ossian-science__qc-option-media { width: 44px; height: 44px; }
+  .ossian-science__qc-option-label { font-size: 0.95rem; }
+  .ossian-science__qc-option-hint { font-size: 0.75rem; }
+  .ossian-science__qc-logo { height: 28px; }
+  .ossian-science__qc-title { font-size: 0.9rem; }
+  .ossian-science__qc-desc { font-size: 0.85rem; }
 }
 
-@container (min-width: 560px) {
-  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* Wide card: text left, image right with the curved wash, like the quiz page */
-@container (min-width: 640px) {
-  .ossian-science__qc-inner { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
-  .ossian-science__qc--no-image .ossian-science__qc-inner { grid-template-columns: minmax(0, 1fr); }
-  .ossian-science__qc-options { grid-template-columns: minmax(0, 1fr); }
-  .ossian-science__qc-media { order: 0; height: auto; min-height: 100%; }
-  .ossian-science__qc-media::before { inset: -10% 40% -10% -60%; border-radius: 0 50% 50% 0; }
-  .ossian-science__qc-img { inset: 0 0 0 12%; width: 88%; }
-}
-
-@container (min-width: 820px) {
-  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* Mobile: centred, like the rest of the section */
+/* Mobile: photo on top, content centred */
 @media (max-width: 749px) {
-  .ossian-science__qc-body { align-items: center; text-align: center; }
-  .ossian-science__qc-head { justify-content: center; }
-  .ossian-science__qc-options { width: 100%; text-align: start; }
+  .ossian-science__qc::before { display: none; }
+  .ossian-science__qc-inner { grid-template-columns: minmax(0, 1fr); }
+  .ossian-science__qc-media { order: -1; height: 220px; clip-path: none; }
+  .ossian-science__qc-img { object-position: center 25%; }
+  .ossian-science__qc-body { align-items: center; padding-inline-end: var(--qc-pad); text-align: center; }
+  .ossian-science__qc-brand { justify-content: center; }
+  .ossian-science__qc-step { margin-inline-start: 0; }
+  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; text-align: start; }
+  .ossian-science__qc-option-check { display: none; }
   .ossian-science__qc-cta { align-self: center; }
 }
 
@@ -845,6 +909,7 @@
           "info": "Shows the quiz's first question and its options, as written on the quiz page.",
           "default": true
         },
+        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Defaults to the Ossion quiz logo." },
         { "type": "image_picker", "id": "image", "label": "Image" },
         {
           "type": "header",

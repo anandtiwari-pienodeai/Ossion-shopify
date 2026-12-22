@@ -361,7 +361,7 @@
           "settings": {
             "journey": "hair",
             "title": "Hair Care Quiz",
-            "subtitle": "Want a personalised hair routine?",
+            "subtitle": "",
             "show_question": true,
             "image": "shopify://shop_images/Modern_Elegance_in_White.png",
             "button_label": "Get started",
@@ -373,7 +373,7 @@
           "settings": {
             "journey": "skin",
             "title": "Skin Care Quiz",
-            "subtitle": "Want a personalised skin routine?",
+            "subtitle": "",
             "show_question": true,
             "image": "shopify://shop_images/Elegant_South_Asian_Beauty_Portrait.png",
             "button_label": "Get started",
