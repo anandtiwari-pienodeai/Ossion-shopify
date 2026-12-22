@@ -33,13 +33,51 @@
       assign add_to_cart_text = 'products.product.unavailable' | t
     endif
   endif
+
+  # Ossion: colour products get a "Color shades" button above the buttons; it opens the shade chart
+  # popup that the variant picker renders (snippets/ossian-shade-chart.liquid)
+  assign has_shade_option = false
+  for option in product.options_with_values
+    assign option_name_lc = option.name | downcase | strip
+    if option.values.size > 1
+      if option_name_lc == 'color' or option_name_lc == 'colour' or option_name_lc == 'shade'
+        assign has_shade_option = true
+      endif
+    endif
+  endfor
+
+  # Salon-only products are enquiry-only (see snippets/salon-enquiry-button.liquid)
+  if product.metafields.custom.salon_only.value == true
+    assign can_add_to_cart = false
+  endif
 %}
 
 <span
   class="buy-buttons-block buy-buttons-block--{{ block.id }}"
   {{ block.shopify_attributes }}
 >
-  {%- if product != blank -%}
+  {%- if product != blank and product.metafields.custom.salon_only.value == true -%}
+    {%- # Salon-only: no product form, so no Add to Cart, Buy it now or quantity -%}
+    <div
+      class="salon-enquiry-block spacing-style"
+      style="{% render 'spacing-style', settings: block_settings %}"
+    >
+      {%- capture salon_net_weight -%}{%- render 'ossian-pdp-net-weight', product: product -%}{%- endcapture -%}
+      {%- if has_shade_option or salon_net_weight != blank -%}
+        <div class="ossian-buy-meta">
+          {%- if has_shade_option -%}
+            {%- render 'ossian-shade-chart-trigger' -%}
+          {%- endif -%}
+          {{- salon_net_weight -}}
+        </div>
+      {%- endif -%}
+      {% render 'salon-enquiry-button', product: product, variant: variant, class: 'salon-enquiry-cta--block' %}
+      <p class="salon-enquiry-block__note">
+        <span class="salon-enquiry-block__badge">{{ 'salon_enquiry.salon_only_badge' | t }}</span>
+        {{ 'salon_enquiry.salon_only_note' | t }}
+      </p>
+    </div>
+  {%- elsif product != blank -%}
     {%- assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id -%}
     <product-form-component
       data-section-id="{{ section.id }}"
@@ -66,6 +104,11 @@
         {%- if block_settings.gift_card_form and product.gift_card? -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section, block: block -%}
           <span class="buy-buttons-block__bar">
+        {%- endif -%}
+        {%- if has_shade_option -%}
+          <div class="ossian-buy-meta">
+            {%- render 'ossian-shade-chart-trigger' -%}
+          </div>
         {%- endif -%}
         <div
           class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}"
@@ -107,6 +150,7 @@
           {%- endif -%}
 
           {% content_for 'block', type: 'quantity', id: 'quantity' %}
+          {%- render 'ossian-pdp-net-weight', product: product -%}
 
           {%- if has_quantity_rules -%}
             <div

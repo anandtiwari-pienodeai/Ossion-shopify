@@ -354,6 +354,44 @@
       "glow": "Delivers a salon-style facial glow with targeted, skin-loving actives."
     }
   },
+  "salon_enquiry": {
+    "eyebrow": "Salon professionals only",
+    "enquiring_about": "Enquiring about",
+    "salon_only_note": "Available to salon professionals. Enquire for trade pricing.",
+    "salon_only_badge": "Salon only",
+    "cta_short": "Enquire",
+    "submit": "Submit Enquiry on WhatsApp",
+    "submitting": "Opening WhatsApp…",
+    "fineprint": "WhatsApp opens with your enquiry ready to send. Nothing is added to your cart.",
+    "success_heading": "Almost done",
+    "success_body": "Your enquiry is ready in WhatsApp. Press send there and our team will reply with professional pricing.",
+    "open_again": "Open WhatsApp again",
+    "done": "Done",
+    "fields": {
+      "salon_name": "Salon Name",
+      "owner_name": "Owner Name",
+      "contact_number": "Contact Number",
+      "phone_placeholder": "10-digit mobile number"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "phone": "Enter a valid 10-digit Indian mobile number.",
+      "summary": "Please correct the highlighted fields.",
+      "not_configured": "WhatsApp enquiries aren't available right now. Please contact us directly."
+    },
+    "message": {
+      "intro": "Hello, I would like to enquire about purchasing a salon-only product.",
+      "salon_details": "Salon Details:",
+      "product_details": "Product Details:",
+      "product_name": "Product Name",
+      "product_sku": "Product SKU",
+      "variant": "Variant",
+      "product_url": "Product URL",
+      "not_applicable": "N/A",
+      "outro": "Please share the professional pricing and purchasing details.",
+      "thanks": "Thank you."
+    }
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",
@@ -530,6 +568,24 @@
     },
     "ossian_plp": {
       "sort_by": "Sort by:"
+    },
+    "ossian_reviews": {
+      "write_review": "Write a review",
+      "form_title": "Share your experience",
+      "rating": "Your rating",
+      "stars": "{{ count }} stars",
+      "name": "Name",
+      "email": "Email",
+      "title": "Review title (optional)",
+      "body": "Your review",
+      "email_note": "Your email is only used to verify your review and is never shown.",
+      "submit": "Submit review",
+      "submitting": "Submitting…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "missing_fields": "Please add a rating, your name, a valid email and your review.",
+      "success": "Thank you! Your review has been submitted and will appear once it is published.",
+      "error": "Sorry, your review could not be submitted. Please try again."
     },
     "ossian_ymal": {
       "reviews": "reviews",
@@ -773,6 +829,8 @@
       "quantity_minimum": "Minimum of {{ minimum }}",
       "quantity_maximum": "Maximum of {{ maximum }}",
       "in_cart": "in cart",
+      "net_weight": "Net Weight",
+      "color_shades": "Color shades",
       "default_title": "Default Title",
       "sticky_add_to_cart": "Quick add to cart bar",
       "color_number": "Col no: {{ number }}"

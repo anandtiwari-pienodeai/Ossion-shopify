@@ -11,13 +11,22 @@
 
 <section class="oab osc" id="osc-{{ section.id }}" style="--osc-bg: {{ section.settings.background }};">
   <div class="oab-wrap">
-    <div class="oab-intro">
+    <div class="oab-intro osc__intro osc__intro--{{ section.settings.intro_alignment | default: 'center' }}">
       {%- if section.settings.eyebrow != blank -%}
         <p class="oab-eyebrow oab-eyebrow--rules">{{ section.settings.eyebrow | escape }}</p>
       {%- endif -%}
       {%- render 'ossian-about-heading', text: section.settings.heading, class: 'oab-heading--md' -%}
       {%- if section.settings.text != blank -%}
-        <p class="oab-text">{{ section.settings.text | escape }}</p>
+        {%- comment -%} Each line of the setting is its own paragraph {%- endcomment -%}
+        {%- assign text_paragraphs = section.settings.text | newline_to_br | split: '<br />' -%}
+        <div class="oab-text osc__text">
+          {%- for paragraph in text_paragraphs -%}
+            {%- assign paragraph = paragraph | strip -%}
+            {%- if paragraph != blank -%}
+              <p>{{ paragraph | escape }}</p>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
 
@@ -61,7 +70,11 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our Technology" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap words in [brackets] for the blue accent.", "default": "Advanced Hair Science" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "A powerful blend of marine actives and high-performance ingredients, engineered for complete hair care." },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "Start a new line for each paragraph.", "default": "A powerful blend of marine actives and high-performance ingredients, engineered for complete hair care." },
+    { "type": "select", "id": "intro_alignment", "label": "Intro alignment", "info": "Eyebrow, heading and text.", "default": "center", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" }
+    ] },
     { "type": "color", "id": "background", "label": "Background", "default": "#ffffff" }
   ],
   "blocks": [

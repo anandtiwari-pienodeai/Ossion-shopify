@@ -1,5 +1,5 @@
 {%- doc -%}
-  One Salon Choice result: the before/after comparison slider (with the shared icon row
+  One Salon Choice result: one before/after comparison slider, or two when split (with the shared icon row
   under it) beside the recommended-product card. The section renders one per concern pill
   and shows the selected pill's panel; with no pills it renders a single panel.
   Styles live in sections/ossian-salon-choice.liquid.
@@ -10,6 +10,7 @@
   @param {string} ba_sizes - `sizes` value for the before/after images
   @param {object} [before_image] - Before image
   @param {object} [after_image] - After image
+  @param {boolean} [split] - Images hold two people side by side: show each half as its own slider
   @param {object[]} [icon_blocks] - ba_icon blocks for the row under the slider
   @param {object} [product] - Recommended product (image, alt and price)
   @param {object} [image] - Card image; overrides the product image
@@ -56,57 +57,84 @@
   {% endif %}
 >
   <div class="sc2__ba">
-    <div class="sc2__bac" data-sc2-compare>
-      {%- if before_image != blank -%}
-        {{
-          before_image
-          | image_url: width: 1800
-          | image_tag:
-            class: 'sc2__bac-before',
-            loading: 'lazy',
-            widths: '500,800,1100,1400,1800',
-            sizes: ba_sizes,
-            draggable: 'false',
-            alt: 'Before'
-        }}
-      {%- else -%}
-        <div class="sc2__bac-before sc2__bac-ph">Before</div>
-      {%- endif -%}
+    {%- liquid
+      # Split: the before and after images each hold two people side by side, so each half
+      # becomes its own slider card (left half before vs left half after, then the right halves)
+      assign ba_count = 1
+      if split
+        assign ba_count = 2
+      endif
+    -%}
+    <div class="sc2__bac-pair sc2__bac-pair--{{ ba_count }}">
+      {%- for i in (1..ba_count) -%}
+        {%- liquid
+          assign before_alt = 'Before'
+          assign after_alt = 'After'
+          assign half_class = ''
+          if split
+            assign before_alt = 'Before ' | append: i
+            assign after_alt = 'After ' | append: i
+            assign half_class = ' sc2__bac--half sc2__bac--half-' | append: i
+          endif
+        -%}
+        <div class="sc2__bac{{ half_class }}" data-sc2-compare>
+          {%- comment -%} Wrappers are card-sized so the slider's clip-path % matches the card {%- endcomment -%}
+          <div class="sc2__bac-before">
+            {%- if before_image != blank -%}
+              {{
+                before_image
+                | image_url: width: 1800
+                | image_tag:
+                  class: 'sc2__bac-img',
+                  loading: 'lazy',
+                  widths: '500,800,1100,1400,1800',
+                  sizes: ba_sizes,
+                  draggable: 'false',
+                  alt: before_alt
+              }}
+            {%- else -%}
+              <div class="sc2__bac-ph">Before</div>
+            {%- endif -%}
+          </div>
 
-      {%- if after_image != blank -%}
-        {{
-          after_image
-          | image_url: width: 1800
-          | image_tag:
-            class: 'sc2__bac-after',
-            loading: 'lazy',
-            widths: '500,800,1100,1400,1800',
-            sizes: ba_sizes,
-            draggable: 'false',
-            alt: 'After'
-        }}
-      {%- else -%}
-        <div class="sc2__bac-after sc2__bac-ph">After</div>
-      {%- endif -%}
+          <div class="sc2__bac-after">
+            {%- if after_image != blank -%}
+              {{
+                after_image
+                | image_url: width: 1800
+                | image_tag:
+                  class: 'sc2__bac-img',
+                  loading: 'lazy',
+                  widths: '500,800,1100,1400,1800',
+                  sizes: ba_sizes,
+                  draggable: 'false',
+                  alt: after_alt
+              }}
+            {%- else -%}
+              <div class="sc2__bac-ph">After</div>
+            {%- endif -%}
+          </div>
 
-      <div class="sc2__bac-sep"></div>
-      <div class="sc2__bac-handle" aria-hidden="true">
-        <svg viewBox="0 0 44 44" fill="none">
-          <circle cx="22" cy="22" r="21" fill="rgba(0,0,0,0.52)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-          <path d="M16 22 L10 22 M28 22 L34 22 M16 22 L19 19 M16 22 L19 25 M28 22 L25 19 M28 22 L25 25" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <input
-        class="sc2__bac-range"
-        type="range"
-        min="0"
-        max="100"
-        value="50"
-        aria-label="Slide to compare before and after"
-      >
+          <div class="sc2__bac-sep"></div>
+          <div class="sc2__bac-handle" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <circle cx="22" cy="22" r="21" fill="rgba(0,0,0,0.52)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+              <path d="M16 22 L10 22 M28 22 L34 22 M16 22 L19 19 M16 22 L19 25 M28 22 L25 19 M28 22 L25 25" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <input
+            class="sc2__bac-range"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Slide to compare before and after{% if split %} {{ i }}{% endif %}"
+          >
 
-      <span class="sc2__bac-tag sc2__bac-tag--b">BEFORE</span>
-      <span class="sc2__bac-tag sc2__bac-tag--a">AFTER</span>
+          <span class="sc2__bac-tag sc2__bac-tag--b">BEFORE</span>
+          <span class="sc2__bac-tag sc2__bac-tag--a">AFTER</span>
+        </div>
+      {%- endfor -%}
     </div>
 
     {%- if icon_blocks.size > 0 -%}

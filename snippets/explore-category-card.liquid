@@ -8,8 +8,8 @@
     ec_label      - small category label, already resolved by the caller
     ec_name       - title override, used when no product is supplied
     ec_price      - price text override, used when no product is supplied
-    ec_rating     - fallback rating, used when the product has no review metafield
-    ec_reviews    - fallback review count
+    ec_rating     - rating shown when no product is supplied
+    ec_reviews    - review count shown when no product is supplied
     ec_link       - url override
     ec_cta        - button label
     ec_attrs      - block.shopify_attributes string, for the theme editor
@@ -42,13 +42,14 @@
 
   assign rating_val = ec_rating
   assign review_count_val = ec_reviews
-  if ec_product.metafields.reviews.rating.value.rating != blank
-    assign rating_val = ec_product.metafields.reviews.rating.value.rating
-  endif
-  if ec_product.metafields.reviews.rating_count != blank
-    assign review_count_val = ec_product.metafields.reviews.rating_count
-  endif
 -%}
+{%- if ec_product != blank -%}
+  {%- comment -%} Product cards use the product's own reviews, else a per-product rating {%- endcomment -%}
+  {%- capture rating_data -%}{%- render 'ossian-product-rating', product: ec_product, placeholder: true -%}{%- endcapture -%}
+  {%- assign rating_parts = rating_data | split: '|' -%}
+  {%- assign rating_val = rating_parts[0] -%}
+  {%- assign review_count_val = rating_parts[1] -%}
+{%- endif -%}
 
 <div class="explore-cat__card" {{ ec_attrs }}>
   <div class="explore-cat__media">

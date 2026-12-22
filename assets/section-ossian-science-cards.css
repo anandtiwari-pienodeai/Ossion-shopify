@@ -4,6 +4,30 @@
     padding-block: 56px 60px;
   }
 
+  /* Intro text uses the full content width; paragraphs keep a gap between them */
+  .osc__intro .osc__text {
+    max-width: none;
+    width: 100%;
+  }
+
+  .osc__text p {
+    margin: 0 0 1em;
+  }
+
+  .osc__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .osc__intro--left {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  /* Left aligned: keep only the trailing rule after the eyebrow */
+  .osc__intro--left .oab-eyebrow--rules::before {
+    display: none;
+  }
+
   .osc__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

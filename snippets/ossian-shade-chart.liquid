@@ -1,0 +1,423 @@
+{%- doc -%}
+  Shade chart for a colour option: a framed card (optional logo on top) with the shades in a
+  4-column grid under coloured family headers ("Fundamentals", "Warm Brown"…). Each tile shows
+  the shade's swatch image, its number ("4.35") and its name ("Mahogany Golden Brown"); the
+  number is the option value's first word and the name is the rest. Families come from the
+  "Shade families" setting, one per line: `Name | #color | 1, 3, 4`. Shades in no family follow
+  in a group without a header. The chart lives in a popup opened by a "Color shades" button;
+  choosing a tile clicks the matching swatch radio in the variant picker and closes the popup
+  (assets/ossian-shade-chart.js). Rendered by snippets/variant-main-picker.liquid after the
+  option's <fieldset>.
+
+  @param {object} product_option - The colour option (product.options_with_values item)
+  @param {object} product_resource - The product
+  @param {object} block - The variant picker block (settings: shade_groups, shade_chart_logo)
+
+  @example
+  {% render 'ossian-shade-chart',
+    product_option: product_option,
+    product_resource: product_resource,
+    block: block
+  %}
+{%- enddoc -%}
+
+{%- liquid
+  # Collect every listed code so unlisted shades can go in the trailing group
+  assign group_lines = block.settings.shade_groups | newline_to_br | split: '<br />'
+  assign listed_codes = ','
+  for line in group_lines
+    assign parts = line | split: '|'
+    if parts.size > 2
+      assign codes = parts[2] | split: ','
+      for code in codes
+        assign clean_code = code | strip | downcase
+        assign listed_codes = listed_codes | append: clean_code | append: ','
+      endfor
+    endif
+  endfor
+  # Extra line with no header for shades outside every family
+  assign rest_line = '__rest__' | split: ','
+  assign group_lines = group_lines | concat: rest_line
+  assign dialog_id = 'shade-chart-' | append: block.id | append: '-' | append: product_resource.id
+-%}
+
+<script type="module" src="{{ 'ossian-shade-chart.js' | asset_url }}"></script>
+<ossian-shade-chart class="shade-chart-popup">
+  <button
+    type="button"
+    class="shade-chart-popup__open"
+    aria-haspopup="dialog"
+    aria-controls="{{ dialog_id }}"
+    data-shade-chart-open
+  >
+    <svg class="shade-chart-popup__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    {{- 'products.product.color_shades' | t -}}
+  </button>
+
+  <dialog
+    class="shade-chart-popup__dialog"
+    id="{{ dialog_id }}"
+    aria-label="{{ 'products.product.color_shades' | t }}"
+    data-shade-chart-dialog
+  >
+    <button
+      type="button"
+      class="shade-chart-popup__close"
+      aria-label="{{ 'accessibility.close_dialog' | t }}"
+      data-shade-chart-close
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+<div class="shade-chart">
+  {%- if block.settings.shade_chart_logo != blank -%}
+    <div class="shade-chart__logo">
+      {{
+        block.settings.shade_chart_logo
+        | image_url: width: 480
+        | image_tag: loading: 'lazy', widths: '240,360,480', sizes: '240px', alt: block.settings.shade_chart_logo.alt
+      }}
+    </div>
+  {%- endif -%}
+
+  <div class="shade-chart__grid">
+    {%- for line in group_lines -%}
+      {%- liquid
+        assign is_rest = false
+        assign group_name = ''
+        assign group_color = ''
+        assign group_codes = ''
+        if line == '__rest__'
+          assign is_rest = true
+        else
+          assign parts = line | split: '|'
+          if parts.size < 3
+            continue
+          endif
+          assign group_name = parts[0] | strip
+          assign group_color = parts[1] | strip
+          assign group_codes = ','
+          assign codes = parts[2] | split: ','
+          for code in codes
+            assign clean_code = code | strip | downcase
+            assign group_codes = group_codes | append: clean_code | append: ','
+          endfor
+        endif
+
+        # Count members first: the family spans that many columns (max 4)
+        assign member_count = 0
+        for value in product_option.values
+          assign value_code = value.name | split: ' ' | first | downcase
+          assign code_key = ',' | append: value_code | append: ','
+          if is_rest
+            unless listed_codes contains code_key
+              assign member_count = member_count | plus: 1
+            endunless
+          elsif group_codes contains code_key
+            assign member_count = member_count | plus: 1
+          endif
+        endfor
+        if member_count == 0
+          continue
+        endif
+        assign span = member_count
+        if span > 4
+          assign span = 4
+        endif
+      -%}
+      <div class="shade-chart__group" style="--shade-group-span: {{ span }};">
+        {%- if group_name != blank -%}
+          <p class="shade-chart__family" style="--shade-family-color: {{ group_color | default: '#4a4a4a' }};">
+            {{- group_name | escape -}}
+          </p>
+        {%- endif -%}
+
+        {%- for product_option_value in product_option.values -%}
+          {%- liquid
+            assign value_code = product_option_value.name | split: ' ' | first
+            assign code_key = ',' | append: value_code | downcase | append: ','
+            assign in_group = false
+            if is_rest
+              unless listed_codes contains code_key
+                assign in_group = true
+              endunless
+            elsif group_codes contains code_key
+              assign in_group = true
+            endif
+          -%}
+          {%- if in_group -%}
+            {%- assign value_name = product_option_value.name | remove_first: value_code | strip -%}
+            <button
+              type="button"
+              class="shade-chart__tile{% if product_option_value.selected %} shade-chart__tile--selected{% endif %}{% if product_option_value.available == false %} shade-chart__tile--unavailable{% endif %}"
+              aria-label="{{ product_option_value.name | escape }}{% if product_option_value.available == false %} - {{ 'products.product.sold_out' | t }}{% endif %}"
+              aria-pressed="{{ product_option_value.selected }}"
+              data-option-value-id="{{ product_option_value.id }}"
+            >
+              <span class="shade-chart__text" aria-hidden="true">
+                <span class="shade-chart__code">{{ value_code | escape }}</span>
+                {%- if value_name != blank -%}
+                  <span class="shade-chart__name">{{ value_name | escape }}</span>
+                {%- endif -%}
+              </span>
+              <span
+                class="shade-chart__swatch"
+                {% unless product_option_value.swatch.image %}
+                  style="--shade-swatch-color: {{ product_option_value.swatch.color | default: 'transparent' }};"
+                {% endunless %}
+                aria-hidden="true"
+              >
+                {%- if product_option_value.swatch.image -%}
+                  {{
+                    product_option_value.swatch.image
+                    | image_url: width: 240
+                    | image_tag: loading: 'lazy', widths: '120,180,240', sizes: '(min-width: 750px) 120px, 22vw', alt: '', class: 'shade-chart__img'
+                  }}
+                {%- endif -%}
+              </span>
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+  </dialog>
+</ossian-shade-chart>
+
+{% stylesheet %}
+  /* "Color shades" button under the swatches */
+  .shade-chart-popup__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 14px;
+    padding: 10px 18px;
+    border: 1.5px solid #22324f;
+    border-radius: 999px;
+    background: #fff;
+    color: #22324f;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color var(--animation-speed) var(--animation-easing),
+      color var(--animation-speed) var(--animation-easing);
+  }
+
+  .shade-chart-popup__open:hover {
+    background: #22324f;
+    color: #fff;
+  }
+
+  .shade-chart-popup__open:focus-visible {
+    outline: var(--focus-outline-width, 2px) solid var(--color-foreground);
+    outline-offset: var(--focus-outline-offset, 3px);
+  }
+
+  .shade-chart-popup__icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .shade-chart-popup__dialog {
+    width: min(680px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .shade-chart-popup__dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+
+  .shade-chart-popup__dialog[open] {
+    animation: shade-chart-in var(--animation-speed, 0.2s) var(--animation-easing, ease-out);
+  }
+
+  @keyframes shade-chart-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .shade-chart-popup__close {
+    position: sticky;
+    inset-block-start: 8px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-block-end: -44px;
+    margin-inline-start: auto;
+    margin-inline-end: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #22324f;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+    cursor: pointer;
+  }
+
+  .shade-chart-popup__close svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .shade-chart-popup__close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .shade-chart {
+    padding: clamp(10px, 3%, 20px);
+    border-radius: 6px;
+    background: #22324f;
+  }
+
+  .shade-chart__logo {
+    display: flex;
+    justify-content: center;
+    padding: 12px 16px 8px;
+    background: #fff;
+  }
+
+  .shade-chart__logo img {
+    display: block;
+    width: auto;
+    max-width: 60%;
+    height: auto;
+    max-height: 64px;
+  }
+
+  .shade-chart__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: #fff;
+  }
+
+  /* A family spans as many columns as it has shades (up to 4) and lines its tiles up with the grid */
+  .shade-chart__group {
+    display: grid;
+    grid-column: span var(--shade-group-span, 4);
+    grid-template-columns: subgrid;
+    gap: 1px;
+    align-content: start;
+    background: #fff;
+  }
+
+  .shade-chart__family {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 3px 6px;
+    background: var(--shade-family-color);
+    color: #fff;
+    font-size: clamp(0.58rem, 1.6vw, 0.78rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
+  }
+
+  .shade-chart__tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    font: inherit;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    outline: 1px solid #e6e6e6;
+    cursor: pointer;
+  }
+
+  /* Swatch photo sits bottom-left, number and name top-right, as on the printed chart */
+  .shade-chart__swatch {
+    position: absolute;
+    inset-block-end: 4%;
+    inset-inline-start: 4%;
+    width: 72%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: var(--shade-swatch-color, transparent);
+  }
+
+  .shade-chart__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .shade-chart__text {
+    position: absolute;
+    inset-block-start: 4%;
+    inset-inline-end: 5%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: 62%;
+    text-align: end;
+    color: #111;
+  }
+
+  .shade-chart__code {
+    font-size: clamp(0.95rem, 3.4vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .shade-chart__name {
+    margin-block-start: 2px;
+    font-size: clamp(0.5rem, 1.3vw, 0.62rem);
+    line-height: 1.15;
+    color: #333;
+    overflow-wrap: anywhere;
+  }
+
+  .shade-chart__tile:hover {
+    z-index: 1;
+    outline: 2px solid rgb(34 50 79 / 0.4);
+  }
+
+  .shade-chart__tile--selected {
+    z-index: 2;
+    outline: 3px solid #22324f;
+    outline-offset: -3px;
+  }
+
+  .shade-chart__tile:focus-visible {
+    z-index: 2;
+    outline: var(--focus-outline-width, 2px) solid var(--color-foreground);
+    outline-offset: -3px;
+  }
+
+  /* Sold out: still selectable (the page shows the sold-out state), dimmed */
+  .shade-chart__tile--unavailable .shade-chart__swatch,
+  .shade-chart__tile--unavailable .shade-chart__text {
+    opacity: 0.4;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shade-chart-popup__dialog[open] {
+      animation: none;
+    }
+  }
+{% endstylesheet %}

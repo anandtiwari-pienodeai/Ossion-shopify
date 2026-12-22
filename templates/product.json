@@ -46,12 +46,12 @@
             "video_loop": true,
             "hide_variants": false,
             "show_media_badges": true,
-            "media_badge_1": "pH Balanced",
-            "media_badge_1_icon": "leaf",
-            "media_badge_2": "Scalp-Safe",
+            "media_badge_1": "Cruelty-Free",
+            "media_badge_1_icon": "flask",
+            "media_badge_2": "Insoluble Silicons Free",
             "media_badge_2_icon": "shield",
-            "media_badge_3": "Cuticle Care",
-            "media_badge_3_icon": "drop",
+            "media_badge_3": "Paraben Free",
+            "media_badge_3_icon": "leaf",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -199,7 +199,7 @@
               "settings": {
                 "variant_style": "buttons",
                 "show_swatches": false,
-                "color_option_style": "numbered_swatches",
+                "color_option_style": "shade_chart",
                 "alignment": "left",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -284,11 +284,11 @@
                 "heading_1": "Description",
                 "content_1": "{{ closest.product.description }}",
                 "detail_label_1": "Manufactured By:",
-                "detail_value_1": "{{ closest.product.metafields.custom.manufactured_by.value }}",
+                "detail_value_1": "",
                 "detail_label_2": "Country of Origin:",
-                "detail_value_2": "{{ closest.product.metafields.custom.country_of_origin.value }}",
+                "detail_value_2": "",
                 "detail_label_3": "Use Before:",
-                "detail_value_3": "{{ closest.product.metafields.custom.use_before.value }}",
+                "detail_value_3": "",
                 "heading_2": "Shade Description",
                 "content_2": "{{ closest.product.metafields.custom.shade_description | metafield_tag }}",
                 "heading_3": "How To Use",
@@ -601,9 +601,22 @@
       "name": "Trust Ticker",
       "settings": {
         "background_color": "#ffffff",
+        "text_color": "#0b1d4d",
         "scroll_speed": 28,
         "padding_top": 20,
-        "padding_bottom": 20
+        "padding_bottom": 20,
+        "skin_product_types": "Facial Masks, Facial Kit, De-tan, Wax",
+        "hair_product_types": "Shampoo, Conditioner, Hair Mask, Hair Spa, Hair Color, Blonder, Developer, Nano Silk"
+      }
+    },
+    "ossian_marine_banner_p6Ctht": {
+      "type": "ossian-marine-banner",
+      "settings": {
+        "powered_by_label": "POWERED BY",
+        "brand_name": "MARINE TECHNOLOGY",
+        "description": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
+        "cta_label": "Explore Our Science",
+        "cta_url": "shopify://pages/ossion-science"
       }
     },
     "ossian_pdp_reviews": {
@@ -698,7 +711,8 @@
       ],
       "settings": {
         "eyebrow": "REAL RESULTS",
-        "heading": "Customer Reviews"
+        "heading": "Customer Reviews",
+        "judgeme_public_token": "jXArOKM4TpP39iwU6ucswYRxmO0"
       }
     },
     "ossian_pdp_benefits": {
@@ -707,33 +721,33 @@
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "icon_type": "drop",
-            "title": "Anti-Yellow Technology",
-            "description": "Neutralises unwanted yellow tones for a bright, clean blond result."
+            "icon_type": "star",
+            "title": "Professional Quality",
+            "description": "Salon-grade formulations for visible, long-lasting results."
           }
         },
         "benefit_2": {
           "type": "benefit",
           "settings": {
-            "icon_type": "shield",
-            "title": "Fiber Plex Protection",
-            "description": "Strengthens hair bonds during the lightening process to prevent breakage."
+            "icon_type": "drop",
+            "title": "Advanced Formulas",
+            "description": "Blended with high-performance ingredients for healthy, beautiful hair."
           }
         },
         "benefit_3": {
           "type": "benefit",
           "settings": {
-            "icon_type": "star",
-            "title": "Up to 9 Levels Lift",
-            "description": "Achieve dramatic lightening in a single application with maximum precision."
+            "icon_type": "shield",
+            "title": "Safe and Reliable",
+            "description": "Dermatologically tested and safe for regular use."
           }
         },
         "benefit_4": {
           "type": "benefit",
           "settings": {
-            "icon_type": "lab",
-            "title": "Marine Technology",
-            "description": "Ocean-derived actives and sea minerals deliver superior colour results."
+            "icon_type": "heart",
+            "title": "Trusted by Salons",
+            "description": "A preferred choice of hair professionals and beauty salons."
           }
         }
       },
@@ -744,9 +758,9 @@
         "benefit_4"
       ],
       "settings": {
-        "eyebrow": "WHY CHOOSE THIS",
-        "heading": "What Makes It Different",
-        "subheading": "Powered by Marine Technology with advanced science for professional-grade results."
+        "eyebrow": "OSSION",
+        "heading": "WHY CHOOSE OSSION?",
+        "subheading": "Trusted by professionals for high-performance, salon-quality hair care"
       }
     },
     "ossian_instagram_VgRpe7": {
@@ -909,12 +923,13 @@
     },
     "ossian_marine_banner_pdp": {
       "type": "ossian-marine-banner",
+      "disabled": true,
       "settings": {
         "powered_by_label": "POWERED BY",
         "brand_name": "MARINE TECHNOLOGY",
         "description": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
         "cta_label": "Explore Our Science",
-        "cta_url": ""
+        "cta_url": "shopify://pages/ossion-science"
       }
     },
     "ossian_you_may_like": {
@@ -1101,6 +1116,7 @@
     "main",
     "ossian_pdp_tabs",
     "ossian_trust_ticker_c6cjNm",
+    "ossian_marine_banner_p6Ctht",
     "ossian_pdp_reviews",
     "ossian_pdp_benefits",
     "ossian_instagram_VgRpe7",

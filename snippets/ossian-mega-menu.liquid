@@ -3,16 +3,21 @@
 
   Three columns:
     1. The child links. Hovering/focusing one switches column 2 to that child.
-    2. "Bestsellers": the first products of the hovered child's collection (or the
+    2. "Salon Rituals" (heading editable per menu): the first products of the hovered child's collection (or the
        parent's collection when the child isn't a collection link), plus the child's
-       own sub-links when it has any. Product subtitles use the custom.tagline (or
-       custom.subtitle) product metafield, else the start of the description.
-    3. A promo image panel (or eyebrow, heading, text, button beside an image). Content
+       own sub-links when it has any. A product with a Color/Colour/Shade option is
+       one product row followed by a grid of shade swatches, each linking to that shade's variant;
+       a panel with such a product lists only colour products. The line under
+       a product name shows its size: the custom.size product metafield, else
+       custom.tagline / custom.subtitle, else its Net Weight/Size/Volume/Weight option values.
+       The description is never used.
+    3. Optional (show_promo): a promo image panel (or eyebrow, heading, text, button beside an image). Content
        comes from a matching "Mega menu promo" block, falling back to the linked collection.
 
   @param {object} link - Top-level linklist link (with child links)
   @param {string} menu_id - Unique id used to pair the trigger and panel
   @param {object} [promo] - Matching mega_menu_promo block
+  @param {boolean} [show_promo] - Render column 3 (the promo panel). Off: two columns only.
 {%- enddoc -%}
 
 {%- liquid
@@ -42,12 +47,12 @@
   if promo_image != blank and promo.settings.image_layout != 'beside'
     assign promo_cover = true
   endif
-  assign bestsellers_heading = promo.settings.bestsellers_heading | default: 'Bestsellers'
+  assign bestsellers_heading = promo.settings.bestsellers_heading | default: 'Salon Rituals'
   assign products_limit = promo.settings.products_limit | default: 20
 -%}
 
 <div
-  class="ossian-mega"
+  class="ossian-mega{% unless show_promo %} ossian-mega--no-promo{% endunless %}"
   data-mega-menu="{{ menu_id }}"
   hidden
 >
@@ -74,15 +79,10 @@
         if child.type == 'collection_link'
           assign side_collection = child.object
         endif
-        assign side_url = child.url | default: link.url
       -%}
       <div class="ossian-mega__side-panel" data-mega-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
         <div class="ossian-mega__side-head">
           <p class="ossian-mega__side-title">{{ bestsellers_heading }}</p>
-          <a href="{{ side_url }}" class="ossian-mega__side-all">
-            View All
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
         </div>
 
         {%- if child.links.size > 0 -%}
@@ -93,15 +93,111 @@
           </ul>
         {%- endif -%}
 
+        {%- liquid
+          # A colour range (e.g. Chromatic Dream) lists only its colour products, not the
+          # developers and other products that share its collection
+          assign has_shade_product = false
+          for product in side_collection.products limit: products_limit
+            for option in product.options_with_values
+              assign option_name_lc = option.name | downcase | strip
+              if option.values.size > 1
+                if option_name_lc == 'color' or option_name_lc == 'colour' or option_name_lc == 'shade'
+                  assign has_shade_product = true
+                  break
+                endif
+              endif
+            endfor
+            if has_shade_product
+              break
+            endif
+          endfor
+        -%}
         {%- if side_collection.products.size > 0 -%}
           <ul class="ossian-mega__products" role="list">
             {%- for product in side_collection.products limit: products_limit -%}
               {%- liquid
-                assign subtitle = product.metafields.custom.tagline | default: product.metafields.custom.subtitle
+                # Size line under the product name: custom.size metafield, then tagline/subtitle,
+                # then the product's Net Weight/Size/Volume/Weight option values. Never the description.
+                assign subtitle = product.metafields.custom.size.value | default: product.metafields.custom.tagline | default: product.metafields.custom.subtitle
                 if subtitle == blank
-                  assign subtitle = product.description | strip_html | remove_first: product.title | strip | truncatewords: 4, ''
+                  for option in product.options_with_values
+                    assign option_name_lc = option.name | downcase | strip
+                    if option_name_lc == 'net weight' or option_name_lc == 'size' or option_name_lc == 'volume' or option_name_lc == 'weight' or option_name_lc == 'net quantity' or option_name_lc == 'quantity'
+                      assign subtitle = option.values | join: ' / '
+                      break
+                    endif
+                  endfor
                 endif
+
+                # Colour products (e.g. Chromatic Dream) show one row plus a swatch grid of their shades
+                assign shade_option = null
+                for option in product.options_with_values
+                  assign option_name_lc = option.name | downcase | strip
+                  if option.values.size > 1
+                    if option_name_lc == 'color' or option_name_lc == 'colour' or option_name_lc == 'shade'
+                      assign shade_option = option
+                      break
+                    endif
+                  endif
+                endfor
               -%}
+              {%- if shade_option -%}
+                {%- liquid
+                  assign selected_shade = shade_option.selected_value | default: shade_option.values.first
+                  assign shade_group_id = 'OssianMegaShades-' | append: menu_id | append: '-' | append: forloop.parentloop.index | append: '-' | append: product.id
+                -%}
+                <li class="ossian-mega__shade-product">
+                  <a href="{{ product.url }}" class="ossian-mega__product">
+                    <span class="ossian-mega__product-media">
+                      {%- if product.featured_image != blank -%}
+                        {{ product.featured_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: product.title, widths: '90, 180, 270', sizes: '116px' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="ossian-mega__product-info">
+                      <span class="ossian-mega__product-title">{{ product.title }}</span>
+                      {%- if subtitle != blank -%}
+                        <span class="ossian-mega__product-sub">{{ subtitle }}</span>
+                      {%- endif -%}
+                    </span>
+                    <span class="ossian-mega__product-arrow" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+
+                  {%- # One swatch per shade, each linking to that shade's variant. Hovering one shows its name in the label. -%}
+                  <div class="ossian-mega__shades" data-mega-shades>
+                    <p class="ossian-mega__shades-label" id="{{ shade_group_id }}">
+                      <span class="ossian-mega__shades-option">{{ shade_option.name | escape }}</span>
+                      <span data-mega-shade-current data-default="{{ selected_shade.name | escape }}">{{ selected_shade.name | escape }}</span>
+                    </p>
+                    <ul class="ossian-mega__shade-grid" role="list" aria-labelledby="{{ shade_group_id }}">
+                      {%- for shade in shade_option.values -%}
+                        {%- liquid
+                          assign shade_url = shade.variant.url | default: product.url
+                          assign shade_image = shade.swatch.image | default: shade.variant.featured_image
+                        -%}
+                        <li>
+                          <a
+                            href="{{ shade_url }}"
+                            class="ossian-mega__shade{% if shade.name == selected_shade.name %} is-selected{% endif %}"
+                            data-mega-shade="{{ shade.name | escape }}"
+                            title="{{ shade.name | escape }}"
+                          >
+                            <span class="ossian-mega__shade-media"{% if shade_image == blank and shade.swatch.color %} style="background-color: {{ shade.swatch.color }};"{% endif %}>
+                              {%- if shade_image != blank -%}
+                                {{ shade_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', widths: '40, 80', sizes: '36px' }}
+                              {%- endif -%}
+                            </span>
+                            <span class="ossian-mega__shade-name">{{ shade.name | escape }}</span>
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </li>
+                {%- continue -%}
+              {%- endif -%}
+              {%- if has_shade_product -%}{%- continue -%}{%- endif -%}
               <li>
                 <a href="{{ product.url }}" class="ossian-mega__product">
                   <span class="ossian-mega__product-media">
@@ -129,7 +225,9 @@
     {%- endfor -%}
   </div>
 
-  {%- if promo_cover -%}
+  {%- if show_promo != true -%}
+    {%- # Promo panel turned off in the header settings: menu + products only -%}
+  {%- elsif promo_cover -%}
     {%- comment -%} Image only: the banner carries its own copy, so the whole image is the link {%- endcomment -%}
     <a
       href="{{ promo_url }}"
@@ -143,7 +241,7 @@
           loading: 'lazy',
           alt: '',
           widths: '400, 600, 800, 1000, 1200',
-          sizes: '(min-width: 1400px) 520px, 36vw',
+          sizes: '(min-width: 1400px) 400px, 30vw',
           class: 'ossian-mega__promo-bg'
       }}
       <span class="visually-hidden">{{ promo_heading }}: {{ promo_button }}</span>

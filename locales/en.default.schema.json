@@ -212,6 +212,7 @@
   },
   "info": {
     "color_option_style": "Applies to options named Color, Colour or Shade. Captions read \"Col no: 01\", \"Col no: 02\"…",
+    "shade_groups": "One family per line: Name | header color | shade numbers. The number is the first word of each shade (\"4.35 Mahogany Golden Brown\" → 4.35). Shades not listed appear at the end.",
     "cart_badge_tag": "Products with this tag show it as a badge in the cart drawer, e.g. Bestseller. Leave empty for no badge.",
     "cart_delivery_compare": "Optional. Shown crossed out next to the delivery text.",
     "actions_display_style": "Icons are always used on mobile",
@@ -441,6 +442,7 @@
   },
   "options": {
     "numbered_swatches": "Numbered swatches",
+    "shade_chart": "Numbered swatches + shade chart popup",
     "same_as_other_options": "Same as other options",
     "above_carousel": "Above carousel",
     "accent": "Accent",
@@ -842,8 +844,31 @@
       "button_link": "Button link"
     }
   },
+  "ossian_empty_cart": {
+    "header": "Empty cart",
+    "button_label": "Empty cart button label",
+    "text": "Empty cart text",
+    "perk_1": "Perk 1",
+    "perk_2": "Perk 2",
+    "perk_3": "Perk 3",
+    "collection": "Popular picks collection",
+    "collection_info": "Products shown in the empty cart. Leave empty to hide.",
+    "picks_heading": "Popular picks heading",
+    "picks_count": "Number of picks"
+  },
+  "salon_enquiry": {
+    "name": "Salon enquiry",
+    "intro": "Products whose \"Salon only\" metafield (custom.salon_only) is on show an enquiry button instead of Add to Cart. Shoppers fill in their salon details and send them to you on WhatsApp.",
+    "whatsapp_number": "WhatsApp business number",
+    "whatsapp_number_info": "Country code and number, digits only, e.g. 919876543210. Enquiries can't be sent while this is empty.",
+    "cta_label": "Button label",
+    "heading": "Popup heading",
+    "popup_intro": "Popup intro"
+  },
   "settings": {
     "color_option_style": "Color option style",
+    "shade_chart_logo": "Shade chart logo",
+    "shade_groups": "Shade families",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

@@ -47,7 +47,7 @@
   "
 >
   <div class="onl__wrap">
-    <div class="onl__card">
+    <div class="onl__card{% if feature_blocks.size == 0 %} onl__card--no-features{% endif %}">
       {%- if section.settings.show_sparkles -%}
         <svg class="onl__sparkle onl__sparkle--start" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c.6 5.6 3.4 10.4 12 12-8.6 1.6-11.4 6.4-12 12-.6-5.6-3.4-10.4-12-12 8.6-1.6 11.4-6.4 12-12Z"/></svg>
         <svg class="onl__sparkle onl__sparkle--end" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0c.6 5.6 3.4 10.4 12 12-8.6 1.6-11.4 6.4-12 12-.6-5.6-3.4-10.4-12-12 8.6-1.6 11.4-6.4 12-12Z"/></svg>
@@ -163,6 +163,12 @@
   background: #eef4fd var(--onl-bg-desktop) center / cover no-repeat;
 }
 
+/* No benefit icons: drop the empty third column (and its gap) so the form reaches the card's end
+   padding, mirroring the copy at the start */
+.onl__card--no-features {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+
 .onl__sparkle {
   position: absolute;
   z-index: -1;
@@ -206,7 +212,11 @@
 }
 
 /* Form */
-.onl__form-area { min-width: 0; }
+.onl__form-area {
+  justify-self: end;
+  width: 100%;
+  min-width: 0;
+}
 
 .onl__field {
   position: relative;

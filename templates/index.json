@@ -16,8 +16,8 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/main_banner_3.psd_fb71c2ff-d8d5-47ae-a9ca-e2f6473b0068.png",
-            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-12_at_21.51.23.jpg",
+            "image": "shopify://shop_images/Category_banner_color.png",
+            "image_mobile": "shopify://shop_images/Science_banner_mobile_size_0ef4ceed-196b-4fa0-a967-34c1d0e1ef91.webp",
             "link": "",
             "link_label": ""
           }
@@ -26,8 +26,8 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Main_Banner_1_70f9177c-d45b-4992-aaa4-2eceb746aeff.png",
-            "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-12_at_21.53.41.jpg",
+            "image": "shopify://shop_images/Category_banner_skin_care.png",
+            "image_mobile": "shopify://shop_images/Category_banner_color.png",
             "link": "",
             "link_label": ""
           }
@@ -53,57 +53,61 @@
         "pillar_science": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/Ossion_Professional_Hair_Science_Collection.png",
+            "image": "shopify://shop_images/hair_care.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/d435e9e75d364502a5a38aca9aef1d2e.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
             "accent_line2": true,
             "body_text": "",
-            "overlay_opacity": 80,
+            "overlay_opacity": 0,
             "button_label": "",
-            "button_link": ""
+            "button_link": "shopify://collections/hair-care"
           }
         },
         "pillar_haircare": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/Ossion_Essentials_Glow_Lab_Collection.png",
+            "image": "shopify://shop_images/skin_care.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/749175fb5c064ef3a75b8f0ba0681edf.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
             "accent_line2": true,
             "body_text": "",
-            "overlay_opacity": 50,
+            "overlay_opacity": 0,
             "button_label": "",
-            "button_link": ""
+            "button_link": "shopify://collections/skin-care"
           }
         },
         "pillar_promise": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/Cool_Blue_Lab_Cream_Testing_5b03c34c-825b-4d69-8f4b-0fbc1e07c182.png",
+            "image": "shopify://shop_images/science.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/abf593cff82a4f6cba1cfb3857f25f69.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
             "accent_line2": true,
             "body_text": "",
-            "overlay_opacity": 70,
+            "overlay_opacity": 0,
             "button_label": "",
-            "button_link": ""
+            "button_link": "shopify://pages/ossion-science"
           }
         },
         "pillar_sustainability": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/Untitled_design_5.jpg",
+            "image": "shopify://shop_images/about_us.webp",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/4b6d8f110e694aa1aaee55cbe84b4efa.mp4",
             "label": "",
             "heading_line1": "",
             "heading_line2": "",
             "accent_line2": true,
             "body_text": "",
-            "overlay_opacity": 70,
+            "overlay_opacity": 0,
             "button_label": "",
-            "button_link": ""
+            "button_link": "shopify://pages/about-us"
           }
         }
       },
@@ -116,7 +120,7 @@
       "name": "Brand Pillars",
       "settings": {
         "section_height": 680,
-        "hero_image": "shopify://shop_images/Untitled-1_a72fc38a-24a7-41da-a9b4-eb8b80fe7e35.png",
+        "hero_image": "shopify://shop_images/ossion_after_main_banner_79946d35-0a35-4a52-a5f3-89ed03506c15.webp",
         "hero_image_mobile": "shopify://shop_images/Untitled-1_a72fc38a-24a7-41da-a9b4-eb8b80fe7e35.png",
         "hero_alt": "OSSION Professional — Salon science at its best",
         "hero_link": ""
@@ -200,8 +204,8 @@
     "ossian_transformation_banner": {
       "type": "ossian-transformation-banner",
       "settings": {
-        "image": "shopify://shop_images/Banner_2_0fdbfef4-768b-414c-801b-af7e3a71191f.png",
-        "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-12_at_22.00.04.jpg",
+        "image": "shopify://shop_images/Main_banner_457913a1-b1bb-484e-9bd8-44c6391743e0.png",
+        "image_mobile": "shopify://shop_images/hair_banner_webp.webp",
         "alt": "Salon Choice — Real Transformations. Professional care, real results.",
         "link": "shopify://collections/hair-care"
       }
@@ -210,8 +214,8 @@
       "type": "ossian-transformation-banner",
       "name": "Transformation Banner",
       "settings": {
-        "image": "shopify://shop_images/Banner_3.png",
-        "image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-12_at_22.02.31.jpg",
+        "image": "shopify://shop_images/Banner_3_841da071-4eea-4b29-8204-6521889c1ac4.png",
+        "image_mobile": "shopify://shop_images/skin_banner.webp",
         "alt": "",
         "link": "shopify://collections/skin-care"
       }
@@ -220,7 +224,7 @@
       "type": "ossian-best-sellers",
       "name": "Best Sellers",
       "settings": {
-        "heading": "Best Sellers",
+        "heading": "BestSellers",
         "collection": "best-seller-care-products",
         "products_count": 12
       }
@@ -425,18 +429,18 @@
             "icon": "sparkle",
             "label": "Color",
             "subtitle": "Want to refresh your color?",
+            "highlighted": true,
+            "feat_product": "chromatic-dream-permanent-hair-color-creme",
+            "feat_alt": "",
+            "feat_eyebrow": "",
+            "feat_heading_white": "Chromatic Dream Hair Color Crème",
+            "feat_heading_accent": "",
+            "feat_subheading": "Enriched with Amino Acids",
+            "feat_body": "Permanent hair color cream that lets every color tell a story.",
+            "feat_cta_label": "Explore product",
             "collection": "",
             "product": "",
-            "link": "",
-            "highlighted": true,
-            "feat_eyebrow": "Recommended for this result",
-            "feat_cta_label": "Explore product",
-            "feat_body": "Anti-yellow molecules to counteract warm & yellow tones\nNon-damaging & dust-free lightening powder\nAdvanced neutralization with fibre plex",
-            "feat_product": "blonder-fiber-plex-500-gm",
-            "feat_image": "shopify://shop_images/Before_after_banner_8b8919ce-7cf5-466b-be03-a85ca7d8a82c.png",
-            "feat_heading_white": "Blonder  Fibre Plex",
-            "feat_heading_accent": "[blue]",
-            "feat_subheading": "UP TO 9 LEVELS LIFT"
+            "link": ""
           }
         },
         "feature_pill_ymAHji": {
@@ -445,17 +449,18 @@
             "icon": "sparkle",
             "label": "nano silk protein",
             "subtitle": "Want smoother, silkier hair?",
-            "collection": "",
-            "product": "",
-            "link": "",
             "highlighted": false,
-            "feat_eyebrow": "Recommended for this result",
-            "feat_cta_label": "Explore product",
-            "feat_body": "",
             "feat_product": "nano-silk-protein-classic",
+            "feat_alt": "",
+            "feat_eyebrow": "",
             "feat_heading_white": "Nano Silk",
             "feat_heading_accent": "Protein",
-            "feat_subheading": "Smoother, silkier hair"
+            "feat_subheading": "Smoother, silkier hair",
+            "feat_body": "",
+            "feat_cta_label": "Explore product",
+            "collection": "",
+            "product": "",
+            "link": ""
           }
         },
         "feature_pill_9hW9Ma": {
@@ -464,17 +469,18 @@
             "icon": "waves",
             "label": "hair repair spa",
             "subtitle": "Hair feeling dry & damaged?",
-            "collection": "",
-            "product": "",
-            "link": "",
             "highlighted": false,
-            "feat_eyebrow": "Recommended for this result",
-            "feat_cta_label": "Explore product",
-            "feat_body": "",
             "feat_product": "hair-repair-spa-silk-amino-acid",
+            "feat_alt": "",
+            "feat_eyebrow": "",
             "feat_heading_white": "Hair Repair Spa",
             "feat_heading_accent": "Silk Amino Acid",
-            "feat_subheading": "Deep repair for dry, damaged hair"
+            "feat_subheading": "Deep repair for dry, damaged hair",
+            "feat_body": "",
+            "feat_cta_label": "Explore product",
+            "collection": "",
+            "product": "",
+            "link": ""
           }
         },
         "feature_pill_b8cGfP": {
@@ -483,17 +489,18 @@
             "icon": "person",
             "label": "facial kit",
             "subtitle": "Need a fresh, glowing look?",
-            "collection": "",
-            "product": "",
-            "link": "",
             "highlighted": false,
-            "feat_eyebrow": "Recommended for this result",
-            "feat_cta_label": "Explore product",
-            "feat_body": "",
             "feat_product": "hydra-glow-facial-kits",
+            "feat_alt": "",
+            "feat_eyebrow": "Recommended for this result",
             "feat_heading_white": "Hydra Glow",
             "feat_heading_accent": "Facial Kit",
-            "feat_subheading": "10-step glow ritual"
+            "feat_subheading": "10-step glow ritual",
+            "feat_body": "",
+            "feat_cta_label": "Explore product",
+            "collection": "",
+            "product": "",
+            "link": ""
           }
         },
         "feature_pill_KMwVhx": {
@@ -502,17 +509,18 @@
             "icon": "drop",
             "label": "liposoluble wax",
             "subtitle": "Want smooth, clean skin?",
-            "collection": "",
-            "product": "",
-            "link": "",
             "highlighted": false,
-            "feat_eyebrow": "Recommended for this result",
-            "feat_cta_label": "Explore product",
-            "feat_body": "",
             "feat_product": "aloe-vera-liposoluble-wax",
+            "feat_alt": "",
+            "feat_eyebrow": "Recommended for this result",
             "feat_heading_white": "Aloe Vera",
             "feat_heading_accent": "Liposoluble Wax",
-            "feat_subheading": "Smooth, clean skin"
+            "feat_subheading": "Smooth, clean skin",
+            "feat_body": "",
+            "feat_cta_label": "Explore product",
+            "collection": "",
+            "product": "",
+            "link": ""
           }
         },
         "pill_6": {
@@ -521,17 +529,18 @@
             "icon": "shield",
             "label": "de-tan",
             "subtitle": "Looking to remove tan?",
-            "collection": "",
-            "product": "",
-            "link": "",
             "highlighted": false,
-            "feat_eyebrow": "Recommended for this result",
-            "feat_cta_label": "Explore product",
-            "feat_body": "",
             "feat_product": "de-tan-illuminate-500-g",
+            "feat_alt": "",
+            "feat_eyebrow": "Recommended for this result",
             "feat_heading_white": "De-Tan",
             "feat_heading_accent": "Illuminate",
-            "feat_subheading": "Removes tan, restores glow"
+            "feat_subheading": "Removes tan, restores glow",
+            "feat_body": "",
+            "feat_cta_label": "Explore product",
+            "collection": "",
+            "product": "",
+            "link": ""
           }
         }
       },
@@ -548,13 +557,12 @@
         "concern_heading": "Choose Your Concern",
         "strip_bg": "#eef1f8",
         "ba_label": "REAL CLIENT RESULT",
-        "before_image": "shopify://shop_images/Untitled-1_ca0701ac-606c-45b3-b59c-568659c3562d.png",
-        "after_image": "shopify://shop_images/Untitled-2.png",
+        "ba_split": true,
         "ba_width": 65,
-        "feat_product": "blonder-fiber-plex-500-gm",
+        "feat_product": "chromatic-dream-permanent-hair-color-creme",
         "feat_collection": "",
         "feat_link": "",
-        "feat_image": "shopify://shop_images/Before_after_banner_8b8919ce-7cf5-466b-be03-a85ca7d8a82c.png",
+        "feat_image": "shopify://shop_images/IMG_7999.png",
         "feat_alt": "",
         "feat_eyebrow": "",
         "feat_heading_white": "Blonder  Fibre Plex",
@@ -572,7 +580,7 @@
         "reel_1": {
           "type": "reel",
           "settings": {
-            "video_url": "https://cdn.shopify.com/videos/c/o/v/dfc06861678847a8b50cde8d042e294e.mp4",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/b80438b456884b9281b824f621c0f630.mp4",
             "reel_label": "",
             "product": "amber-glow-permanent-hair-color-creme-100ml",
             "product_subtitle": "",
@@ -595,7 +603,7 @@
         "reel_2": {
           "type": "reel",
           "settings": {
-            "video_url": "https://cdn.shopify.com/videos/c/o/v/65ad5c9836f945a4aea9b1b8bc8fef87.mp4",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/6c4abd01db874899af812977430d8df9.mp4",
             "reel_label": "",
             "product": "chromatic-dream-permanent-hair-color-creme-100ml",
             "product_subtitle": "",
@@ -618,7 +626,7 @@
         "reel_3": {
           "type": "reel",
           "settings": {
-            "video_url": "https://cdn.shopify.com/videos/c/o/v/355d10e3f86b4de59f7ff41ffe412ae6.mp4",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/4ff5dce9329c43ce88e39c2fffbd7e96.mp4",
             "reel_label": "",
             "product": "crimson-veil-permanent-hair-color-creme-100ml",
             "product_subtitle": "",
@@ -641,7 +649,7 @@
         "reel_4": {
           "type": "reel",
           "settings": {
-            "video_url": "https://cdn.shopify.com/videos/c/o/v/65ad5c9836f945a4aea9b1b8bc8fef87.mp4",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/b5695955bf91415fbd8b34e431b3cdd8.mp4",
             "reel_label": "",
             "product": "golden-luster-permanent-hair-color-creme-100ml",
             "product_subtitle": "",
@@ -664,32 +672,9 @@
         "reel_5": {
           "type": "reel",
           "settings": {
-            "video_url": "https://cdn.shopify.com/videos/c/o/v/dfc06861678847a8b50cde8d042e294e.mp4",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/bfe2d67904e64a3fa40662a41b74e035.mp4",
             "reel_label": "",
             "product": "silver-mist-permanent-hair-color-creme-100ml",
-            "product_subtitle": "",
-            "product_category": "",
-            "product_url": "",
-            "custom_price": "",
-            "custom_compare_price": "",
-            "discount_label": "",
-            "rating": 0,
-            "review_count": 0,
-            "product_description": "",
-            "product_highlights": "",
-            "feature_1": "",
-            "feature_2": "",
-            "feature_3": "",
-            "feature_4": "",
-            "sizes": ""
-          }
-        },
-        "reel_6": {
-          "type": "reel",
-          "settings": {
-            "video_url": "",
-            "reel_label": "",
-            "product": "",
             "product_subtitle": "",
             "product_category": "",
             "product_url": "",
@@ -713,14 +698,13 @@
         "reel_2",
         "reel_3",
         "reel_4",
-        "reel_5",
-        "reel_6"
+        "reel_5"
       ],
       "name": "Ossion Reels",
       "settings": {
-        "heading": "OSSION",
-        "heading_accent": "gram",
-        "subheading": "Real people. Real results. Real stories",
+        "heading": "REAL PEOPLE. REAL STORIES",
+        "heading_accent": "",
+        "subheading": "Real Results",
         "instagram_handle": "ossionbeauty"
       }
     },
@@ -759,7 +743,7 @@
           "settings": {
             "category": "skin",
             "icon": "leaf",
-            "title": "Skin-Loving Ingredients",
+            "title": "Vegan",
             "description": ""
           }
         },
@@ -795,7 +779,7 @@
           "settings": {
             "category": "hair",
             "icon": "lab",
-            "title": "Premium Formulations",
+            "title": "Paraben & Petrolates Free",
             "description": ""
           }
         }
@@ -1015,17 +999,20 @@
       ],
       "name": "Available On",
       "settings": {
-        "heading": "OUR VALUED SALON CLIENTS"
+        "heading": "Salon Heritage",
+        "text": "Our journey with 500+ salon partners and hair professionals has taught us one thing — Indian hair deserves professional haircare that's truly made for it."
       }
     },
     "ossian_newsletter": {
       "type": "ossian-newsletter",
+      "disabled": true,
       "settings": {
         "background_image": "shopify://shop_images/email_banner.png",
+        "background_image_mobile": "shopify://shop_images/mobile_newsletter.png",
         "show_sparkles": true,
         "page_background": "#ffffff",
         "eyebrow": "Stay Connected",
-        "heading": "Get Beauty Tips,|New Launches & [Exclusive Offers]",
+        "heading": "Get Beauty Tips, New Launches & Exclusive Offers",
         "text": "Subscribe to our newsletter and be the first to know about new products, expert tips and special offers.",
         "placeholder": "Enter your email address",
         "button_label": "Subscribe",
@@ -1034,11 +1021,11 @@
         "heading_accent_color": "#7fb2ff",
         "text_color": "#dbe6f5",
         "feature_title_color": "#ffffff",
-        "eyebrow_color_mobile": "#2f6fd6",
-        "heading_color_mobile": "#13233f",
-        "heading_accent_color_mobile": "#2f6fd6",
-        "text_color_mobile": "#4b5568",
-        "feature_title_color_mobile": "#13233f"
+        "eyebrow_color_mobile": "#7fb2ff",
+        "heading_color_mobile": "#ffffff",
+        "heading_accent_color_mobile": "#7fb2ff",
+        "text_color_mobile": "#dbe6f5",
+        "feature_title_color_mobile": "#ffffff"
       }
     }
   },

@@ -339,6 +339,288 @@
   }
 }
 
+/* ===================== JUDGE.ME: WRITE A REVIEW ===================== */
+.opr__app {
+  display: contents;
+}
+
+.opr__write-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid #1e3a5f;
+  border-radius: 8px;
+  background: #1e3a5f;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.opr__write-btn:hover {
+  background: #fff;
+  color: #1e3a5f;
+}
+
+.opr__write-btn:focus-visible,
+.opr__submit:focus-visible,
+.opr__cancel:focus-visible {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 3px;
+}
+
+.opr__dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #1e3a5f;
+  box-shadow: 0 24px 60px rgb(20 40 74 / 0.25);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.opr__dialog::backdrop {
+  background: rgb(15 28 48 / 0.55);
+}
+
+.opr__dialog[open] {
+  animation: opr-dialog-in 0.22s ease-out;
+}
+
+@keyframes opr-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.opr__form {
+  display: grid;
+  gap: 16px;
+  padding: 26px 28px 28px;
+}
+
+.opr__form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.opr__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f4f9;
+  color: #1e3a5f;
+  cursor: pointer;
+}
+
+.opr__close:hover {
+  background: #e4e9f2;
+}
+
+.opr__close:focus-visible {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 749px) {
+  .opr__form {
+    padding: 20px;
+  }
+}
+
+.opr__form-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e3a5f;
+}
+
+
+.opr__verified[hidden],
+.opr__card-media[hidden] {
+  display: none;
+}
+
+.opr__form-rating {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opr__form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+/* Stars 1→5 in DOM order (keyboard arrows move naturally); :has() lights up every star up to the chosen or hovered one */
+.opr__rate {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.opr__rate input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opr__rate label {
+  color: #dfe4ec;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.opr__rate label svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.opr__rate:has(input[value="1"]:checked) label:nth-of-type(-n+1),
+.opr__rate:has(input[value="2"]:checked) label:nth-of-type(-n+2),
+.opr__rate:has(input[value="3"]:checked) label:nth-of-type(-n+3),
+.opr__rate:has(input[value="4"]:checked) label:nth-of-type(-n+4),
+.opr__rate:has(input[value="5"]:checked) label:nth-of-type(-n+5) {
+  color: #f5a623;
+}
+
+/* Hover previews a rating, overriding the chosen one */
+.opr__rate:hover label {
+  color: #dfe4ec;
+}
+
+.opr__rate:has(label:nth-of-type(1):hover) label:nth-of-type(-n+1),
+.opr__rate:has(label:nth-of-type(2):hover) label:nth-of-type(-n+2),
+.opr__rate:has(label:nth-of-type(3):hover) label:nth-of-type(-n+3),
+.opr__rate:has(label:nth-of-type(4):hover) label:nth-of-type(-n+4),
+.opr__rate:has(label:nth-of-type(5):hover) label:nth-of-type(-n+5) {
+  color: #f5a623;
+}
+
+.opr__rate input:focus-visible + label {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.opr__form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.opr__field {
+  display: block;
+  min-width: 0;
+}
+
+.opr__field input,
+.opr__field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d5dce8;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e3a5f;
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.opr__field textarea {
+  resize: vertical;
+}
+
+.opr__field input:focus,
+.opr__field textarea:focus {
+  outline: none;
+  border-color: #1e3a5f;
+  box-shadow: 0 0 0 3px rgb(30 58 95 / 0.12);
+}
+
+.opr__form-note {
+  margin: -4px 0 0;
+  font-size: 0.78rem;
+  color: #6b7a90;
+}
+
+.opr__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.opr__submit,
+.opr__cancel {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.opr__submit {
+  border: 1.5px solid #1e3a5f;
+  background: #1e3a5f;
+  color: #fff;
+}
+
+.opr__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.opr__cancel {
+  border: 1.5px solid #d5dce8;
+  background: #fff;
+  color: #1e3a5f;
+}
+
+.opr__form-status {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.opr__form-status:empty {
+  display: none;
+}
+
+.opr__form-status[data-state="success"] { color: #2e7d4f; }
+.opr__form-status[data-state="error"] { color: #c0392b; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opr__write-btn,
+  .opr__rate label {
+    transition: none;
+  }
+
+  .opr__dialog[open] {
+    animation: none;
+  }
+}
+
 /* =====================================================================
    Judge.me app widget — force its review list to scroll horizontally
    instead of stacking vertically, for when real reviews replace the

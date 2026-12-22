@@ -1,7 +1,12 @@
 <div class="ossian-available">
-  {%- if section.settings.heading != blank -%}
-    <div class="page-width">
-      <h2 class="ossian-available__heading">{{ section.settings.heading }}</h2>
+  {%- if section.settings.heading != blank or section.settings.text != blank -%}
+    <div class="page-width ossian-available__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ossian-available__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="ossian-available__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
     </div>
   {%- endif -%}
 
@@ -122,13 +127,30 @@
   text-align: center;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin: 0 0 88px;
+  margin: 0;
+}
+
+/* Heading and optional text share the gap above the logos */
+.ossian-available__intro {
+  margin-block-end: 40px;
+}
+
+.ossian-available__text {
+  max-width: 640px;
+  margin: 14px auto 0;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+  color: rgb(30 58 95 / 0.8);
+  text-align: center;
+  text-wrap: pretty;
 }
 
 /* ── Marquee outer: full bleed ── */
 .ossian-available__track-outer {
   overflow: hidden;
   width: 100%;
+  /* Room for the boxed tiles' shadow and hover lift */
+  padding-block: 14px;
   /* Soft fade at the edges */
   mask-image: linear-gradient(
     to right,
@@ -165,30 +187,28 @@
   padding-right: 20px;
 }
 
-/* ── Logo tile ── */
+/* ── Logo tile: each logo sits in its own white box ── */
 .ossian-available__logo {
   flex-shrink: 0;
   width: clamp(100px, 9vw, 140px);
-  height: clamp(100px, 2vw, 140px);
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 20px;
-  overflow: hidden;
+  /* No card: the logo sits straight on the section background */
   text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
 .ossian-available__logo:hover {
   transform: scale(1.06);
-  box-shadow: 0 8px 28px rgba(30,58,95,0.18);
 }
 
+/* Same size as when the logos sat in cards, so the spacing between them is unchanged */
 .ossian-available__logo-img {
-  width: 80%;
-  height: 80%;
+  width: 72%;
+  height: 72%;
   object-fit: contain;
-  border-radius: 0;
 }
 
 .ossian-available__logo-text {
@@ -229,8 +249,8 @@
 /* ── Tablet (769px–1023px) ── */
 @media (min-width: 769px) and (max-width: 1023px) {
   .ossian-available { padding: 44px 0 56px; }
-  .ossian-available__heading { margin: 0 0 56px; }
-  .ossian-available__logo { width: 110px; height: 110px; border-radius: 16px; }
+  .ossian-available__intro { margin-block-end: 32px; }
+  .ossian-available__logo { width: 110px; height: 110px; }
   .ossian-available__inner { gap: 16px; padding-right: 16px; }
 }
 
@@ -240,14 +260,21 @@
 
   .ossian-available__heading {
     font-size: clamp(1.3rem, 5vw, 1.8rem);
-    margin: 0 0 48px;
+  }
+
+  .ossian-available__intro {
+    margin-block-end: 24px;
     padding: 0 16px;
+  }
+
+  .ossian-available__text {
+    margin-block-start: 10px;
+    font-size: 0.92rem;
   }
 
   .ossian-available__logo {
     width: 80px;
     height: 80px;
-    border-radius: 14px;
   }
 
   .ossian-available__logo-text { font-size: 10px; padding: 6px; }
@@ -278,7 +305,7 @@
 
 /* ── Small mobile (≤380px) ── */
 @media (max-width: 380px) {
-  .ossian-available__logo { width: 68px; height: 68px; border-radius: 12px; }
+  .ossian-available__logo { width: 68px; height: 68px; }
   .ossian-available__inner { gap: 10px; padding-right: 10px; }
 }
 {% endstylesheet %}
@@ -294,6 +321,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "WE'RE ALSO AVAILABLE ON"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "info": "Short line under the heading."
     }
   ],
   "blocks": [

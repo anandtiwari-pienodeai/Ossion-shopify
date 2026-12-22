@@ -12,7 +12,7 @@
     "collection_hero": {
       "type": "ossian-collection-hero",
       "settings": {
-        "banner_image": "shopify://shop_images/categor_banner_1.png",
+        "banner_image": "shopify://shop_images/spa_banner_49cfd4b1-246c-42e4-b7d9-5fa8e2903a23.png",
         "banner_link": "",
         "sizing": "natural",
         "banner_height": 400,
@@ -115,6 +115,7 @@
         "tab_9",
         "tab_10"
       ],
+      "disabled": true,
       "settings": {
         "active_tab": ""
       }
@@ -123,7 +124,7 @@
       "type": "main-collection",
       "settings": {
         "products_per_page": 24,
-        "desktop_columns": 3,
+        "desktop_columns": 4,
         "mobile_columns": "2",
         "product_grid_width": "full-width",
         "full_width_on_mobile": true,
@@ -141,7 +142,7 @@
         "brand_name": "MARINE TECHNOLOGY",
         "description": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
         "cta_label": "Explore Our Science",
-        "cta_url": ""
+        "cta_url": "shopify://pages/ossion-science"
       }
     },
     "explore_category": {
@@ -211,7 +212,7 @@
         "cat_4"
       ],
       "settings": {
-        "heading": "EXPLORE MORE CATEGORY",
+        "heading": "EXPLORE MORE PRODUCTS",
         "max_cards": 4,
         "hide_current": true,
         "cta_label": "View all",

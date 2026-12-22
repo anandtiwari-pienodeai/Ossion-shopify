@@ -24,7 +24,8 @@
   {% content_for 'blocks' %}
 {% endcapture %}
 
-{% if section.settings.enable_sticky_add_to_cart %}
+{%- # Salon-only products have no cart button, so no sticky bar either -%}
+{% if section.settings.enable_sticky_add_to_cart and product.metafields.custom.salon_only.value != true %}
   {% liquid
     assign current_variant = product.selected_or_first_available_variant
     # Get the initial quantity based on quantity rules
@@ -176,6 +177,17 @@
   additional_blocks: additional_blocks
 %}
 
+{%- comment -%} Brand display font for the product name (uppercase-only face, bundled in assets) {%- endcomment -%}
+{% style %}
+  @font-face {
+    font-family: 'Capsule X Pro';
+    src: url('{{ 'font-capsule-x-pro-medium-uc.otf' | asset_url }}') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+{% endstyle %}
+
 {% stylesheet %}
   @media screen and (max-width: 749px) {
     /* base.css adds 20px padding inside every section on top of the 16px page margin;
@@ -193,11 +205,14 @@
   /* ── Product title sizing on PDP ─────────────── */
   .product-information .product-details h1 {
     font-size: clamp(1.7rem, 2.6vw, 2.5rem);
-    line-height: 1.2;
-    font-weight: 800;
+    line-height: 1.15;
+    /* Capsule X Pro ships only the Medium weight; 700 makes the browser embolden it */
+    font-weight: 700;
+    font-synthesis: weight;
+    letter-spacing: 0.02em;
     color: #101828;
     margin: 0;
-    font-family: var(--font-primary--family, sans-serif);
+    font-family: 'Capsule X Pro', var(--font-heading--family, sans-serif);
   }
 
   /* ── Product subtitle (metafield) ────────────── */
@@ -835,7 +850,74 @@
     border-radius: 10px;
   }
 
-  .product-information .product-form-buttons > :not(.quantity-selector-wrapper, .quantity-rules, .quantity-label, .volume-pricing, .product-form-text__error) {
+  /* Net weight sits to the right of the quantity selector */
+  .product-information .product-form-buttons > .quantity-selector-wrapper:has(+ .ossian-net-weight) {
+    flex: 0 0 auto;
+  }
+
+  /* Matches the quantity box: same height and radius, pinned to the inline end */
+  .product-information .product-form-buttons > .ossian-net-weight,
+  .product-information .ossian-buy-meta > .ossian-net-weight {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    margin-inline-start: auto;
+    padding: 6px 16px;
+    border-radius: 10px;
+    background: #eef4fd;
+    line-height: 1.15;
+    text-align: end;
+  }
+
+  .product-information .ossian-net-weight__label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+
+  .product-information .ossian-net-weight__value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    overflow-wrap: anywhere;
+  }
+
+  /* Row above the buy / enquire buttons: "Color shades" on the left, net weight on the right */
+  .product-information .ossian-buy-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-block-end: 12px;
+  }
+
+  .product-information .ossian-buy-meta .shade-chart-popup__open {
+    margin-block-start: 0;
+  }
+
+  /* The row's button replaces the one under the swatches; without a chart popup it has nothing to open */
+  .product-information:has([data-shade-chart-trigger]) [data-shade-chart-open],
+  .product-information:not(:has(ossian-shade-chart)) [data-shade-chart-trigger] {
+    display: none;
+  }
+
+  .product-information:not(:has(ossian-shade-chart)) .ossian-buy-meta:not(:has(.ossian-net-weight)) {
+    display: none;
+  }
+
+  /* Shown beside the quantity instead, so drop the picker's duplicate single-value row */
+  .product-information:has(.ossian-net-weight) .variant-option--size {
+    display: none;
+  }
+
+  .product-information .product-form-buttons > :not(.quantity-selector-wrapper, .quantity-rules, .quantity-label, .volume-pricing, .product-form-text__error, .ossian-net-weight) {
     flex: 1 1 100%;
   }
 

@@ -1,0 +1,50 @@
+{%- doc -%}
+  Outputs a product's rating as "average|count" (e.g. "4.7|3") for card markup to split.
+  Source order: Judge.me (judgeme.badge metafield) when it has reviews, then the
+  product's own reviews (custom.reviews metaobjects), then the
+  standard reviews.rating / reviews.rating_count metafields, then — only when
+  placeholder is true — a stable per-product placeholder between 4.3 and 4.9.
+  Outputs nothing when there is no rating and placeholder is false.
+
+  @param {object} product - The product to rate
+  @param {boolean} [placeholder] - Fall back to a placeholder rating (default false)
+
+  @example
+  {%- capture rating_data -%}{%- render 'ossian-product-rating', product: product, placeholder: true -%}{%- endcapture -%}
+{%- enddoc -%}
+{%- liquid
+  assign avg = ''
+  assign count = 0
+  assign own_reviews = product.metafields.custom.reviews.value
+
+  assign jm_badge = product.metafields.judgeme.badge | append: ''
+  assign jm_count = jm_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+
+  if jm_count > 0
+    assign avg = jm_badge | split: "data-average-rating='" | last | split: "'" | first | times: 1.0 | round: 1
+    assign count = jm_count
+  elsif own_reviews != blank and own_reviews.size > 0
+    assign total = 0
+    for review in own_reviews
+      assign r = review.rating.value.value | default: review.rating.value | times: 1
+      assign total = total | plus: r
+    endfor
+    assign count = own_reviews.size
+    assign avg = total | times: 1.0 | divided_by: count | round: 1
+  else
+    assign stored = product.metafields.reviews.rating.value
+    if stored != blank
+      assign avg = stored.rating | default: stored | times: 1.0 | round: 1
+      assign count = product.metafields.reviews.rating_count.value | default: 0
+    elsif placeholder
+      # Placeholder until real reviews exist: varies by product, stable between visits
+      assign tenths = product.id | modulo: 7
+      assign avg = tenths | divided_by: 10.0 | plus: 4.3 | round: 1
+      assign count = product.id | modulo: 260 | plus: 40
+    endif
+  endif
+
+  if avg != blank
+    echo avg | append: '|' | append: count
+  endif
+-%}

@@ -212,7 +212,8 @@
                   {%- render 'ossian-mega-menu',
                     link: link,
                     menu_id: menu_id,
-                    promo: mega_promo
+                    promo: mega_promo,
+                    show_promo: section.settings.mega_menu_show_promo
                   -%}
                 {%- else -%}
                   <a
@@ -432,8 +433,16 @@
     if (!header || !nav || !inner) return;
     var headerRect = header.getBoundingClientRect();
     var innerRect = inner.getBoundingClientRect();
-    mega.style.left = Math.max(20, nav.getBoundingClientRect().left - headerRect.left - 14) + 'px';
-    mega.style.right = Math.max(20, headerRect.right - innerRect.right + 20) + 'px';
+    var left = Math.max(20, nav.getBoundingClientRect().left - headerRect.left - 14);
+    var right = Math.max(20, headerRect.right - innerRect.right + 20);
+    /* Without the promo panel, keep the menu + products columns at the width they had beside it
+       (2.5 of the 3.6 column fractions) instead of stretching across the freed space */
+    if (mega.classList.contains('ossian-mega--no-promo')) {
+      var full = headerRect.width - left - right;
+      right += Math.max(0, full - Math.max(full * 2.5 / 3.6, 640));
+    }
+    mega.style.left = left + 'px';
+    mega.style.right = right + 'px';
   }
 
   document.querySelectorAll('.ossian-navbar__menu-item--mega').forEach(function (item) {
@@ -453,6 +462,7 @@
       closeAll();
       trigger.setAttribute('aria-expanded', 'true');
       mega.hidden = false;
+      mega.querySelectorAll('.ossian-mega__products').forEach(function (list) { list.scrollTop = 0; });
     }
 
     item.addEventListener('mouseenter', function () {
@@ -472,7 +482,13 @@
         el.classList.toggle('is-active', el === childLink);
       });
       mega.querySelectorAll('[data-mega-panel]').forEach(function (panel) {
-        panel.hidden = panel.dataset.megaPanel !== index;
+        var show = panel.dataset.megaPanel === index;
+        /* A newly shown list starts at its first product, not where it was last scrolled */
+        if (show && panel.hidden) {
+          var list = panel.querySelector('.ossian-mega__products');
+          if (list) list.scrollTop = 0;
+        }
+        panel.hidden = !show;
       });
     }
 
@@ -483,6 +499,24 @@
       if (scroller && scroller.scrollHeight > scroller.clientHeight) return;
       event.preventDefault();
     }, { passive: false });
+
+    /* Shade swatches: show the hovered/focused shade's name in the label, restore on leave */
+    function showShade(event) {
+      var swatch = event.target.closest && event.target.closest('[data-mega-shade]');
+      var group = swatch && swatch.closest('[data-mega-shades]');
+      var current = group && group.querySelector('[data-mega-shade-current]');
+      if (current) current.textContent = swatch.dataset.megaShade;
+    }
+    function resetShade(event) {
+      var group = event.target.closest && event.target.closest('[data-mega-shades]');
+      if (!group || (event.relatedTarget && group.contains(event.relatedTarget))) return;
+      var current = group.querySelector('[data-mega-shade-current]');
+      if (current) current.textContent = current.dataset.default;
+    }
+    mega.addEventListener('mouseover', showShade);
+    mega.addEventListener('focusin', showShade);
+    mega.addEventListener('mouseout', resetShade);
+    mega.addEventListener('focusout', resetShade);
 
     mega.querySelectorAll('[data-mega-child]').forEach(function (childLink) {
       childLink.addEventListener('mouseenter', function () { activate(childLink); });
@@ -820,7 +854,7 @@
     z-index: 60;
     display: grid;
     /* Menu (left) - bestsellers (center) - promo image (right) */
-    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.4fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr) minmax(0, 1.1fr);
     grid-template-rows: minmax(0, 1fr);
     /* Fixed height: the bestsellers list scrolls instead of growing the panel */
     height: clamp(360px, 28vw, 420px);
@@ -829,6 +863,11 @@
     box-shadow: 0 24px 60px rgba(10, 23, 48, 0.18);
     overflow: hidden;
     color: #1e3a5f;
+  }
+
+  /* Promo panel off: menu (left) + products (right) */
+  .ossian-mega--no-promo {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr);
   }
 
   .ossian-mega[hidden] {
@@ -1033,7 +1072,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 24px;
+    /* 8px + the list's 16px inner padding = the original 24px gap */
+    margin-bottom: 8px;
   }
 
   .ossian-mega__side-title {
@@ -1041,20 +1081,6 @@
     font-size: clamp(1.25rem, 1.4vw, 1.5rem);
     font-weight: 700;
     color: #1e3a5f;
-  }
-
-  .ossian-mega__side-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: rgb(30 58 95 / 0.8);
-    font-size: 1rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .ossian-mega__side-all:hover {
-    color: #1f5fa8;
   }
 
   .ossian-mega__chips {
@@ -1089,10 +1115,15 @@
     flex: 0 1 auto;
     gap: var(--mega-product-gap);
     min-height: 0;
-    max-height: calc(var(--mega-thumb) * 108 / 116 * 2.5 + var(--mega-product-gap) * 2);
+    --mega-list-fade: 16px;
+    max-height: calc(var(--mega-thumb) * 108 / 116 * 2.5 + var(--mega-product-gap) * 2 + var(--mega-list-fade) * 2);
     list-style: none;
     margin: 0;
-    padding: 0 6px 0 0;
+    /* Inner padding so a scrolled row fades out instead of being cut flush under the heading */
+    padding-block: var(--mega-list-fade);
+    padding-inline: 0 6px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--mega-list-fade), #000 calc(100% - var(--mega-list-fade)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--mega-list-fade), #000 calc(100% - var(--mega-list-fade)), transparent);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -1169,6 +1200,95 @@
     background: #eef2f8;
     color: #1e3a5f;
     transition: background-color 0.2s, color 0.2s;
+  }
+
+  /* Colour products: shade swatches under the product row */
+  .ossian-mega__shades {
+    margin-block-start: 14px;
+  }
+
+  .ossian-mega__shades-label {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    color: rgb(30 58 95 / 0.7);
+  }
+
+  .ossian-mega__shades-option {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1e3a5f;
+  }
+
+  .ossian-mega__shade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 10px 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ossian-mega__shade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: #1e3a5f;
+    text-decoration: none;
+  }
+
+  .ossian-mega__shade-media {
+    display: block;
+    width: 36px;
+    height: 36px;
+    padding: 2px;
+    border: 1.5px solid rgb(30 58 95 / 0.15);
+    border-radius: 6px;
+    background: #f0f4f9;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .ossian-mega__shade-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    object-fit: cover;
+  }
+
+  .ossian-mega__shade:hover .ossian-mega__shade-media,
+  .ossian-mega__shade:focus-visible .ossian-mega__shade-media {
+    border-color: #1f5fa8;
+  }
+
+  .ossian-mega__shade.is-selected .ossian-mega__shade-media {
+    border: 2px solid #1e3a5f;
+  }
+
+  .ossian-mega__shade:focus-visible {
+    outline: 2px solid #1f5fa8;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .ossian-mega__shade-name {
+    max-width: 100%;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: rgb(30 58 95 / 0.75);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ossian-mega__shade.is-selected .ossian-mega__shade-name {
+    font-weight: 700;
+    color: #1e3a5f;
   }
 
   .ossian-mega__product:hover .ossian-mega__product-arrow {
@@ -1956,6 +2076,13 @@
       "info": "Used when no Nav Item blocks are added. Nested sub-menus in this linklist render as dropdowns on desktop and accordions in the mobile drawer."
     },
     {
+      "type": "checkbox",
+      "id": "mega_menu_show_promo",
+      "label": "Show promo panel in mega menus",
+      "info": "The image panel on the right of desktop dropdowns. Off: dropdowns show only the menu and products.",
+      "default": false
+    },
+    {
       "type": "header",
       "content": "Search pop-up"
     },
@@ -2272,7 +2399,7 @@
           "type": "text",
           "id": "bestsellers_heading",
           "label": "Products heading",
-          "default": "Bestsellers"
+          "default": "Salon Rituals"
         },
         {
           "type": "range",
