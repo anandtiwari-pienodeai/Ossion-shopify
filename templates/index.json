@@ -355,12 +355,38 @@
             "label": "MARINE TECHNOLOGY",
             "description": "Harnessing ocean science for effective solutions."
           }
+        },
+        "quiz_hair": {
+          "type": "quiz_card",
+          "settings": {
+            "journey": "hair",
+            "title": "Hair Care Quiz",
+            "subtitle": "Want a personalised hair routine?",
+            "show_question": true,
+            "image": "shopify://shop_images/Modern_Elegance_in_White.png",
+            "button_label": "Get started",
+            "link": ""
+          }
+        },
+        "quiz_skin": {
+          "type": "quiz_card",
+          "settings": {
+            "journey": "skin",
+            "title": "Skin Care Quiz",
+            "subtitle": "Want a personalised skin routine?",
+            "show_question": true,
+            "image": "shopify://shop_images/Elegant_South_Asian_Beauty_Portrait.png",
+            "button_label": "Get started",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "badge_1",
         "badge_2",
-        "badge_3"
+        "badge_3",
+        "quiz_hair",
+        "quiz_skin"
       ],
       "name": "Ossion Science",
       "settings": {
@@ -371,7 +397,8 @@
         "description": "The Ocean is the earth’s oldest living laboratory - a realm of extraordinary depth, perpetual renewal, and silent precision. For millennia, its tides have refined minerals, concentrated bioactive compounds, and cultivated ingredients of rare potency. <br>\n<br> \nThis is haircare and skincare stripped of excess and elevated in purpose. \nNo embellishment. No compromise.",
         "quiz_text": "Curious about what your skin or hair needs?",
         "button_label": "TAKE THE QUIZ",
-        "button_url": "/pages/ossionquiz"
+        "button_url": "/pages/ossionquiz",
+        "show_quiz_bar": false
       }
     },
     "ossian_hair_experience": {

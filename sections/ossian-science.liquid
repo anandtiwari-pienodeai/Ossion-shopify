@@ -1,4 +1,9 @@
-<div class="ossian-science-wrap">
+{%- liquid
+  # Quiz cards turn the section into a row: difference card + one card per quiz
+  assign quiz_cards = section.blocks | where: 'type', 'quiz_card'
+  assign badges = section.blocks | where: 'type', 'badge'
+-%}
+<div class="ossian-science-wrap{% if quiz_cards.size > 0 %} ossian-science-wrap--quiz{% endif %}">
 <div class="ossian-science-wrap__dots" aria-hidden="true"></div>
 <div
   class="ossian-science{% if section.settings.background_link != blank %} oss-banner-host{% endif %}"
@@ -16,7 +21,8 @@
 >
   {%- assign banner_label = section.settings.heading | append: ' ' | append: section.settings.heading_accent | strip -%}
   {%- render 'ossian-banner-link', url: section.settings.background_link, label: banner_label -%}
-  <div class="ossian-science__card page-width">
+  {%- if quiz_cards.size > 0 -%}<div class="ossian-science__layout">{%- endif -%}
+  <div class="ossian-science__card{% if quiz_cards.size == 0 %} page-width{% endif %}">
     {%- if section.settings.heading != blank or section.settings.heading_accent != blank -%}
       <h2 class="ossian-science__heading">
         {%- if section.settings.heading != blank -%}<span>{{ section.settings.heading }}</span>{%- endif -%}
@@ -30,9 +36,9 @@
       <p class="ossian-science__description">{{ section.settings.description }}</p>
     {%- endif -%}
 
-    {%- if section.blocks.size > 0 -%}
+    {%- if badges.size > 0 -%}
       <div class="ossian-science__badges">
-        {%- for block in section.blocks -%}
+        {%- for block in badges -%}
           <div class="ossian-science__badge" {{ block.shopify_attributes }}>
             <div class="ossian-science__badge-icon">
               {%- if block.settings.icon != blank -%}
@@ -74,7 +80,16 @@
       </div>
     {%- endif -%}
 
-    {%- if section.settings.quiz_text != blank or section.settings.button_label != blank -%}
+    {%- liquid
+      # Liquid has no operator precedence, so decide visibility in steps
+      assign show_bar = false
+      if section.settings.show_quiz_bar
+        if section.settings.quiz_text != blank or section.settings.button_label != blank
+          assign show_bar = true
+        endif
+      endif
+    -%}
+    {%- if show_bar -%}
       <div class="ossian-science__quiz">
         <div class="ossian-science__quiz-info">
           <span class="ossian-science__quiz-icon" aria-hidden="true">
@@ -93,6 +108,103 @@
       </div>
     {%- endif -%}
   </div>
+
+  {%- for block in quiz_cards -%}
+    {%- liquid
+      assign journey = block.settings.journey
+      if journey == 'skin'
+        assign q_id = 'skin_feel'
+        assign q_options = 'oily,dry,sensitive,normal' | split: ','
+        assign q_icons = 'drop-oil,flake,sensitive,balance' | split: ','
+      else
+        assign q_id = 'hair_pattern'
+        assign q_options = 'coily,curly,wavy,straight' | split: ','
+        assign q_icons = 'pattern-coily,pattern-curly,pattern-wavy,pattern-straight' | split: ','
+      endif
+      assign q_base = 'ossian_quiz.questions.' | append: q_id
+      assign q_title_key = q_base | append: '.title'
+      assign q_desc_key = q_base | append: '.description'
+      assign qc_url = block.settings.link
+      if qc_url == blank
+        assign qc_url = pages['ossionquiz'].url | default: '/pages/ossionquiz' | append: '?type=' | append: journey
+      endif
+      assign qc_label = block.settings.button_label | default: 'Get started'
+    -%}
+    <article class="ossian-science__qc{% if block.settings.image == blank %} ossian-science__qc--no-image{% endif %}" {{ block.shopify_attributes }}>
+      <div class="ossian-science__qc-inner">
+        <div class="ossian-science__qc-body">
+          {%- if block.settings.title != blank or block.settings.subtitle != blank -%}
+            <div class="ossian-science__qc-head">
+              {%- if block.settings.title != blank -%}
+                <h3 class="ossian-science__qc-title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+              {%- if block.settings.subtitle != blank -%}
+                <p class="ossian-science__qc-subtitle">{{ block.settings.subtitle | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if block.settings.show_question -%}
+            <p class="ossian-science__qc-question">{{ q_title_key | t }}</p>
+            <p class="ossian-science__qc-desc">{{ q_desc_key | t }}</p>
+            <ul class="ossian-science__qc-options" role="list">
+              {%- for option in q_options -%}
+                {%- liquid
+                  assign o_key = q_base | append: '.options.' | append: option
+                  assign o_label = o_key | append: '.label'
+                  assign o_hint = o_key | append: '.hint'
+                  assign img_key = 'option_image_' | append: forloop.index
+                  assign o_image = block.settings[img_key]
+                  assign o_fallback = blank
+                  if journey == 'hair'
+                    assign o_fallback = 'ossion-quiz-pattern-' | append: option | append: '.jpg' | asset_url
+                  endif
+                -%}
+                <li class="ossian-science__qc-option">
+                  <span class="ossian-science__qc-option-media" aria-hidden="true">
+                    {%- if o_image != blank -%}
+                      {{ o_image | image_url: width: 160 | image_tag: class: 'ossian-science__qc-option-img', widths: '80,160', sizes: '60px', loading: 'lazy', alt: '' }}
+                    {%- elsif o_fallback != blank -%}
+                      <img class="ossian-science__qc-option-img" src="{{ o_fallback }}" alt="" width="160" height="160" loading="lazy">
+                    {%- else -%}
+                      <span class="ossian-science__qc-option-icon">{% render 'ossian-quiz-icon', name: q_icons[forloop.index0] %}</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="ossian-science__qc-option-text">
+                    <span class="ossian-science__qc-option-label">{{ o_label | t }}</span>
+                    <span class="ossian-science__qc-option-hint">{{ o_hint | t }}</span>
+                  </span>
+                  <span class="ossian-science__qc-option-check" aria-hidden="true"></span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <a
+            href="{{ qc_url }}"
+            class="ossian-science__qc-cta"
+            aria-label="{{ qc_label | escape }}: {{ block.settings.title | default: journey | escape }}"
+          >
+            {{- qc_label | escape -}}
+            <svg width="16" height="10" viewBox="0 0 20 12" fill="none" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        {%- if block.settings.image != blank -%}
+          <div class="ossian-science__qc-media">
+            {{
+              block.settings.image
+              | image_url: width: 1000
+              | image_tag:
+                class: 'ossian-science__qc-img',
+                widths: '300,450,600,800,1000',
+                sizes: '(min-width: 1600px) 14vw, (min-width: 700px) 22vw, 90vw',
+                loading: 'lazy',
+                alt: block.settings.image.alt
+            }}
+          </div>
+        {%- endif -%}
+      </div>
+    </article>
+  {%- endfor -%}
+  {%- if quiz_cards.size > 0 -%}</div>{%- endif -%}
 </div>
 </div>
 
@@ -320,6 +432,294 @@
   .ossian-science__quiz-info { flex-direction: column; text-align: center; }
   .ossian-science__cta { justify-content: center; }
 }
+
+/* Quiz cards: difference card + one card per quiz. Card styling follows the quiz page (step 1). */
+.ossian-science-wrap--quiz .ossian-science {
+  min-height: 0;
+  padding: clamp(32px, 5vw, 64px) clamp(16px, 3vw, 40px);
+}
+
+.ossian-science__layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+}
+
+.ossian-science__layout .ossian-science__card {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+}
+
+/* Desktop: all three in one row, as in the design */
+@media (min-width: 990px) {
+  .ossian-science__layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .ossian-science__layout .ossian-science__card {
+    grid-column: auto;
+    padding: clamp(20px, 2vw, 32px) clamp(18px, 2vw, 30px);
+  }
+  .ossian-science__layout .ossian-science__heading { font-size: clamp(1.3rem, 1.6vw, 1.9rem); }
+  .ossian-science__layout .ossian-science__description { font-size: clamp(0.82rem, 0.85vw, 0.95rem); }
+  .ossian-science__layout .ossian-science__badge { padding: 0 10px; }
+  .ossian-science__layout .ossian-science__badge-icon { width: clamp(48px, 4vw, 72px); height: clamp(48px, 4vw, 72px); }
+}
+
+@media (max-width: 749px) {
+  .ossian-science__layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ossian-science__qc {
+  --qc-ink: #0b1d4d;
+  --qc-slate: #5b6577;
+  --qc-border: #d6e1f6;
+  --qc-wash: #dfe7fd;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #f7f8fd;
+  box-shadow: 0 30px 70px rgba(6, 20, 45, 0.35);
+  transition: box-shadow 0.25s ease;
+}
+
+.ossian-science__qc:hover { box-shadow: 0 36px 80px rgba(6, 20, 45, 0.5); }
+
+.ossian-science__qc-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+}
+
+/* No position here: the link overlay must size to the whole card, not just the text column */
+.ossian-science__qc-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 32px);
+}
+
+.ossian-science__qc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: clamp(12px, 1.4vw, 20px);
+}
+
+.ossian-science__qc-title {
+  margin: 0;
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--qc-ink);
+}
+
+.ossian-science__qc-subtitle {
+  margin: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid #b9c4dc;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--qc-slate);
+}
+
+.ossian-science__qc-question {
+  margin: 0 0 6px;
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--qc-ink);
+}
+
+.ossian-science__qc-desc {
+  margin: 0 0 clamp(14px, 1.4vw, 20px);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--qc-slate);
+}
+
+.ossian-science__qc-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0 0 clamp(16px, 1.6vw, 22px);
+  padding: 0;
+  list-style: none;
+}
+
+.ossian-science__qc-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--qc-border);
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: 0 6px 18px rgb(30 60 140 / 0.05);
+}
+
+.ossian-science__qc-option-media {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--qc-wash);
+  color: var(--qc-ink);
+}
+
+.ossian-science__qc-option-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ossian-science__qc-option-icon { display: inline-flex; }
+.ossian-science__qc-option-icon svg { width: 22px; height: 22px; }
+
+.ossian-science__qc-option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ossian-science__qc-option-label {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--qc-ink);
+}
+
+.ossian-science__qc-option-hint {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--qc-slate);
+}
+
+.ossian-science__qc-option-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1.5px solid #6d7686;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ossian-science__qc-cta {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 12px 26px;
+  background: var(--qc-ink);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+/* The whole card opens the quiz */
+.ossian-science__qc-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.ossian-science__qc:hover .ossian-science__qc-cta { background: #06123a; }
+
+.ossian-science__qc-cta:focus-visible {
+  outline: 2px solid #2f6fd6;
+  outline-offset: 3px;
+}
+
+/* Narrow card: image on top */
+.ossian-science__qc-media {
+  position: relative;
+  order: -1;
+  min-width: 0;
+  height: 240px;
+  overflow: hidden;
+}
+
+/* Curved wash behind the model, as on the quiz page */
+.ossian-science__qc-media::before {
+  content: '';
+  position: absolute;
+  inset: 25% -15% -40% -15%;
+  border-radius: 50% 50% 0 0;
+  background: var(--qc-wash);
+}
+
+.ossian-science__qc-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Narrow card (desktop row): answers two per row, compact */
+@container (max-width: 559px) {
+  .ossian-science__qc-media { height: 200px; }
+  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ossian-science__qc-option { gap: 8px; padding: 8px; }
+  .ossian-science__qc-option-media { width: 36px; height: 36px; }
+  .ossian-science__qc-option-icon svg { width: 18px; height: 18px; }
+  .ossian-science__qc-option-label { font-size: 0.85rem; }
+  .ossian-science__qc-option-hint { font-size: 0.7rem; }
+  .ossian-science__qc-option-check { display: none; }
+  .ossian-science__qc-question { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); }
+  .ossian-science__qc-desc { font-size: 0.82rem; }
+}
+
+@container (min-width: 560px) {
+  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Wide card: text left, image right with the curved wash, like the quiz page */
+@container (min-width: 640px) {
+  .ossian-science__qc-inner { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .ossian-science__qc--no-image .ossian-science__qc-inner { grid-template-columns: minmax(0, 1fr); }
+  .ossian-science__qc-options { grid-template-columns: minmax(0, 1fr); }
+  .ossian-science__qc-media { order: 0; height: auto; min-height: 100%; }
+  .ossian-science__qc-media::before { inset: -10% 40% -10% -60%; border-radius: 0 50% 50% 0; }
+  .ossian-science__qc-img { inset: 0 0 0 12%; width: 88%; }
+}
+
+@container (min-width: 820px) {
+  .ossian-science__qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile: centred, like the rest of the section */
+@media (max-width: 749px) {
+  .ossian-science__qc-body { align-items: center; text-align: center; }
+  .ossian-science__qc-head { justify-content: center; }
+  .ossian-science__qc-options { width: 100%; text-align: start; }
+  .ossian-science__qc-cta { align-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ossian-science__qc,
+  .ossian-science__qc-cta { transition: none; }
+}
 {% endstylesheet %}
 
 {% schema %}
@@ -372,6 +772,18 @@
       "type": "url",
       "id": "button_url",
       "label": "Quiz button URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quiz_bar",
+      "label": "Show quiz bar",
+      "info": "Turn off when quiz cards are added, so the quiz isn't offered twice.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Quiz cards",
+      "info": "Add Quiz card blocks to show the hair and skin quizzes beside this card."
     }
   ],
   "blocks": [
@@ -406,6 +818,49 @@
           "id": "description",
           "label": "Description",
           "default": "Gentle on skin, tested for safety and purity."
+        }
+      ]
+    },
+    {
+      "type": "quiz_card",
+      "name": "Quiz card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "journey",
+          "label": "Quiz",
+          "options": [
+            { "value": "hair", "label": "Hair" },
+            { "value": "skin", "label": "Skin" }
+          ],
+          "default": "hair"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Hair Quiz" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Want a personalised hair routine?" },
+        {
+          "type": "checkbox",
+          "id": "show_question",
+          "label": "Preview the first question",
+          "info": "Shows the quiz's first question and its options, as written on the quiz page.",
+          "default": true
+        },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "header",
+          "content": "Answer images",
+          "info": "Round pictures beside each answer, in the order shown. Hair falls back to the quiz's texture photos; skin shows icons."
+        },
+        { "type": "image_picker", "id": "option_image_1", "label": "Answer 1 (Coily / Oily)" },
+        { "type": "image_picker", "id": "option_image_2", "label": "Answer 2 (Curly / Dry)" },
+        { "type": "image_picker", "id": "option_image_3", "label": "Answer 3 (Wavy / Sensitive)" },
+        { "type": "image_picker", "id": "option_image_4", "label": "Answer 4 (Straight / Normal)" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Get started" },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty to open the quiz page for this quiz (/pages/ossionquiz?type=hair or skin)."
         }
       ]
     }
