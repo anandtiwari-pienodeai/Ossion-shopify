@@ -11,84 +11,6 @@
   "type": "footer",
   "name": "Footer",
   "sections": {
-    "ossian_about_split_9cEbFe": {
-      "type": "ossian-about-split",
-      "name": "Ossian About Image + Text",
-      "settings": {
-        "image_side": "right",
-        "bleed": true,
-        "image_ratio": "4 / 3",
-        "image_ratio_mobile": "4 / 3",
-        "background": "#f2f6fc",
-        "eyebrow": "The Thinking Behind Ossion",
-        "heading": "",
-        "text": "<p>Our founder, an alumnus of Northeastern University, Boston, graduated in 2021 with a Bachelor's degree in Chemical Engineering and a Master's degree in Engineering Management.<br/>This combination of scientific understanding and management perspective shaped the vision behind Ossion: to approach beauty not merely as a consumer category, but as an industry where formulation science, market understanding and purposeful innovation must work together.</p>",
-        "button_label": "Explore Products",
-        "button_link": "",
-        "anchor_id": ""
-      }
-    },
-    "ossian_about_split_EWNz7q": {
-      "type": "ossian-about-split",
-      "blocks": {
-        "feature_TKBed3": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "check",
-            "title": "",
-            "text": ""
-          }
-        },
-        "feature_RVygBr": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "leaf",
-            "title": "",
-            "text": ""
-          }
-        },
-        "feature_f7jJXh": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "check",
-            "title": "Professional Performance",
-            "text": ""
-          }
-        },
-        "feature_JdeMaW": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "people",
-            "title": "",
-            "text": ""
-          }
-        }
-      },
-      "block_order": [
-        "feature_TKBed3",
-        "feature_RVygBr",
-        "feature_f7jJXh",
-        "feature_JdeMaW"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
-        "image_side": "left",
-        "bleed": true,
-        "image_ratio": "4 / 3",
-        "image_ratio_mobile": "4 / 3",
-        "background": "#f2f6fc",
-        "eyebrow": "about us",
-        "heading": "",
-        "text": "<p>Born from a Vision. Built on Science. Driven by Purpose.<br/>Ossion was founded on a simple observation: Indian consumers and salon professionals deserve access to professional-quality beauty solutions without having to compromise between performance and affordability.<br/>Across the country, we recognised a significant gap. International professional brands had established a strong presence in metropolitan markets, often at premium price points, while many affordable domestic alternatives left room for improvement in performance, formulation and consistency. For middle-class Indian consumers and the salon professionals who serve them, the choice was often limited.</p>",
-        "button_label": "",
-        "button_link": "",
-        "anchor_id": ""
-      }
-    },
     "ossian_footer_main": {
       "type": "ossian-footer",
       "name": "OSSION Footer",
@@ -162,8 +84,6 @@
     }
   },
   "order": [
-    "ossian_about_split_9cEbFe",
-    "ossian_about_split_EWNz7q",
     "ossian_footer_main"
   ]
 }

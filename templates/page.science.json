@@ -193,6 +193,7 @@
         "eyebrow": "The problem we are solving",
         "heading": "Why conventional hair care is structurally limited",
         "text": "The hair shaft is made of keratin, a coiled protein structure with three layers: the medulla (core), cortex (body), and cuticle (outer shell). When you process hair with colour, bleach, heat, or alkaline chemicals, you break disulfide bonds in the cortex. The cuticle lifts. Moisture escapes. Tensile strength drops. Most repair products address this with silicones and film-forming polymers. They coat the cuticle from the outside, which reduces friction and adds shine. That's why your hair feels better after using them — but the cortex is still damaged. The effect disappears when you wash.\nMarine bioactives work differently because they're structurally compatible with keratin in a way synthetic compounds aren't. The marine environment is high in the same amino acids that make up human hair: cysteine, glycine, and hydroxyproline. Compounds that thrive in that environment have evolved mechanisms to protect, cross-link, and rebuild protein structures under stress. That's the biological basis for why they work in hair care — and why the results persist.",
+        "intro_alignment": "center",
         "background": "#ffffff"
       }
     },
@@ -257,6 +258,7 @@
         "eyebrow": "OUR APPROACH",
         "heading": "Most haircare and skincare stop at the surface. We start 3,000 metres below it",
         "text": "",
+        "intro_alignment": "center",
         "background": "#f4f8fe"
       }
     },
@@ -352,6 +354,7 @@
         "eyebrow": "",
         "heading": "",
         "text": "",
+        "intro_alignment": "center",
         "background": "#f4f8fe"
       }
     },
@@ -369,15 +372,6 @@
       "settings": {
         "image": "shopify://shop_images/ingredients_b6b5368d-d6be-4714-af5c-87a87805b658.webp",
         "image_mobile": "shopify://shop_images/ingredients_mobile_size.webp",
-        "alt": "Salon Choice — Real Transformations. Professional care, real results.",
-        "link": "shopify://collections/hair-care"
-      }
-    },
-    "ossian_transformation_banner_F7Ld4C": {
-      "type": "ossian-transformation-banner",
-      "settings": {
-        "image": "shopify://shop_images/ingredients_b6b5368d-d6be-4714-af5c-87a87805b658.webp",
-        "image_mobile": "shopify://shop_images/sustainability.webp",
         "alt": "Salon Choice — Real Transformations. Professional care, real results.",
         "link": "shopify://collections/hair-care"
       }
@@ -449,6 +443,7 @@
         "eyebrow": "How it works",
         "heading": "What happens inside the hair shaft",
         "text": "",
+        "intro_alignment": "center",
         "background": "#ffffff"
       }
     },
@@ -582,7 +577,6 @@
     "ossian_science_cards_6Uj8df",
     "ossian_transformation_banner_FAEMUT",
     "ossian_transformation_banner_YNCDyt",
-    "ossian_transformation_banner_F7Ld4C",
     "ossian_science_cards_gQcEn4",
     "science_marine",
     "science_results",

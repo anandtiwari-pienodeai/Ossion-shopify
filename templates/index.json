@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ossian_hero_slider": {
@@ -111,7 +120,7 @@
       "name": "Brand Pillars",
       "settings": {
         "section_height": 680,
-        "hero_image": "shopify://shop_images/ossion_after_main_banner.webp",
+        "hero_image": "shopify://shop_images/ossion_after_main_banner_79946d35-0a35-4a52-a5f3-89ed03506c15.webp",
         "hero_image_mobile": "shopify://shop_images/Untitled-1_a72fc38a-24a7-41da-a9b4-eb8b80fe7e35.png",
         "hero_alt": "OSSION Professional — Salon science at its best",
         "hero_link": ""
@@ -548,6 +557,7 @@
         "concern_heading": "Choose Your Concern",
         "strip_bg": "#eef1f8",
         "ba_label": "REAL CLIENT RESULT",
+        "ba_split": true,
         "ba_width": 65,
         "feat_product": "chromatic-dream-permanent-hair-color-creme",
         "feat_collection": "",
@@ -995,6 +1005,7 @@
     },
     "ossian_newsletter": {
       "type": "ossian-newsletter",
+      "disabled": true,
       "settings": {
         "background_image": "shopify://shop_images/email_banner.png",
         "background_image_mobile": "shopify://shop_images/mobile_newsletter.png",

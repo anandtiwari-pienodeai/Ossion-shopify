@@ -342,6 +342,162 @@
         "button_link": "shopify://collections/all",
         "button_style": "solid"
       }
+    },
+    "ossian_about_split_kaNzgR": {
+      "type": "ossian-about-split",
+      "name": "Ossian About Image + Text",
+      "settings": {
+        "image_side": "right",
+        "bleed": true,
+        "image_ratio": "4 / 3",
+        "image_ratio_mobile": "4 / 3",
+        "background": "#f2f6fc",
+        "eyebrow": "The Thinking Behind Ossion",
+        "heading": "",
+        "text": "<p>Our founder, an alumnus of Northeastern University, Boston, graduated in 2021 with a Bachelor's degree in Chemical Engineering and a Master's degree in Engineering Management.<br/>This combination of scientific understanding and management perspective shaped the vision behind Ossion: to approach beauty not merely as a consumer category, but as an industry where formulation science, market understanding and purposeful innovation must work together.</p>",
+        "button_label": "",
+        "button_link": "",
+        "anchor_id": ""
+      }
+    },
+    "ossian_about_split_nVWb7X": {
+      "type": "ossian-about-split",
+      "blocks": {
+        "feature_6pzk43": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "title": "",
+            "text": ""
+          }
+        },
+        "feature_9APRLe": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "leaf",
+            "title": "",
+            "text": ""
+          }
+        },
+        "feature_B3fqYc": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "title": "Professional Performance",
+            "text": ""
+          }
+        },
+        "feature_E9TrQj": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "people",
+            "title": "",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_6pzk43",
+        "feature_9APRLe",
+        "feature_B3fqYc",
+        "feature_E9TrQj"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
+        "image_side": "left",
+        "bleed": true,
+        "image_ratio": "4 / 3",
+        "image_ratio_mobile": "4 / 3",
+        "background": "#f2f6fc",
+        "eyebrow": "Highlight",
+        "heading": "",
+        "text": "<p>Northeastern University<br/>Boston, Massachusetts, USA · Class of 2021<br/>Bachelor's in Chemical Engineering<br/>Scientific foundation in chemistry, materials and engineering principles.<br/>Master's in Engineering Management<br/>Bridging technical understanding with business strategy and execution.<br/><br/><br/>Before entering the professional hair color segment, we undertook extensive market research and surveyed salons across more than 20 Tier 2 Indian cities. Salon professionals needed products that offered dependable performance, competitive economics and a better understanding of Indian hair types, textures and everyday concerns.</p>",
+        "button_label": "",
+        "button_link": "",
+        "anchor_id": ""
+      }
+    },
+    "ossian_about_split_VDbMib": {
+      "type": "ossian-about-split",
+      "name": "Ossian About Image + Text",
+      "settings": {
+        "image_side": "right",
+        "bleed": true,
+        "image_ratio": "4 / 3",
+        "image_ratio_mobile": "4 / 3",
+        "background": "#f2f6fc",
+        "eyebrow": "Grey coverage emerged as one particularly important challenge.",
+        "heading": "",
+        "text": "<p>This insight led to the introduction of our professional hair color range, developed around the needs of Indian salons and the expectations of their clients — with particular attention to reliable grey coverage, professional performance and affordability.<br/></p>",
+        "button_label": "",
+        "button_link": "",
+        "anchor_id": ""
+      }
+    },
+    "ossian_about_split_QzxpKQ": {
+      "type": "ossian-about-split",
+      "blocks": {
+        "feature_JNeNqt": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "title": "",
+            "text": ""
+          }
+        },
+        "feature_ChDM7g": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "leaf",
+            "title": "",
+            "text": ""
+          }
+        },
+        "feature_yyrFCY": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "check",
+            "title": "Professional Performance",
+            "text": ""
+          }
+        },
+        "feature_dw89GU": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "icon": "people",
+            "title": "",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_JNeNqt",
+        "feature_ChDM7g",
+        "feature_yyrFCY",
+        "feature_dw89GU"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
+        "image_side": "left",
+        "bleed": true,
+        "image_ratio": "4 / 3",
+        "image_ratio_mobile": "4 / 3",
+        "background": "#f2f6fc",
+        "eyebrow": "A Note from the Founder",
+        "heading": "",
+        "text": "<p>\"I started Ossion with the belief that the professional beauty industry deserves brands that understand both the science of products and the realities of running a salon.<br/><br/>My ambition has always been to bring together thoughtful formulation, meaningful innovation and a genuine understanding of what beauty professionals need.<br/><br/>We are building Ossion with a long-term perspective – listening to professionals, learning from the industry and constantly challenging ourselves to create better solutions. Our journey is just beginning, and I look forward to building it alongside the people who inspire us every day.\"<br/><br/>Founder, Aditya Jalan</p>",
+        "button_label": "",
+        "button_link": "",
+        "anchor_id": ""
+      }
     }
   },
   "order": [
@@ -352,6 +508,10 @@
     "about_expertise",
     "about_trust",
     "ossian_about_split_rm7YWG",
-    "about_promise"
+    "about_promise",
+    "ossian_about_split_kaNzgR",
+    "ossian_about_split_nVWb7X",
+    "ossian_about_split_VDbMib",
+    "ossian_about_split_QzxpKQ"
   ]
 }
