@@ -154,8 +154,8 @@
             "ossian_pdp_size_badge": {
               "type": "ossian-pdp-size-badge",
               "settings": {
-                "option_names": "Size, Volume, Weight, Pack size",
-                "label": "Professional size"
+                "option_names": "Net Weight, Size, Volume, Weight, Net quantity, Pack size",
+                "label": "Net Weight"
               },
               "blocks": {}
             },

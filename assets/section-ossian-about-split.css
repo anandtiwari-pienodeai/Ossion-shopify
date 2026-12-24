@@ -66,6 +66,12 @@
 
 .oabs__copy > :last-child { margin-bottom: 0; }
 
+/* Split copy fills the full width of its column; paragraphs get clear spacing */
+.oabs .oab-text { max-width: none; }
+.oabs .oab-text p { margin-bottom: 1em; }
+.oabs .oab-text p:last-child { margin-bottom: 0; }
+.oabs .oab-text strong { font-weight: 700; color: var(--oab-ink); }
+
 .oabs__features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

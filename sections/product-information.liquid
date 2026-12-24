@@ -912,6 +912,15 @@
     display: none;
   }
 
+  /* The size badge at the top already shows the weight, so drop the copy by the buy buttons */
+  .product-information:has(.ossian-size-badge) .ossian-net-weight {
+    display: none;
+  }
+
+  .product-information:has(.ossian-size-badge):not(:has(ossian-shade-chart)) .ossian-buy-meta {
+    display: none;
+  }
+
   /* Shown beside the quantity instead, so drop the picker's duplicate single-value row */
   .product-information:has(.ossian-net-weight) .variant-option--size {
     display: none;
