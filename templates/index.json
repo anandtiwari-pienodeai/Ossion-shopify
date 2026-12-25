@@ -16,7 +16,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/main_banner.webp",
+            "image": "shopify://shop_images/maine_banner_2.webp",
             "image_mobile": "shopify://shop_images/Science_banner_mobile_size_0ef4ceed-196b-4fa0-a967-34c1d0e1ef91.webp",
             "link": "",
             "link_label": ""
@@ -27,7 +27,8 @@
           "settings": {
             "media_type": "image",
             "link": "",
-            "link_label": ""
+            "link_label": "",
+            "image": "shopify://shop_images/main_banner.webp"
           }
         }
       },
@@ -982,11 +983,51 @@
     "ossian_available_on": {
       "type": "ossian-available-on",
       "blocks": {
+        "platform_rc3rqb": {
+          "type": "platform",
+          "settings": {
+            "platform_name": "Amazon",
+            "logo": "shopify://shop_images/BBLUNT_SVG.svg",
+            "url": ""
+          }
+        },
+        "platform_krhgMM": {
+          "type": "platform",
+          "settings": {
+            "platform_name": "Amazon",
+            "logo": "shopify://shop_images/BODYCRAFT_SVG.svg",
+            "url": ""
+          }
+        },
+        "platform_NAkcXz": {
+          "type": "platform",
+          "settings": {
+            "platform_name": "Amazon",
+            "logo": "shopify://shop_images/ENRICH_SVG.svg",
+            "url": ""
+          }
+        },
+        "platform_3h6LQR": {
+          "type": "platform",
+          "settings": {
+            "platform_name": "Amazon",
+            "logo": "shopify://shop_images/FRENYZ_SVG.svg",
+            "url": ""
+          }
+        },
+        "platform_nhmLdq": {
+          "type": "platform",
+          "settings": {
+            "platform_name": "Amazon",
+            "logo": "shopify://shop_images/LAKME_SVG.svg",
+            "url": ""
+          }
+        },
         "plat_1": {
           "type": "platform",
           "settings": {
             "platform_name": "Blinkit",
-            "logo": "shopify://shop_images/1_a6cc2015-2df3-4b98-9801-9c9a537dd2c3.png",
+            "logo": "shopify://shop_images/ETHNIX_SVG.svg",
             "url": ""
           }
         },
@@ -994,7 +1035,7 @@
           "type": "platform",
           "settings": {
             "platform_name": "Amazon",
-            "logo": "shopify://shop_images/c26lyfja_WhatsApp_Image_2026-02-16_at_1.46.23_PM.jpg",
+            "logo": "shopify://shop_images/JEAN_CLAUDE_SVG.svg",
             "url": ""
           }
         },
@@ -1002,7 +1043,7 @@
           "type": "platform",
           "settings": {
             "platform_name": "Zepto",
-            "logo": "shopify://shop_images/103125405_2325032014469118_7700528770946497110_n.jpg",
+            "logo": "shopify://shop_images/VURVE_SVG.svg",
             "url": ""
           }
         },
@@ -1010,12 +1051,17 @@
           "type": "platform",
           "settings": {
             "platform_name": "Swiggy Instamart",
-            "logo": "shopify://shop_images/2_077542ea-c0ac-42e5-8b85-cd9408b58125.png",
+            "logo": "shopify://shop_images/JAWEB_HABIB_SVG.svg",
             "url": ""
           }
         }
       },
       "block_order": [
+        "platform_rc3rqb",
+        "platform_krhgMM",
+        "platform_NAkcXz",
+        "platform_3h6LQR",
+        "platform_nhmLdq",
         "plat_1",
         "plat_2",
         "plat_3",
