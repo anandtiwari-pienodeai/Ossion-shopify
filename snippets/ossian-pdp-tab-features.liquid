@@ -1,0 +1,51 @@
+{%- doc -%}
+  Renders up to three icon cards for a PDP info tab (e.g. how marine technology works).
+  Each card has an icon in a white circle, a title, text and an optional background image.
+
+  @param {object} tab_settings - The tab block's settings: layout, card_N_icon, card_N_title, card_N_text, card_N_image (N = 1..3). Renders nothing unless layout is 'features'.
+
+  @example
+  {% render 'ossian-pdp-tab-features', tab_tab_settings: block.settings %}
+{%- enddoc -%}
+
+{%- if tab_settings.layout == 'features' -%}
+<ul class="pdp-features" role="list">
+  {%- for n in (1..3) -%}
+    {%- liquid
+      assign title_key = 'card_' | append: n | append: '_title'
+      assign text_key = 'card_' | append: n | append: '_text'
+      assign icon_key = 'card_' | append: n | append: '_icon'
+      assign image_key = 'card_' | append: n | append: '_image'
+      assign card_title = tab_settings[title_key]
+      assign card_text = tab_settings[text_key]
+      assign card_icon = tab_settings[icon_key]
+      assign card_image = tab_settings[image_key]
+    -%}
+    {%- if card_title != blank -%}
+      <li class="pdp-features__item{% if card_image != blank %} pdp-features__item--image{% endif %}">
+        {%- if card_image != blank -%}
+          {{ card_image | image_url: width: 600 | image_tag: class: 'pdp-features__bg', loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 750px) 280px, 90vw', alt: '' }}
+        {%- endif -%}
+        <span class="pdp-features__icon" aria-hidden="true">
+          {%- case card_icon -%}
+            {%- when 'shield' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/></svg>
+            {%- when 'sparkle' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 3.5 11.6 8 16 9.5l-4.4 1.6L10 15.5 8.4 11.1 4 9.5 8.4 8 10 3.5ZM17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>
+            {%- when 'drop' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/></svg>
+            {%- when 'leaf' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg>
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21V9M12 13 8 9V5M12 11l4-4V4M8 9 5 7M16 7l3-2M12 16l-3-2.5M12 15l3-2.5"/></svg>
+          {%- endcase -%}
+        </span>
+        <h4 class="pdp-features__title">{{ card_title | escape }}</h4>
+        {%- if card_text != blank -%}
+          <p class="pdp-features__text">{{ card_text | escape | newline_to_br }}</p>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{%- endif -%}

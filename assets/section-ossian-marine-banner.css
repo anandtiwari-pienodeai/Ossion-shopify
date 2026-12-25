@@ -8,7 +8,8 @@
   min-height: 130px;
   display: flex;
   align-items: center;
-  padding:10px;
+  /* Side spacing comes from the content container, so it lines up with the sections around it */
+  padding-block: 10px;
 }
 
 .marine-banner__bg {
@@ -40,6 +41,18 @@
   gap: 32px;
   padding-block: 36px;
   flex-wrap: wrap;
+  /* Horizon's page-width adds no gutter, so the banner sets its own:
+     the same centred 1320px container and 24px sides as the product page sections */
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* The button ends at the right edge of the container */
+.marine-banner__cta {
+  margin-inline-start: auto;
 }
 
 .marine-banner__brand {

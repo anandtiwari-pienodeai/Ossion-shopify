@@ -1,0 +1,171 @@
+{%- doc -%}
+  Renders a PDP info tab as a grid of cards: image cards (ingredients) or numbered
+  text-only steps (how to use). Rows come from metaobject entries, or, for steps,
+  from the paragraphs and list items of a rich text value.
+
+  @param {string} style - 'cards' (image, title, text) or 'steps' (number, title, text; no images)
+  @param {object[]} [items] - Metaobject entries, one per card
+  @param {string} [title_keys] - Comma separated candidate keys for the card title
+  @param {string} [text_keys] - Comma separated candidate keys for the card text
+  @param {string} [image_keys] - Comma separated candidate keys for the card image
+  @param {object} [tab_settings] - Tab block settings with card_N_title, card_N_text, card_N_image, card_N_match (N = 1..12), used when there are no entries; a card without an image shows a placeholder
+  @param {string} [match_text] - The product's ingredients, lower case. When given, only cards whose match words (card_N_match, comma separated) appear in it are shown
+  @param {object} [metafield] - A rich text or multi-line text metafield to split into step cards when there are no entries
+
+  @example
+  {% render 'ossian-pdp-tab-cards', items: entry_list, style: 'cards', title_keys: 'name,title', text_keys: 'summary,description', image_keys: 'image' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign is_steps = false
+  if style == 'steps'
+    assign is_steps = true
+  endif
+  assign title_candidates = title_keys | split: ','
+  assign text_candidates = text_keys | split: ','
+  assign image_candidates = image_keys | split: ','
+-%}
+
+{%- capture scroller_prev_icon -%}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>{%- endcapture -%}
+{%- capture scroller_next_icon -%}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>{%- endcapture -%}
+{%- comment -%} Arrows stay hidden until the tabs script finds the row wider than its space {%- endcomment -%}
+<div class="pdp-cards-scroller" data-pdp-scroller>
+<button type="button" class="pdp-cards-scroller__arrow pdp-cards-scroller__arrow--prev" data-pdp-scroll="-1" aria-label="{{ 'accessibility.slideshow_previous' | t }}" hidden>{{ scroller_prev_icon }}</button>
+<ol class="pdp-cards pdp-cards--{{ style }}" role="list" data-pdp-scroller-track>
+  {%- if items == blank and tab_settings != blank -%}
+    {%- for n in (1..12) -%}
+      {%- liquid
+        assign title_key = 'card_' | append: n | append: '_title'
+        assign text_key = 'card_' | append: n | append: '_text'
+        assign image_key = 'card_' | append: n | append: '_image'
+        assign match_key = 'card_' | append: n | append: '_match'
+        assign card_title = tab_settings[title_key]
+        assign card_text = tab_settings[text_key]
+        assign card_img = tab_settings[image_key]
+
+        # Matching: keep a card only if one of its words is in this product's ingredients
+        if match_text != blank
+          assign card_found = false
+          assign card_words = tab_settings[match_key] | downcase | split: ','
+          for card_word_raw in card_words
+            assign card_word = card_word_raw | strip
+            if card_word != blank and match_text contains card_word
+              assign card_found = true
+              break
+            endif
+          endfor
+          unless card_found
+            assign card_title = blank
+          endunless
+        endif
+      -%}
+      {%- if card_title != blank -%}
+        <li class="pdp-cards__item">
+          <div class="pdp-cards__media">
+            {%- if card_img != blank -%}
+              {{ card_img | image_url: width: 480 | image_tag: class: 'pdp-cards__img', loading: 'lazy', widths: '240,360,480', sizes: '(min-width: 990px) 220px, 45vw', alt: card_title }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'pdp-cards__img pdp-cards__img--placeholder' }}
+            {%- endif -%}
+          </div>
+          <h4 class="pdp-cards__title">{{ card_title | escape }}</h4>
+          {%- if card_text != blank -%}
+            <p class="pdp-cards__text">{{ card_text | escape | newline_to_br }}</p>
+          {%- endif -%}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif items != blank -%}
+    {%- for item in items -%}
+      {%- liquid
+        assign card_title = nil
+        for title_raw in title_candidates
+          assign title_key = title_raw | strip
+          if title_key != blank and item[title_key].value != blank
+            assign card_title = item[title_key].value
+            break
+          endif
+        endfor
+
+        assign card_text = nil
+        for text_raw in text_candidates
+          assign text_key = text_raw | strip
+          if text_key != blank and item[text_key].value != blank and text_key != title_key
+            assign card_text = item[text_key]
+            break
+          endif
+        endfor
+
+        assign card_image = nil
+        unless is_steps
+          for image_raw in image_candidates
+            assign image_key = image_raw | strip
+            if image_key != blank and item[image_key].value != blank
+              assign card_image = item[image_key].value
+              if item[image_key].type contains 'list.'
+                assign card_image = card_image | first
+              endif
+              break
+            endif
+          endfor
+        endunless
+        assign card_img = card_image.preview_image | default: card_image
+      -%}
+      <li class="pdp-cards__item">
+        {%- if is_steps -%}
+          <span class="pdp-cards__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+        {%- elsif card_img != blank -%}
+          <div class="pdp-cards__media">
+            {{ card_img | image_url: width: 480 | image_tag: class: 'pdp-cards__img', loading: 'lazy', widths: '240,360,480', sizes: '(min-width: 990px) 220px, 45vw', alt: card_title }}
+          </div>
+        {%- endif -%}
+        {%- if card_title != blank -%}
+          <h4 class="pdp-cards__title">{{ card_title }}</h4>
+        {%- endif -%}
+        {%- if card_text != blank -%}
+          <div class="pdp-cards__text">
+            {%- if card_text.type == 'rich_text_field' -%}{{ card_text | metafield_tag }}{%- else -%}{{ card_text.value | newline_to_br }}{%- endif -%}
+          </div>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- capture html -%}
+      {%- if metafield.type == 'rich_text_field' -%}{{ metafield | metafield_tag }}{%- else -%}{{ metafield.value | newline_to_br | replace: '<br />', '</p>' }}{%- endif -%}
+    {%- endcapture -%}
+    {%- liquid
+      assign step_html = html | replace: '</li>', '</p>' | replace: '<br>', '</p>' | replace: '<br/>', '</p>'
+      assign step_parts = step_html | split: '</p>'
+      assign step_index = 0
+    -%}
+    {%- for part in step_parts -%}
+      {%- liquid
+        assign step_text = part | strip_html | strip
+        if step_text == blank
+          continue
+        endif
+        assign step_index = step_index | plus: 1
+        # Drop a leading "Step 1:" / "Step 1 -" so the number badge isn't repeated in the copy
+        assign step_prefix = 'Step ' | append: step_index
+        assign step_head = step_text | slice: 0, 12 | downcase
+        assign step_prefix_lc = step_prefix | downcase
+        if step_head contains step_prefix_lc
+          assign step_text = step_text | remove_first: step_prefix | remove_first: 'step ' | strip
+          assign step_first = step_text | slice: 0
+          if step_first == ':' or step_first == '-' or step_first == '.'
+            assign step_text = step_text | remove_first: step_first | strip
+          endif
+        endif
+      -%}
+      <li class="pdp-cards__item">
+        <div class="pdp-cards__step-head">
+          <span class="pdp-cards__num" aria-hidden="true">{{ step_index | prepend: '0' | slice: -2, 2 }}</span>
+          <h4 class="pdp-cards__title">{{ 'content.ossian_tabs.step' | t: number: step_index }}</h4>
+        </div>
+        <p class="pdp-cards__text">{{ step_text }}</p>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+</ol>
+<button type="button" class="pdp-cards-scroller__arrow pdp-cards-scroller__arrow--next" data-pdp-scroll="1" aria-label="{{ 'accessibility.slideshow_next' | t }}" hidden>{{ scroller_next_icon }}</button>
+</div>

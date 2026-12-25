@@ -1,0 +1,133 @@
+{%- doc -%}
+  Renders a PDP info tab's product metafield when it holds a plain value rather than a
+  metaobject: rich or plain text, a text list, or images. In the cards layout, a comma or
+  line separated text list (an ingredients list) renders as chips.
+
+  @param {object} metafield - The product metafield the tab points at
+  @param {string} layout - The tab layout (text, cards, steps, ...)
+  @param {number} [images_per_row] - Columns for image metafields, default 3
+  @param {string} [check_icon] - SVG markup for list items
+  @param {object} [tab_settings] - The tab block's settings; in the cards layout, its key-ingredient cards whose match words appear in the list show above it
+
+  @example
+  {% render 'ossian-pdp-tab-plain', metafield: product.metafields.custom.ingredients_text, layout: 'cards' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign mo_value = metafield.value
+
+  # Ingredient cards layout: a comma or line separated text list reads better as chips.
+  # Commas inside brackets, e.g. "Amino Acids (Arginine, Glycine)", stay in one chip.
+  assign chip_text = blank
+  if layout == 'cards'
+    if metafield.type == 'rich_text_field'
+      assign chip_text = metafield | metafield_tag | replace: '</p>', ',' | replace: '<br>', ',' | strip_html | replace: '&amp;', '&'
+    elsif metafield.type == 'single_line_text_field' or metafield.type == 'multi_line_text_field'
+      assign chip_text = mo_value | newline_to_br | replace: '<br />', ','
+    endif
+    if chip_text contains ','
+      assign chip_parts = chip_text | split: ','
+    else
+      assign chip_text = blank
+    endif
+  endif
+-%}
+{%- liquid
+  # Key-ingredient cards for the ingredients this product actually contains
+  assign match_text = blank
+  assign has_key_cards = false
+  if chip_text != blank and tab_settings != blank
+    # The product name counts too, e.g. "Blonder (Fibre Plex)"
+    assign match_text = product.title | append: ', ' | append: chip_text | downcase
+    for n in (1..12)
+      assign match_key = 'card_' | append: n | append: '_match'
+      assign title_key = 'card_' | append: n | append: '_title'
+      if tab_settings[title_key] != blank
+        assign card_words = tab_settings[match_key] | downcase | split: ','
+        for card_word_raw in card_words
+          assign card_word = card_word_raw | strip
+          if card_word != blank and match_text contains card_word
+            assign has_key_cards = true
+            break
+          endif
+        endfor
+      endif
+      if has_key_cards
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if has_key_cards -%}
+  {%- render 'ossian-pdp-tab-cards', style: 'cards', tab_settings: tab_settings, match_text: match_text -%}
+{%- endif -%}
+{%- if chip_text != blank -%}
+  {%- if has_key_cards -%}
+    <p class="pdp-tabs__chips-label">{{ 'content.ossian_tabs.full_ingredients' | t }}</p>
+  {%- endif -%}
+  <ul class="pdp-tabs__chips{% if has_key_cards %} pdp-tabs__chips--compact{% endif %}" role="list">
+    {%- assign chip_buffer = '' -%}
+    {%- for chip_part in chip_parts -%}
+      {%- liquid
+        if chip_buffer == ''
+          assign chip_buffer = chip_part
+        else
+          assign chip_buffer = chip_buffer | append: ',' | append: chip_part
+        endif
+        # Wrapped in markers so a bracket at either end still counts (split drops empty ends)
+        assign chip_counted = '|' | append: chip_buffer | append: '|'
+        assign chip_opens = chip_counted | split: '(' | size
+        assign chip_closes = chip_counted | split: ')' | size
+        # An unclosed bracket means this comma sits inside it: keep collecting
+        assign chip_label = blank
+        if chip_opens <= chip_closes or forloop.last
+          assign chip_label = chip_buffer | strip
+          assign chip_buffer = ''
+        endif
+      -%}
+      {%- if chip_label != blank -%}
+        <li class="pdp-tabs__chip">{{ chip_label | escape }}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+<div class="pdp-tabs__entry">
+  {%- if metafield.type == 'rich_text_field' -%}
+    <div class="pdp-tabs__rte rte">{{ metafield | metafield_tag }}</div>
+  {%- elsif metafield.type == 'multi_line_text_field' -%}
+    <div class="pdp-tabs__rte rte">{{ mo_value | newline_to_br }}</div>
+  {%- elsif metafield.type == 'single_line_text_field' -%}
+    <div class="pdp-tabs__rte rte"><p>{{ mo_value }}</p></div>
+  {%- elsif metafield.type == 'list.single_line_text_field' or metafield.type == 'list.multi_line_text_field' -%}
+    <ul class="pdp-tabs__features">
+      {%- for item in mo_value -%}
+        {%- assign trimmed = item | strip -%}
+        {%- if trimmed != blank -%}
+          <li class="pdp-tabs__feature-item">{{ check_icon }}{{ trimmed }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- elsif metafield.type contains 'file_reference' -%}
+    {%- assign mo_cols = images_per_row | default: 3 -%}
+    <ul class="pdp-tabs__meta-images" style="--pdp-meta-cols: {{ mo_cols }};">
+      {%- if metafield.type contains 'list.' -%}
+        {%- for mo_image in mo_value -%}
+          {%- assign mo_img = mo_image.preview_image | default: mo_image -%}
+          {%- if mo_img != blank -%}
+            <li class="pdp-tabs__meta-image">
+              {{ mo_img | image_url: width: 800 | image_tag: class: 'pdp-tabs__meta-img', loading: 'lazy', widths: '200,300,400,600,800', alt: mo_img.alt }}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign mo_img = mo_value.preview_image | default: mo_value -%}
+        <li class="pdp-tabs__meta-image">
+          {{ mo_img | image_url: width: 800 | image_tag: class: 'pdp-tabs__meta-img', loading: 'lazy', widths: '200,300,400,600,800', alt: mo_img.alt }}
+        </li>
+      {%- endif -%}
+    </ul>
+  {%- else -%}
+    <div class="pdp-tabs__rte rte">{{ metafield | metafield_tag }}</div>
+  {%- endif -%}
+</div>
+{%- endif -%}

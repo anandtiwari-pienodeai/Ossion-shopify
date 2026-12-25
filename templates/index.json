@@ -26,9 +26,9 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/main_banner.webp",
             "link": "",
-            "link_label": ""
+            "link_label": "",
+            "image": "shopify://shop_images/main_banner.webp"
           }
         }
       },
@@ -60,7 +60,8 @@
             "body_text": "",
             "overlay_opacity": 0,
             "button_label": "",
-            "button_link": "shopify://collections/hair-care"
+            "button_link": "shopify://collections/hair-care",
+            "video": "shopify://files/videos/Hair Color-4.mp4"
           }
         },
         "pillar_haircare": {
@@ -75,7 +76,8 @@
             "body_text": "",
             "overlay_opacity": 0,
             "button_label": "",
-            "button_link": "shopify://collections/skin-care"
+            "button_link": "shopify://collections/skin-care",
+            "video": "shopify://files/videos/Hair color-1.mp4"
           }
         },
         "pillar_promise": {
@@ -90,7 +92,8 @@
             "body_text": "",
             "overlay_opacity": 0,
             "button_label": "",
-            "button_link": "shopify://pages/ossion-science"
+            "button_link": "shopify://pages/ossion-science",
+            "video": "shopify://files/videos/Hair color-2.mp4"
           }
         },
         "pillar_sustainability": {
@@ -105,7 +108,8 @@
             "body_text": "",
             "overlay_opacity": 0,
             "button_label": "",
-            "button_link": "shopify://pages/about-us"
+            "button_link": "shopify://pages/about-us",
+            "video": "shopify://files/videos/Hair color-3.mp4"
           }
         }
       },

@@ -1,0 +1,79 @@
+{%- doc -%}
+  Renders the before / after drag slider used by the PDP info tabs.
+  The slider behaviour lives in the tabs section script, keyed on data-pdp-compare.
+
+  @param {object} before_image - Image or file reference shown on the left
+  @param {object} after_image - Image or file reference shown on the right
+  @param {string} before_label - Label on the before side
+  @param {string} after_label - Label on the after side
+  @param {string} [before_points] - Points listed over the before image, one per line
+  @param {string} [after_points] - Points listed over the after image, one per line
+
+  @example
+  {% render 'ossian-pdp-compare', before_image: block.settings.before_image, after_image: block.settings.after_image, before_label: 'Before', after_label: 'After', after_points: 'Up to 9 levels lift' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign before_img = before_image.preview_image | default: before_image
+  assign after_img = after_image.preview_image | default: after_image
+  assign before_alt = before_img.alt | default: before_label
+  assign after_alt = after_img.alt | default: after_label
+-%}
+
+<div class="pdp-compare" data-pdp-compare>
+  {{ after_img | image_url: width: 1400 | image_tag: class: 'pdp-compare__img', loading: 'lazy', widths: '400,600,800,1000,1400', alt: after_alt }}
+  <div class="pdp-compare__clip">
+    {{ before_img | image_url: width: 1400 | image_tag: class: 'pdp-compare__img', loading: 'lazy', widths: '400,600,800,1000,1400', alt: before_alt }}
+  </div>
+  {%- liquid
+    assign before_lines = before_points | newline_to_br | split: '<br />'
+    assign after_lines = after_points | newline_to_br | split: '<br />'
+  -%}
+  {%- if before_points != blank or after_points != blank -%}
+    {%- for side in (1..2) -%}
+      {%- if side == 1 -%}
+        {%- assign side_label = before_label -%}
+        {%- assign side_lines = before_lines -%}
+        {%- assign side_name = 'before' -%}
+      {%- else -%}
+        {%- assign side_label = after_label -%}
+        {%- assign side_lines = after_lines -%}
+        {%- assign side_name = 'after' -%}
+      {%- endif -%}
+      <div class="pdp-compare__side pdp-compare__side--{{ side_name }}">
+        <span class="pdp-compare__side-label">{{ side_label }}</span>
+        <ul class="pdp-compare__points" role="list">
+          {%- for line in side_lines -%}
+            {%- assign point = line | strip -%}
+            {%- if point != blank -%}
+              <li class="pdp-compare__point">
+                {%- if side == 1 -%}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+                {%- else -%}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.6 2.5L16 9.5"/></svg>
+                {%- endif -%}
+                {{ point | escape }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  {%- else -%}
+    <span class="pdp-compare__tag pdp-compare__tag--before">{{ before_label }}</span>
+    <span class="pdp-compare__tag pdp-compare__tag--after">{{ after_label }}</span>
+  {%- endif -%}
+  <span class="pdp-compare__divider" aria-hidden="true"></span>
+  <span class="pdp-compare__handle" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </span>
+  <input
+    type="range"
+    class="pdp-compare__range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label="{{ before_label | escape }} / {{ after_label | escape }} comparison slider"
+  >
+</div>

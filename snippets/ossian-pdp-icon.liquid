@@ -1,0 +1,23 @@
+{%- doc -%}
+  Renders one line icon used by the product page feature list and the info tab highlights.
+  Icons: sparkle (default), shield, arrow-up, leaf, coral, drop, flask, check, star.
+
+  @param {string} icon - Icon name
+
+  @example
+  {% render 'ossian-pdp-icon', icon: 'shield' %}
+{%- enddoc -%}
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {%- case icon -%}
+    {%- when 'shield' -%}<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>
+    {%- when 'arrow-up' -%}<path d="M12 20V5M6 11l6-6 6 6"/>
+    {%- when 'leaf' -%}<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15Z"/><path d="M5 19 13 11"/>
+    {%- when 'coral' -%}<path d="M12 21v-6M12 15c0-3-3-4-3-7M12 15c0-3 3-4 3-7M9 8c0-1.5-1.5-2.5-3-3M9 8c.5-2 0-3.5-1-5M15 8c0-1.5 1.5-2.5 3-3M15 8c-.5-2 0-3.5 1-5M12 12V6"/>
+    {%- when 'drop' -%}<path d="M12 3s6.5 7.2 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.2 12 3 12 3Z"/>
+    {%- when 'flask' -%}<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>
+    {%- when 'check' -%}<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>
+    {%- when 'star' -%}<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/>
+    {%- else -%}<path d="M10 4.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z"/><path d="M18 3c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8C16.9 5.5 17.7 4.7 18 3Z"/>
+    {%- endcase -%}
+</svg>

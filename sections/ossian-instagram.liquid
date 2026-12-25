@@ -77,16 +77,20 @@
 
               <div class="ossian-reels__card-media" data-open-reel="{{ idx }}">
                 {%- if block.settings.video_url != blank -%}
+                  {%- comment -%}
+                    The thumbnail is often a cover graphic, not a frame of the video, so it is
+                    only shown if the video can't play; otherwise it would flash before playback.
+                  {%- endcomment -%}
                   <video
                     class="ossian-reels__card-video is-playing"
                     data-src="{{ block.settings.video_url }}"
                     {%- if block.settings.thumbnail != blank -%}
-                    poster="{{ block.settings.thumbnail | image_url: width: 600 }}"
+                    data-poster="{{ block.settings.thumbnail | image_url: width: 600 }}"
                     {%- endif -%}
                     muted
                     loop
                     playsinline
-                    preload="none"
+                    preload="metadata"
                   ></video>
                 {%- else -%}
                   <div class="ossian-reels__thumb-placeholder">{{ 'image' | placeholder_svg_tag }}</div>
@@ -406,7 +410,8 @@
   aspect-ratio: 9 / 14;
   overflow: hidden;
   border-radius: 14px;
-  background: #dfe5ee;
+  /* Light neutral frame for the moment before the first video frame arrives */
+  background: #eef1f6;
   cursor: pointer;
 }
 
@@ -1669,12 +1674,19 @@
     /* Every visible reel autoplays. Each card's video is fetched only when that card
        itself comes into view (including cards scrolled in sideways within the carousel)
        and pauses when it leaves, so off-screen reels (6–12MB each) aren't downloaded. */
+    // Shows the thumbnail instead, only when the video fails to load
+    function showPoster(vid) {
+      if (vid.dataset.poster && !vid.poster) vid.poster = vid.dataset.poster;
+    }
+
     function startVideo(vid) {
       if (!vid.src) {
-        vid.src = vid.dataset.src;
+        vid.addEventListener('error', function() { showPoster(vid); }, { once: true });
+        // #t=0.001 makes Safari draw the first frame before playback starts
+        vid.src = vid.dataset.src + '#t=0.001';
         vid.load();
       }
-      vid.play().catch(function() { /* autoplay blocked until user interacts with the page */ });
+      vid.play().catch(function() { /* autoplay blocked: the first frame stays shown */ });
     }
 
     const cardVideos = cards
@@ -1690,7 +1702,7 @@
             entry.target.pause();
           }
         });
-      }, { rootMargin: '200px' });
+      }, { rootMargin: '800px' });
       cardVideos.forEach(function(v) { videoObserver.observe(v); });
     } else {
       cardVideos.forEach(startVideo);
