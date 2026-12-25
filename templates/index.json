@@ -16,7 +16,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Category_banner_color.png",
+            "image": "shopify://shop_images/main_banner.webp",
             "image_mobile": "shopify://shop_images/Science_banner_mobile_size_0ef4ceed-196b-4fa0-a967-34c1d0e1ef91.webp",
             "link": "",
             "link_label": ""
@@ -26,8 +26,6 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/IMG_0022.jpg",
-            "image_mobile": "shopify://shop_images/Category_banner_color.png",
             "link": "",
             "link_label": ""
           }
