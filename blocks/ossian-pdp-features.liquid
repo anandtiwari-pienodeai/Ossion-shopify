@@ -144,10 +144,28 @@
     .ossian-pdp-feature-sub { font-size: 0.76rem; }
   }
 
+  /* Small phones: keep two columns, with smaller icons and text so both fit */
   @media screen and (max-width: 420px) {
     .ossian-pdp-features {
-      grid-template-columns: minmax(0, 1fr);
+      gap: 10px 10px;
     }
+
+    .ossian-pdp-feature-item {
+      gap: 8px;
+    }
+
+    .ossian-pdp-feature-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .ossian-pdp-feature-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .ossian-pdp-feature-title { font-size: 0.78rem; }
+    .ossian-pdp-feature-sub { font-size: 0.7rem; }
   }
 {% endstylesheet %}
 

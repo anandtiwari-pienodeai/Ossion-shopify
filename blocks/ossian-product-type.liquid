@@ -19,7 +19,7 @@
     style="{% render 'spacing-style', settings: block.settings %}"
     {{ block.shopify_attributes }}
   >
-    {{ type_label | upcase }}
+    {% if block.settings.style == 'soft' %}{{ type_label | escape }}{% else %}{{ type_label | upcase | escape }}{% endif %}
   </p>
 {%- endif -%}
 
@@ -39,6 +39,17 @@
   margin: 0;
   line-height: 1.4;
   font-family: var(--font-body--family, sans-serif);
+}
+
+/* Light pill that keeps the text's own case (e.g. "Hair Color") */
+.ossian-product-type--soft {
+  background: #e8edfd;
+  border-color: transparent;
+  color: #3346a8;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding: 3px 12px;
 }
 
 /* Plain uppercase eyebrow (e.g. the brand above the product title) */
@@ -98,6 +109,10 @@
         {
           "value": "eyebrow",
           "label": "Plain uppercase label"
+        },
+        {
+          "value": "soft",
+          "label": "Soft pill, text as typed"
         }
       ]
     },

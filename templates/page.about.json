@@ -251,15 +251,15 @@
         "trust_you"
       ],
       "settings": {
-        "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
+        "image": "shopify://shop_images/expo_stall_5714527c-2ce1-4030-a58e-58b82a19a8d8.png",
         "image_side": "left",
         "bleed": true,
         "image_ratio": "4 / 3",
         "image_ratio_mobile": "4 / 3",
         "background": "#f2f6fc",
-        "eyebrow": "about us",
+        "eyebrow": "",
         "heading": "",
-        "text": "<p>Born from a Vision. Built on Science. Driven by Purpose.<br/>Ossion was founded on a simple observation: Indian consumers and salon professionals deserve access to professional-quality beauty solutions without having to compromise between performance and affordability.<br/>Across the country, we recognised a significant gap. International professional brands had established a strong presence in metropolitan markets, often at premium price points, while many affordable domestic alternatives left room for improvement in performance, formulation and consistency. For middle-class Indian consumers and the salon professionals who serve them, the choice was often limited.</p>",
+        "text": "<h3><strong>Born from a Vision. Built on Science. Driven by Purpose.</strong></h3><p>Ossion was founded on a simple observation: Indian consumers and salon professionals deserve access to professional-quality beauty solutions without having to compromise between performance and affordability.</p><p>Across the country, we recognised a significant gap. International professional brands had established a strong presence in metropolitan markets, often at premium price points, while many affordable domestic alternatives left room for improvement in performance, formulation and consistency. For middle-class Indian consumers and the salon professionals who serve them, the choice was often limited.</p>",
         "button_label": "",
         "button_link": "",
         "anchor_id": ""
@@ -347,23 +347,24 @@
       "type": "ossian-about-split",
       "name": "Ossian About Image + Text",
       "settings": {
+        "image": "shopify://shop_images/Untitled-1_a029134e-f56b-43c3-9b13-25c0e5f550ec.png",
         "image_side": "right",
         "bleed": true,
         "image_ratio": "4 / 3",
         "image_ratio_mobile": "4 / 3",
         "background": "#f2f6fc",
-        "eyebrow": "The Thinking Behind Ossion",
+        "eyebrow": "",
         "heading": "",
-        "text": "<p>Our founder, an alumnus of Northeastern University, Boston, graduated in 2021 with a Bachelor's degree in Chemical Engineering and a Master's degree in Engineering Management.<br/>This combination of scientific understanding and management perspective shaped the vision behind Ossion: to approach beauty not merely as a consumer category, but as an industry where formulation science, market understanding and purposeful innovation must work together.</p>",
+        "text": "<h3><br/><strong>The Thinking Behind Ossion&nbsp;</strong><br/></h3><p>Before entering the professional hair color segment, we undertook extensive market research and surveyed salons across more than 20 Tier 2 Indian cities. Salon professionals needed products that offered dependable performance, competitive economics and a better understanding of Indian hair types, textures and everyday concerns.</p><h5><br/><strong>Grey coverage emerged as one particularly important challenge.</strong></h5><p>This insight led to the introduction of our professional hair color range, developed around the needs of Indian salons and the expectations of their clients — with particular attention to reliable grey coverage, professional performance and affordability.<br/><br/><br/></p>",
         "button_label": "",
         "button_link": "",
         "anchor_id": ""
       }
     },
-    "ossian_about_split_nVWb7X": {
+    "ossian_about_split_qFdGyD": {
       "type": "ossian-about-split",
       "blocks": {
-        "feature_6pzk43": {
+        "feature_tjznFH": {
           "type": "feature",
           "disabled": true,
           "settings": {
@@ -372,7 +373,7 @@
             "text": ""
           }
         },
-        "feature_9APRLe": {
+        "feature_xHqkTN": {
           "type": "feature",
           "disabled": true,
           "settings": {
@@ -381,7 +382,7 @@
             "text": ""
           }
         },
-        "feature_B3fqYc": {
+        "feature_9YVzmh": {
           "type": "feature",
           "disabled": true,
           "settings": {
@@ -390,7 +391,7 @@
             "text": ""
           }
         },
-        "feature_E9TrQj": {
+        "feature_rkFKUX": {
           "type": "feature",
           "disabled": true,
           "settings": {
@@ -401,99 +402,39 @@
         }
       },
       "block_order": [
-        "feature_6pzk43",
-        "feature_9APRLe",
-        "feature_B3fqYc",
-        "feature_E9TrQj"
+        "feature_tjznFH",
+        "feature_xHqkTN",
+        "feature_9YVzmh",
+        "feature_rkFKUX"
       ],
       "settings": {
-        "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
+        "image": "shopify://shop_images/aditya.webp",
         "image_side": "left",
         "bleed": true,
         "image_ratio": "4 / 3",
         "image_ratio_mobile": "4 / 3",
         "background": "#f2f6fc",
-        "eyebrow": "Highlight",
+        "eyebrow": "",
         "heading": "",
-        "text": "<p>Northeastern University<br/>Boston, Massachusetts, USA · Class of 2021<br/>Bachelor's in Chemical Engineering<br/>Scientific foundation in chemistry, materials and engineering principles.<br/>Master's in Engineering Management<br/>Bridging technical understanding with business strategy and execution.<br/><br/><br/>Before entering the professional hair color segment, we undertook extensive market research and surveyed salons across more than 20 Tier 2 Indian cities. Salon professionals needed products that offered dependable performance, competitive economics and a better understanding of Indian hair types, textures and everyday concerns.</p>",
+        "text": "<p>Our founder, an alumnus of Northeastern University, Boston, graduated in 2021 with a Bachelor's degree in Chemical Engineering and a Master's degree in Engineering Management. This combination of scientific understanding and management perspective shaped the vision behind Ossion: to approach beauty not merely as a consumer category, but as an industry where formulation science, market understanding and purposeful innovation must work together.</p><p><strong>Northeastern University</strong></p><p><strong>Boston, Massachusetts, USA · Class of 2021<br/></strong></p><p>🧪 Bachelor's in Chemical Engineering<br/></p><p>🎓 Master's in Engineering Management<br/></p>",
         "button_label": "",
         "button_link": "",
         "anchor_id": ""
       }
     },
-    "ossian_about_split_VDbMib": {
+    "ossian_about_split_c3fHRz": {
       "type": "ossian-about-split",
       "name": "Ossian About Image + Text",
       "settings": {
+        "image": "shopify://shop_images/aditya_copy.webp",
         "image_side": "right",
-        "bleed": true,
-        "image_ratio": "4 / 3",
-        "image_ratio_mobile": "4 / 3",
-        "background": "#f2f6fc",
-        "eyebrow": "Grey coverage emerged as one particularly important challenge.",
-        "heading": "",
-        "text": "<p>This insight led to the introduction of our professional hair color range, developed around the needs of Indian salons and the expectations of their clients — with particular attention to reliable grey coverage, professional performance and affordability.<br/></p>",
-        "button_label": "",
-        "button_link": "",
-        "anchor_id": ""
-      }
-    },
-    "ossian_about_split_QzxpKQ": {
-      "type": "ossian-about-split",
-      "blocks": {
-        "feature_JNeNqt": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "check",
-            "title": "",
-            "text": ""
-          }
-        },
-        "feature_ChDM7g": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "leaf",
-            "title": "",
-            "text": ""
-          }
-        },
-        "feature_yyrFCY": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "check",
-            "title": "Professional Performance",
-            "text": ""
-          }
-        },
-        "feature_dw89GU": {
-          "type": "feature",
-          "disabled": true,
-          "settings": {
-            "icon": "people",
-            "title": "",
-            "text": ""
-          }
-        }
-      },
-      "block_order": [
-        "feature_JNeNqt",
-        "feature_ChDM7g",
-        "feature_yyrFCY",
-        "feature_dw89GU"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/hair-care-concept-nourish-repair-damaged-hair-with-shampoo-oil-vitamin-serum-3d-illust.jpg",
-        "image_side": "left",
         "bleed": true,
         "image_ratio": "4 / 3",
         "image_ratio_mobile": "4 / 3",
         "background": "#f2f6fc",
         "eyebrow": "A Note from the Founder",
         "heading": "",
-        "text": "<p>\"I started Ossion with the belief that the professional beauty industry deserves brands that understand both the science of products and the realities of running a salon.<br/><br/>My ambition has always been to bring together thoughtful formulation, meaningful innovation and a genuine understanding of what beauty professionals need.<br/><br/>We are building Ossion with a long-term perspective – listening to professionals, learning from the industry and constantly challenging ourselves to create better solutions. Our journey is just beginning, and I look forward to building it alongside the people who inspire us every day.\"<br/><br/>Founder, Aditya Jalan</p>",
+        "text": "<p>\"I started Ossion with the belief that the professional beauty industry deserves brands that understand both the science of products and the realities of running a salon.<br/><br/>My ambition has always been to bring together thoughtful formulation, meaningful innovation and a genuine understanding of what beauty professionals need.<br/><br/>We are building Ossion with a long-term perspective – listening to professionals, learning from the industry and constantly challenging ourselves to create better solutions. Our journey is just beginning, and I look forward to building it alongside the people who inspire us every day.\"<br/><br/><strong>Founder, Aditya Jalan</strong></p>",
         "button_label": "",
         "button_link": "",
         "anchor_id": ""
@@ -510,8 +451,7 @@
     "ossian_about_split_rm7YWG",
     "about_promise",
     "ossian_about_split_kaNzgR",
-    "ossian_about_split_nVWb7X",
-    "ossian_about_split_VDbMib",
-    "ossian_about_split_QzxpKQ"
+    "ossian_about_split_qFdGyD",
+    "ossian_about_split_c3fHRz"
   ]
 }

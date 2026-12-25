@@ -2026,6 +2026,16 @@
       height: 25px;
     }
   }
+
+  /* Phones: the account glyph is taller than the search and cart glyphs (15x17 viewBox),
+     so draw it a little smaller to line their tops and bottoms up */
+  @media (max-width: 749px) {
+    #header-component.ossian-navbar .header-actions__action svg.account-button__icon,
+    #header-component.ossian-navbar .account-button__icon svg {
+      width: calc(var(--ossian-action-icon, 22px) * 0.82) !important;
+      height: calc(var(--ossian-action-icon, 22px) * 0.82) !important;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
