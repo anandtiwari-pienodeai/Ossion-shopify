@@ -142,7 +142,8 @@
         "brand_name": "MARINE TECHNOLOGY",
         "description": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
         "cta_label": "Explore Our Science",
-        "cta_url": "shopify://pages/ossion-science"
+        "cta_url": "shopify://pages/ossion-science",
+        "bg_image": "shopify://shop_images/Hydration_Science_by_the_Sea.png"
       }
     },
     "explore_category": {

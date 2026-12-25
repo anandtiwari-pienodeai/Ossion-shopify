@@ -86,6 +86,19 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "ossian_pdp_wishlist_mW8kXp": {
+              "type": "ossian-pdp-wishlist",
+              "settings": {
+                "style": "icons",
+                "show_share": true,
+                "show_compare": false,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "ossian_product_type_badge": {
               "type": "ossian-product-type",
               "settings": {
@@ -151,14 +164,6 @@
               },
               "blocks": {}
             },
-            "ossian_pdp_size_badge": {
-              "type": "ossian-pdp-size-badge",
-              "settings": {
-                "option_names": "Net Weight, Size, Volume, Weight, Net quantity, Pack size",
-                "label": "Net Weight"
-              },
-              "blocks": {}
-            },
             "review_nniWtf": {
               "type": "review",
               "name": "t:names.product_review_stars",
@@ -194,12 +199,21 @@
               },
               "blocks": {}
             },
+            "ossian_pdp_size_badge": {
+              "type": "ossian-pdp-size-badge",
+              "settings": {
+                "option_names": "Net Weight, Size, Volume, Weight, Net quantity, Pack size",
+                "label": "Net Weight"
+              },
+              "blocks": {}
+            },
             "variant_picker_R3rGDr": {
               "type": "variant-picker",
               "settings": {
                 "variant_style": "buttons",
                 "show_swatches": false,
                 "color_option_style": "shade_chart",
+                "shade_groups": "Fundamentals | #4d4d4d | 1, 3, 4, 5, 6, 7\nWarm Brown | #a8692a | 4.35, 6.34\nCool Brown | #6e5f55 | 4.15, 5.15\nGold/Copper | #c58d5a | 5.3\nRed | #e5363c | 4.56, 6.62\nIridescent | #9b3fa8 | 4.26\nHigh Lift | #e9dfc4 | HL900, HL9000\nAsh | #b8c1bf | 9.11",
                 "alignment": "left",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -304,20 +318,8 @@
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
-              "blocks": {}
-            },
-            "ossian_pdp_wishlist_mW8kXp": {
-              "type": "ossian-pdp-wishlist",
-              "settings": {
-                "show_share": true,
-                "show_compare": false,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0,
-                "style": "icons"
-              },
-              "blocks": {}
+              "blocks": {},
+              "disabled": true
             }
           },
           "block_order": [
@@ -346,170 +348,6 @@
         "color_scheme": "",
         "padding-block-start": 32,
         "padding-block-end": 48
-      }
-    },
-    "ossian_pdp_tabs": {
-      "type": "ossian-pdp-tabs",
-      "blocks": {
-        "tab_8wgcGU": {
-          "type": "tab",
-          "settings": {
-            "label": "Ingredients",
-            "layout": "accordion",
-            "accordion_style": "timeline",
-            "accordion_show_heading": false,
-            "accordion_heading": "Key Active Ingredients",
-            "accordion_items_field": "items",
-            "accordion_title_field": "name",
-            "accordion_summary_field": "summary",
-            "accordion_details_field": "description",
-            "accordion_benefits_field": "benefits",
-            "accordion_benefits_label": "Key benefits",
-            "accordion_open_first": true,
-            "use_product_description": false,
-            "description_fallback": false,
-            "content": "",
-            "features_list": "",
-            "metaobject_metafield": "custom.ingredients",
-            "metaobject_label_field": "label",
-            "metaobject_body_field": "",
-            "metaobject_list_field": "",
-            "metaobject_images_field": "image",
-            "metaobject_images_per_row": 3,
-            "comparison_before_field": "",
-            "comparison_after_field": "",
-            "before_label": "Before",
-            "after_label": "After",
-            "image_heading": "ENRICHED WITH MARINE SCIENCE",
-            "image_cta_text": "Explore Our Science",
-            "image_cta_url": ""
-          }
-        },
-        "tab_DCcUq6": {
-          "type": "tab",
-          "settings": {
-            "label": "Marine Technology",
-            "layout": "accordion",
-            "accordion_style": "timeline",
-            "accordion_show_heading": false,
-            "accordion_heading": "",
-            "accordion_items_field": "items",
-            "accordion_title_field": "name",
-            "accordion_summary_field": "summary",
-            "accordion_details_field": "description",
-            "accordion_benefits_field": "benefits",
-            "accordion_benefits_label": "Key benefits",
-            "accordion_open_first": true,
-            "use_product_description": false,
-            "description_fallback": false,
-            "content": "",
-            "features_list": "",
-            "metaobject_metafield": "custom.marine_technology",
-            "metaobject_label_field": "label",
-            "metaobject_body_field": "",
-            "metaobject_list_field": "",
-            "metaobject_images_field": "images",
-            "metaobject_images_per_row": 3,
-            "comparison_before_field": "",
-            "comparison_after_field": "",
-            "before_label": "Before",
-            "after_label": "After",
-            "image_heading": "ENRICHED WITH MARINE SCIENCE",
-            "image_cta_text": "Explore Our Science",
-            "image_cta_url": ""
-          }
-        },
-        "tab_desc": {
-          "type": "tab",
-          "settings": {
-            "label": "Description",
-            "layout": "accordion",
-            "accordion_style": "timeline",
-            "accordion_show_heading": false,
-            "accordion_heading": "Product Description",
-            "accordion_items_field": "items",
-            "accordion_title_field": "name",
-            "accordion_summary_field": "summary",
-            "accordion_details_field": "description",
-            "accordion_benefits_field": "benefits",
-            "accordion_benefits_label": "Key benefits",
-            "accordion_open_first": true,
-            "use_product_description": false,
-            "description_fallback": true,
-            "content": "",
-            "features_list": "",
-            "metaobject_metafield": "custom.description",
-            "metaobject_label_field": "label",
-            "metaobject_body_field": "description",
-            "metaobject_list_field": "",
-            "metaobject_images_field": "image",
-            "metaobject_images_per_row": 3,
-            "comparison_before_field": "",
-            "comparison_after_field": "",
-            "before_label": "Before",
-            "after_label": "After",
-            "image_heading": "ENRICHED WITH MARINE SCIENCE",
-            "image_cta_text": "Explore Our Science",
-            "image_cta_url": ""
-          }
-        },
-        "tab_how": {
-          "type": "tab",
-          "settings": {
-            "label": "How To Use",
-            "layout": "accordion",
-            "accordion_style": "timeline",
-            "accordion_show_heading": false,
-            "accordion_heading": "",
-            "accordion_items_field": "items",
-            "accordion_title_field": "name",
-            "accordion_summary_field": "summary",
-            "accordion_details_field": "description",
-            "accordion_benefits_field": "benefits",
-            "accordion_benefits_label": "Key benefits",
-            "accordion_open_first": true,
-            "use_product_description": false,
-            "description_fallback": false,
-            "content": "",
-            "features_list": "",
-            "metaobject_metafield": "custom.how_to_use",
-            "metaobject_label_field": "label",
-            "metaobject_body_field": "",
-            "metaobject_list_field": "",
-            "metaobject_images_field": "image",
-            "metaobject_images_per_row": 3,
-            "comparison_before_field": "",
-            "comparison_after_field": "",
-            "before_label": "Before",
-            "after_label": "After",
-            "image_heading": "ENRICHED WITH MARINE SCIENCE",
-            "image_cta_text": "Explore Our Science",
-            "image_cta_url": ""
-          }
-        }
-      },
-      "block_order": [
-        "tab_8wgcGU",
-        "tab_DCcUq6",
-        "tab_desc",
-        "tab_how"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".pdp-tabs__nav {border-top: 0px;}",
-        ".pdp-tabs {padding: 10px;}"
-      ],
-      "settings": {
-        "show_reviews": false,
-        "reviews_heading": "Customer Reviews",
-        "reviews_link": "",
-        "aggregate_rating": "4.9",
-        "review_count": 240,
-        "five_star_pct": 90,
-        "four_star_pct": 5,
-        "three_star_pct": 2,
-        "two_star_pct": 1,
-        "one_star_pct": 2
       }
     },
     "ossian_trust_ticker_c6cjNm": {
@@ -609,6 +447,527 @@
         "hair_product_types": "Shampoo, Conditioner, Hair Mask, Hair Spa, Hair Color, Blonder, Developer, Nano Silk"
       }
     },
+    "ossian_pdp_tabs": {
+      "type": "ossian-pdp-tabs",
+      "blocks": {
+        "tab_desc": {
+          "type": "tab",
+          "settings": {
+            "label": "Description",
+            "layout": "text",
+            "highlights_metafield": "custom.pdp_highlights, custom.pdp_features",
+            "highlights_list": "",
+            "panel_heading": "",
+            "card_1_icon": "coral",
+            "card_1_title": "",
+            "card_1_text": "",
+            "card_2_icon": "shield",
+            "card_2_title": "",
+            "card_2_text": "",
+            "card_3_icon": "sparkle",
+            "card_3_title": "",
+            "card_3_text": "",
+            "card_4_title": "",
+            "card_4_text": "",
+            "card_5_title": "",
+            "card_5_text": "",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "Product Description",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": true,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.description",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "description",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "image",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "",
+            "after_points": "",
+            "show_image_card": true,
+            "image_heading": "Enriched with Marine Technology",
+            "image_text": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": "shopify://pages/ossion-science"
+          }
+        },
+        "tab_8wgcGU": {
+          "type": "tab",
+          "settings": {
+            "label": "Ingredients",
+            "layout": "cards",
+            "highlights_metafield": "",
+            "highlights_list": "",
+            "panel_heading": "Key Active Ingredients",
+            "card_1_icon": "coral",
+            "card_1_title": "Marine Description",
+            "card_1_text": "Support hair strength and helps maintain moisture during the lightening process.",
+            "card_2_icon": "shield",
+            "card_2_title": "Fiber Plex Complex",
+            "card_2_text": "Helps protect hair bonds and reduce breakage while lifting.",
+            "card_3_icon": "sparkle",
+            "card_3_title": "Dead Sea Salt Extract",
+            "card_3_text": "Provide mineral nourishment and helps maintain scalp comfort.",
+            "card_4_title": "Conditioning Agents",
+            "card_4_text": "Assist in keeping hair smooth and manageable after treatment.",
+            "card_5_title": "Anti-Yellow Pigment",
+            "card_5_text": "Help neutralize unwanted yellow undertones for cleaner blonde results.",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "Key Active Ingredients",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": false,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.ingredients, custom.ingredients_text",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "image",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "",
+            "after_points": "",
+            "show_image_card": false,
+            "image_heading": "ENRICHED WITH MARINE SCIENCE",
+            "image_text": "",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": "",
+            "card_1_image": "shopify://shop_images/Sunlit_Golden_Kelp_Forest.png",
+            "card_2_image": "shopify://shop_images/Microscopic_Blue-Wrapped_Hair_Strand.png",
+            "card_3_image": "shopify://shop_images/Glossy_Hair_Strand_and_Droplet.png",
+            "card_4_image": "shopify://shop_images/Glossy_Hair_and_Molecular_Serum_Waves.png",
+            "card_5_image": "shopify://shop_images/Glossy_Caramel_Waves_in_Blue.png"
+          }
+        },
+        "tab_how": {
+          "type": "tab",
+          "settings": {
+            "label": "How To Use",
+            "layout": "steps",
+            "highlights_metafield": "",
+            "highlights_list": "",
+            "panel_heading": "How To Use",
+            "card_1_icon": "coral",
+            "card_1_title": "",
+            "card_1_text": "",
+            "card_2_icon": "shield",
+            "card_2_title": "",
+            "card_2_text": "",
+            "card_3_icon": "sparkle",
+            "card_3_title": "",
+            "card_3_text": "",
+            "card_4_title": "",
+            "card_4_text": "",
+            "card_5_title": "",
+            "card_5_text": "",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": false,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.how_to_use, custom.how_to_use_text",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "image",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "",
+            "after_points": "",
+            "show_image_card": false,
+            "image_heading": "ENRICHED WITH MARINE SCIENCE",
+            "image_text": "",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": ""
+          }
+        },
+        "tab_DCcUq6": {
+          "type": "tab",
+          "settings": {
+            "label": "Marine Technology",
+            "layout": "features",
+            "highlights_metafield": "",
+            "highlights_list": "",
+            "panel_heading": "How Marine Technology Works",
+            "card_1_icon": "coral",
+            "card_1_title": "Ocean Minerals",
+            "card_1_text": "Mineral-rich marine actives help support hair health during treatments.",
+            "card_2_icon": "shield",
+            "card_2_title": "Hair Protection",
+            "card_2_text": "Helps reduce stress on hair during professional services.",
+            "card_3_icon": "sparkle",
+            "card_3_title": "Better Results",
+            "card_3_text": "Supports shine, softness and long-lasting, beautiful results.",
+            "card_4_title": "",
+            "card_4_text": "",
+            "card_5_title": "",
+            "card_5_text": "",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": false,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.marine_technology",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "images",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "",
+            "after_points": "",
+            "show_image_card": false,
+            "image_heading": "ENRICHED WITH MARINE SCIENCE",
+            "image_text": "",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": "shopify://pages/ossion-science"
+          }
+        },
+        "tab_before_after": {
+          "type": "tab",
+          "settings": {
+            "label": "Before & After",
+            "layout": "comparison",
+            "highlights_metafield": "",
+            "highlights_list": "",
+            "panel_heading": "Real Result. Visible Transformation",
+            "card_1_icon": "coral",
+            "card_1_title": "",
+            "card_1_text": "",
+            "card_2_icon": "shield",
+            "card_2_title": "",
+            "card_2_text": "",
+            "card_3_icon": "sparkle",
+            "card_3_title": "",
+            "card_3_text": "",
+            "card_4_title": "",
+            "card_4_text": "",
+            "card_5_title": "",
+            "card_5_text": "",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "Product Description",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": false,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.before_after",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "image",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "Dark & Dull\nBrassy Tones\nUneven Color\nPrevious Color Build-Up",
+            "after_points": "Up To 9 Levels Lift\nAnti-Yellow Effect\nEven, Bright Tone\nHealthy-Looking Shine",
+            "show_image_card": false,
+            "image_heading": "ENRICHED WITH MARINE SCIENCE",
+            "image_text": "",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": ""
+          }
+        },
+        "tab_shade": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "label": "Shade Description",
+            "layout": "text",
+            "highlights_metafield": "",
+            "highlights_list": "",
+            "panel_heading": "",
+            "card_1_icon": "coral",
+            "card_1_title": "",
+            "card_1_text": "",
+            "card_2_icon": "shield",
+            "card_2_title": "",
+            "card_2_text": "",
+            "card_3_icon": "sparkle",
+            "card_3_title": "",
+            "card_3_text": "",
+            "card_4_title": "",
+            "card_4_text": "",
+            "card_5_title": "",
+            "card_5_text": "",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "Product Description",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": false,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.shade_description",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "image",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "",
+            "after_points": "",
+            "show_image_card": false,
+            "image_heading": "ENRICHED WITH MARINE SCIENCE",
+            "image_text": "",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": ""
+          }
+        },
+        "tab_free": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "label": "Formula Is Free From",
+            "layout": "text",
+            "highlights_metafield": "",
+            "highlights_list": "",
+            "panel_heading": "",
+            "card_1_icon": "coral",
+            "card_1_title": "",
+            "card_1_text": "",
+            "card_2_icon": "shield",
+            "card_2_title": "",
+            "card_2_text": "",
+            "card_3_icon": "sparkle",
+            "card_3_title": "",
+            "card_3_text": "",
+            "card_4_title": "",
+            "card_4_text": "",
+            "card_5_title": "",
+            "card_5_text": "",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "Product Description",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": false,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.free_from",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "image",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "",
+            "after_points": "",
+            "show_image_card": false,
+            "image_heading": "ENRICHED WITH MARINE SCIENCE",
+            "image_text": "",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": ""
+          }
+        },
+        "tab_weight": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "label": "Weight",
+            "layout": "text",
+            "highlights_metafield": "",
+            "highlights_list": "",
+            "panel_heading": "",
+            "card_1_icon": "coral",
+            "card_1_title": "",
+            "card_1_text": "",
+            "card_2_icon": "shield",
+            "card_2_title": "",
+            "card_2_text": "",
+            "card_3_icon": "sparkle",
+            "card_3_title": "",
+            "card_3_text": "",
+            "card_4_title": "",
+            "card_4_text": "",
+            "card_5_title": "",
+            "card_5_text": "",
+            "accordion_style": "timeline",
+            "accordion_show_heading": false,
+            "accordion_heading": "Product Description",
+            "accordion_items_field": "items",
+            "accordion_title_field": "name",
+            "accordion_summary_field": "summary",
+            "accordion_details_field": "description",
+            "accordion_benefits_field": "benefits",
+            "accordion_benefits_label": "Key benefits",
+            "accordion_open_first": true,
+            "use_product_description": false,
+            "description_fallback": false,
+            "content": "",
+            "features_list": "",
+            "metaobject_metafield": "custom.weight_text",
+            "metaobject_label_field": "label",
+            "metaobject_body_field": "",
+            "metaobject_list_field": "",
+            "metaobject_images_field": "image",
+            "metaobject_images_per_row": 3,
+            "comparison_before_field": "",
+            "comparison_after_field": "",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_points": "",
+            "after_points": "",
+            "show_image_card": false,
+            "image_heading": "ENRICHED WITH MARINE SCIENCE",
+            "image_text": "",
+            "image_cta_text": "Explore Our Science",
+            "image_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "tab_desc",
+        "tab_8wgcGU",
+        "tab_how",
+        "tab_DCcUq6",
+        "tab_before_after",
+        "tab_shade",
+        "tab_free",
+        "tab_weight"
+      ],
+      "custom_css": [
+        ".pdp-tabs__nav {border-top: 0px;}",
+        ".pdp-tabs {padding: 10px 0;}",
+        "@media screen and (min-width: 750px) {.pdp-tabs {padding: 10px;}}"
+      ],
+      "settings": {
+        "show_tabs": true,
+        "show_reviews": false,
+        "reviews_heading": "Customer Reviews",
+        "reviews_link": "",
+        "aggregate_rating": "4.9",
+        "review_count": 240,
+        "five_star_pct": 90,
+        "four_star_pct": 5,
+        "three_star_pct": 2,
+        "two_star_pct": 1,
+        "one_star_pct": 2
+      }
+    },
+    "ossian_pdp_benefits": {
+      "type": "ossian-pdp-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "star",
+            "title": "Professional Quality",
+            "description": "Salon-grade formulations for visible, long-lasting results."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "drop",
+            "title": "Advanced Formulas",
+            "description": "Blended with high-performance ingredients for healthy, beautiful hair."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "shield",
+            "title": "Safe and Reliable",
+            "description": "Dermatologically tested and safe for regular use."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon_type": "heart",
+            "title": "Trusted by Salons",
+            "description": "A preferred choice of hair professionals and beauty salons."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
+      ],
+      "settings": {
+        "eyebrow": "OSSION",
+        "heading": "WHY CHOOSE OSSION?",
+        "subheading": "Trusted by professionals for high-performance, salon-quality hair care"
+      }
+    },
     "ossian_marine_banner_p6Ctht": {
       "type": "ossian-marine-banner",
       "settings": {
@@ -616,7 +975,8 @@
         "brand_name": "MARINE TECHNOLOGY",
         "description": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
         "cta_label": "Explore Our Science",
-        "cta_url": "shopify://pages/ossion-science"
+        "cta_url": "shopify://pages/ossion-science",
+        "bg_image": "shopify://shop_images/Hydration_Science_by_the_Sea.png"
       }
     },
     "ossian_pdp_reviews": {
@@ -712,55 +1072,8 @@
       "settings": {
         "eyebrow": "REAL RESULTS",
         "heading": "Customer Reviews",
+        "judgeme_enabled": true,
         "judgeme_public_token": "jXArOKM4TpP39iwU6ucswYRxmO0"
-      }
-    },
-    "ossian_pdp_benefits": {
-      "type": "ossian-pdp-benefits",
-      "blocks": {
-        "benefit_1": {
-          "type": "benefit",
-          "settings": {
-            "icon_type": "star",
-            "title": "Professional Quality",
-            "description": "Salon-grade formulations for visible, long-lasting results."
-          }
-        },
-        "benefit_2": {
-          "type": "benefit",
-          "settings": {
-            "icon_type": "drop",
-            "title": "Advanced Formulas",
-            "description": "Blended with high-performance ingredients for healthy, beautiful hair."
-          }
-        },
-        "benefit_3": {
-          "type": "benefit",
-          "settings": {
-            "icon_type": "shield",
-            "title": "Safe and Reliable",
-            "description": "Dermatologically tested and safe for regular use."
-          }
-        },
-        "benefit_4": {
-          "type": "benefit",
-          "settings": {
-            "icon_type": "heart",
-            "title": "Trusted by Salons",
-            "description": "A preferred choice of hair professionals and beauty salons."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_1",
-        "benefit_2",
-        "benefit_3",
-        "benefit_4"
-      ],
-      "settings": {
-        "eyebrow": "OSSION",
-        "heading": "WHY CHOOSE OSSION?",
-        "subheading": "Trusted by professionals for high-performance, salon-quality hair care"
       }
     },
     "ossian_instagram_VgRpe7": {
@@ -929,7 +1242,8 @@
         "brand_name": "MARINE TECHNOLOGY",
         "description": "Ocean derived actives work in synergy with advanced science to deliver superior lift, protection and long lasting colour results.",
         "cta_label": "Explore Our Science",
-        "cta_url": "shopify://pages/ossion-science"
+        "cta_url": "shopify://pages/ossion-science",
+        "bg_image": "shopify://shop_images/Hydration_Science_by_the_Sea.png"
       }
     },
     "ossian_you_may_like": {
@@ -1114,11 +1428,11 @@
   "order": [
     "ossian_pdp_breadcrumb",
     "main",
-    "ossian_pdp_tabs",
     "ossian_trust_ticker_c6cjNm",
+    "ossian_pdp_tabs",
+    "ossian_pdp_benefits",
     "ossian_marine_banner_p6Ctht",
     "ossian_pdp_reviews",
-    "ossian_pdp_benefits",
     "ossian_instagram_VgRpe7",
     "ossian_marine_banner_pdp",
     "ossian_you_may_like",

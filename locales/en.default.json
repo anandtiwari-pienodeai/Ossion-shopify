@@ -569,6 +569,9 @@
     "ossian_plp": {
       "sort_by": "Sort by:"
     },
+    "ossian_tabs": {
+      "step": "Step {{ number }}"
+    },
     "ossian_reviews": {
       "write_review": "Write a review",
       "form_title": "Share your experience",

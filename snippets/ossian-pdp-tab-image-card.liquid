@@ -1,0 +1,30 @@
+{%- doc -%}
+  Renders the card beside a PDP info tab's text: a photo with an overlay, or a plain
+  navy card when no photo is chosen. Heading, text and button are optional.
+
+  @param {object} tab_settings - The tab block's settings: featured_image, image_heading, image_text, image_cta_text, image_cta_url
+
+  @example
+  {% render 'ossian-pdp-tab-image-card', tab_tab_settings: block.settings %}
+{%- enddoc -%}
+
+{%- assign img_alt = tab_settings.image_heading | default: '' -%}
+<div class="pdp-tabs__panel-image{% if tab_settings.featured_image == blank %} pdp-tabs__panel-image--plain{% endif %}">
+  {%- if tab_settings.featured_image != blank -%}
+    {{ tab_settings.featured_image | image_url: width: 900 | image_tag: class: 'pdp-tabs__panel-img', loading: 'lazy', widths: '400,600,900', sizes: '(min-width: 900px) 50vw, 100vw', alt: img_alt }}
+  {%- endif -%}
+  <div class="pdp-tabs__panel-overlay">
+    {%- if tab_settings.image_heading != blank -%}
+      <p class="pdp-tabs__panel-overlay-heading">{{ tab_settings.image_heading }}</p>
+    {%- endif -%}
+    {%- if tab_settings.image_text != blank -%}
+      <p class="pdp-tabs__panel-overlay-text">{{ tab_settings.image_text | escape | newline_to_br }}</p>
+    {%- endif -%}
+    {%- if tab_settings.image_cta_text != blank -%}
+      <a href="{{ tab_settings.image_cta_url | default: '#' }}" class="pdp-tabs__panel-overlay-btn">
+        {{ tab_settings.image_cta_text }}
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    {%- endif -%}
+  </div>
+</div>

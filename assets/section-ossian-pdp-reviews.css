@@ -296,6 +296,111 @@
 .opr__nav--prev { left: 0; }
 .opr__nav--next { right: 0; }
 
+/* ===================== DESKTOP: SUMMARY COLUMN + CARDS ===================== */
+/* Heading and write button on top; score, stars and rating bars stacked in a left
+   column beside the review cards. The header box is dissolved so its children join
+   the grid; the markup and its reading order stay as they are. */
+@media screen and (min-width: 990px) {
+  /* Beats the later ".opr__app { display: contents }" used on smaller screens */
+  .opr .opr__app {
+    display: grid;
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    column-gap: 40px;
+    row-gap: 24px;
+    align-items: start;
+  }
+
+  .opr__header {
+    display: contents;
+  }
+
+  .opr__headings {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .opr__write-btn {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+  }
+
+  .opr__summary {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding-top: 6px;
+  }
+
+  .opr__score-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .opr__bars {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .opr__bar-row {
+    grid-template-columns: 30px 1fr 22px;
+    font-size: 0.8rem;
+  }
+
+  .opr__bar-track {
+    height: 8px;
+  }
+
+  .opr__carousel-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    padding-inline: 48px;
+  }
+
+  /* Size cards from the column, not the screen, so only whole cards show:
+     two across on smaller desktops, three on wide ones */
+  .opr__carousel {
+    --opr-per-view: 2;
+    --opr-gap: 20px;
+    gap: var(--opr-gap);
+    /* Room for a hovered card's shadow to fade out instead of being cut into a grey box;
+       the negative margin keeps that room from adding space under the section */
+    padding-bottom: 30px;
+    margin-bottom: -24px;
+  }
+
+  /* Less empty space before the next section */
+  .opr {
+    padding-bottom: 24px;
+  }
+
+  .opr__carousel > .opr__card {
+    flex: 0 0 calc((100% - (var(--opr-per-view) - 1) * var(--opr-gap)) / var(--opr-per-view));
+    min-width: 0;
+  }
+
+  /* A long name wraps instead of being cut off or pushing the date off the card */
+  .opr__card-top > * {
+    min-width: 0;
+  }
+
+  .opr__author {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .opr__carousel {
+    --opr-per-view: 3;
+  }
+}
+
 /* ===================== RESPONSIVE ===================== */
 @media screen and (max-width: 749px) {
   .opr {

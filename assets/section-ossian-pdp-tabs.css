@@ -14,19 +14,29 @@
   padding-inline: 24px;
 }
 
+/* Phones: full width with a slim gutter (overrides the page-width margins) */
 @media (max-width: 749px) {
-  .pdp-tabs__inner {
-    padding-inline: 16px;
+  /* Nothing inside the tabs may widen the page and make it pan sideways */
+  .pdp-tabs {
+    overflow-x: clip;
+  }
+
+  .pdp-tabs .pdp-tabs__inner {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 12px;
   }
 }
 .ossian-pdp-tabs-section {
   padding: 0;
 }
 
+/* The grey rule is an inset shadow so the active tab's line paints over it inside the scroll area */
 .pdp-tabs__nav {
   display: flex;
   gap: 0;
-  border-bottom: 2px solid #e8e8e8;
+  box-shadow: inset 0 -3px 0 #d9dce1;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -38,31 +48,51 @@
   flex-shrink: 0;
   background: none;
   border: none;
+  flex: 1 0 auto;
   border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  padding: 18px 28px;
-  font-size: 12px;
+  padding: 16px 24px;
+  font-size: 17px;
   font-weight: 500;
-  color: #888;
+  color: #8a8f98;
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
   font-family: var(--font-body--family, sans-serif);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
-  text-transform: uppercase;
 }
 
 .pdp-tabs__nav-btn:hover { color: #1e3a5f; }
 
+/* Focus ring drawn inside the tab: the scrolling tab bar clips anything outside it */
+.pdp-tabs__nav-btn:focus {
+  outline: none;
+}
+
+.pdp-tabs__nav-btn:focus-visible {
+  outline: 2px solid #2f5aa8;
+  outline-offset: -4px;
+  border-radius: 6px 6px 0 0;
+}
+
 .pdp-tabs__nav-btn--active {
   color: #1e3a5f;
-  border-bottom-color: #1e3a5f;
-  font-weight: 700;
+  border-bottom-color: #2f5aa8;
+  font-weight: 600;
 }
 
 /* ===== Tab panels ===== */
 .pdp-tabs__panel {
   padding-block-start: 36px;
+}
+
+/* Each tab takes its own height, so a short tab (How To Use) leaves no empty space
+   under it. Inactive panels are removed from layout by the hidden attribute. */
+.pdp-tabs__panel {
+  min-width: 0;
+}
+
+.pdp-tabs__panel[hidden] {
+  display: none;
 }
 
 .pdp-tabs__panel-text {
@@ -108,11 +138,27 @@
   text-align: center;
 }
 
+.pdp-tabs__panel-image:not(.pdp-tabs__panel-image--plain) .pdp-tabs__panel-overlay {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 36px 36px;
+  text-align: start;
+  background: linear-gradient(90deg, rgb(8 22 48 / 0.92) 0%, rgb(8 22 48 / 0.6) 45%, transparent 75%);
+}
+
+.pdp-tabs__panel-image:not(.pdp-tabs__panel-image--plain) .pdp-tabs__panel-overlay-btn {
+  color: #13233f;
+  background: #fff;
+  border-color: #fff;
+  border-radius: 8px;
+}
+
 .pdp-tabs__panel-overlay-heading {
+  max-width: 20ch;
   color: #fff;
   font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   line-height: 1.3;
   margin: 0 0 20px;
@@ -140,11 +186,426 @@
   border-color: #fff;
 }
 
+.pdp-tabs__panel-overlay-text {
+  max-width: 34ch;
+  margin: -8px 0 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* Card without a photo: navy panel, copy aligned to the start */
+.pdp-tabs__panel-image--plain {
+  min-height: 300px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(77 132 207 / 0.45) 0%, transparent 60%),
+    linear-gradient(135deg, #13233f 0%, #1e3a5f 100%);
+}
+
+.pdp-tabs__panel-image--plain .pdp-tabs__panel-overlay {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 36px 32px;
+  text-align: start;
+  background: none;
+}
+
+.pdp-tabs__panel-image--plain .pdp-tabs__panel-overlay-btn {
+  color: #13233f;
+  background: #fff;
+  border-color: #fff;
+  border-radius: 8px;
+}
+
+.pdp-tabs__panel-image--plain .pdp-tabs__panel-overlay-btn:hover {
+  background: rgb(255 255 255 / 0.88);
+}
+
+/* ===== Icon badges under the tab text ===== */
+.pdp-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 30px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdp-highlights__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 96px;
+}
+
+.pdp-highlights__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border: 3px solid #c9d6ee;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2d5ba8 0%, #13233f 75%);
+  color: #fff;
+}
+
+.pdp-highlights__icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.pdp-highlights__label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #13233f;
+}
+
+/* ===== Panel heading ===== */
+.pdp-tabs__panel-heading {
+  margin: 0 0 28px;
+  font-family: var(--font-body--family, sans-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  color: #1f47a3;
+}
+
+/* ===== Card grids: ingredients (image cards) and how to use (text steps) ===== */
+.pdp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 220px));
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdp-cards__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 10px 16px;
+  border: 1px solid #d8dde6;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pdp-cards__media {
+  overflow: hidden;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  aspect-ratio: 4 / 3;
+  background: #eef2f8;
+}
+
+.pdp-cards__img--placeholder {
+  padding: 14%;
+  background: linear-gradient(160deg, #eef3fb 0%, #dbe5f5 100%);
+  fill: #9fb2d3;
+}
+
+.pdp-cards__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-cards__title {
+  margin: 0;
+  font-family: var(--font-body--family, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #13233f;
+  overflow-wrap: anywhere;
+}
+
+.pdp-cards--cards .pdp-cards__title {
+  text-align: center;
+}
+
+.pdp-cards__text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.pdp-cards__text p {
+  margin: 0;
+}
+
+/* Scrolling rows show no scrollbar; they move by arrows, trackpad, swipe and keyboard */
+.pdp-tabs__nav,
+.pdp-cards,
+.pdp-features,
+.pdp-highlights {
+  scrollbar-width: none;
+}
+
+.pdp-tabs__nav::-webkit-scrollbar,
+.pdp-cards::-webkit-scrollbar,
+.pdp-features::-webkit-scrollbar,
+.pdp-highlights::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Arrow buttons for card rows that scroll ===== */
+.pdp-cards-scroller {
+  position: relative;
+}
+
+/* Room for the arrows beside the row, so they never cover card text */
+.pdp-cards-scroller.is-scrollable {
+  padding-inline: 52px;
+}
+
+.pdp-cards-scroller__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #e0e6f0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1e3a5f;
+  box-shadow: 0 2px 12px rgb(30 58 95 / 0.14);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.pdp-cards-scroller__arrow[hidden] {
+  display: none;
+}
+
+.pdp-cards-scroller__arrow:hover:not(:disabled) {
+  background: #1e3a5f;
+  color: #fff;
+}
+
+.pdp-cards-scroller__arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pdp-cards-scroller__arrow--prev {
+  inset-inline-start: 0;
+}
+
+.pdp-cards-scroller__arrow--next {
+  inset-inline-end: 0;
+}
+
+[dir='rtl'] .pdp-cards-scroller__arrow svg {
+  transform: scaleX(-1);
+}
+
+/* Steps: text only, number badge at the top */
+/* Steps sit in one row that scrolls sideways when they don't fit */
+.pdp-cards--steps {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  padding: 2px 2px 12px;
+  scrollbar-width: none;
+}
+
+.pdp-cards--steps .pdp-cards__item {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+}
+
+/* Centre a short row that fits without scrolling */
+.pdp-cards--steps::before,
+.pdp-cards--steps::after {
+  content: '';
+  flex: 1 0 0;
+}
+
+.pdp-cards__step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdp-cards--steps .pdp-cards__item {
+  gap: 8px;
+  padding: 16px 16px 18px;
+}
+
+.pdp-cards__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #13233f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ===== Icon cards ===== */
+.pdp-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 270px));
+  justify-content: center;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdp-features__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 26px 22px 28px;
+  border: 1px solid #dbe5f5;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #f5f8fe 0%, #dfe9fa 100%);
+  text-align: center;
+}
+
+.pdp-features__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.pdp-features__icon,
+.pdp-features__title,
+.pdp-features__text {
+  position: relative;
+}
+
+.pdp-features__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #fff;
+  color: #13233f;
+  box-shadow: 0 6px 18px rgb(19 35 63 / 0.08);
+}
+
+.pdp-features__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.pdp-features__title {
+  margin: 0;
+  font-family: var(--font-body--family, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #13233f;
+}
+
+.pdp-features__text {
+  max-width: 26ch;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+/* ===== Before / after points over the slider ===== */
+.pdp-compare__side {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 40%;
+  color: #fff;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.pdp-compare__side--before {
+  inset-inline-start: 5%;
+}
+
+.pdp-compare__side--after {
+  inset-inline-end: 5%;
+}
+
+.pdp-compare__side-label {
+  align-self: flex-start;
+  padding: 6px 18px;
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  border-radius: 6px;
+  background: rgb(10 25 55 / 0.35);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pdp-compare__points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pdp-compare__point {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.45);
+}
+
+.pdp-compare__point svg {
+  flex-shrink: 0;
+}
+
 /* RTE */
 .pdp-tabs__rte {
-  font-size: 15px;
-  line-height: 1.75;
-  color: #444;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: #1a1f2b;
   font-family: var(--font-body--family, sans-serif);
 }
 
@@ -279,9 +740,9 @@
   --pdp-compare-pos: 50%;
   position: relative;
   width: 100%;
-  max-width: 760px;
+  max-width: 1080px;
   margin: 0 auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   border-radius: 10px;
   overflow: hidden;
   background: #f1f5f9;
@@ -963,9 +1424,129 @@
 @media (max-width: 749px) {
   .pdp-tabs { padding-bottom: 32px; }
 
-  .pdp-tabs__nav-btn {
-    padding: 12px 14px;
+  .pdp-tabs__panel-heading {
+    margin-bottom: 18px;
+  }
+
+  /* Phones: every card group is one row that scrolls sideways, edge to edge */
+  .pdp-cards,
+  .pdp-features,
+  .pdp-highlights {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 10px;
+    /* Edge to edge across the 12px phone gutter; the first card lines up with the text above */
+    margin-inline: -12px;
+    padding: 2px 12px 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 12px;
+    scrollbar-width: none;
+  }
+
+  .pdp-cards::-webkit-scrollbar,
+  .pdp-features::-webkit-scrollbar,
+  .pdp-highlights::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The desktop centring spacers would add empty space to a scrolling row */
+  .pdp-cards--steps::before,
+  .pdp-cards--steps::after {
+    content: none;
+  }
+
+  /* Phones swipe; the arrows are for pointer users */
+  .pdp-cards-scroller__arrow {
+    display: none;
+  }
+
+  .pdp-cards-scroller.is-scrollable {
+    padding-inline: 0;
+  }
+
+  /* Badges: centred when they fit, scrollable from the first one when they don't */
+  .pdp-highlights::before,
+  .pdp-highlights::after {
+    content: '';
+    flex: 1 0 0;
+  }
+
+  .pdp-cards__item,
+  .pdp-features__item,
+  .pdp-highlights__item {
+    scroll-snap-align: start;
+  }
+
+  .pdp-cards__item {
+    flex: 0 0 44%;
+  }
+
+  .pdp-cards--steps .pdp-cards__item {
+    flex: 0 0 72%;
+  }
+
+  .pdp-features__item {
+    flex: 0 0 72%;
+    padding: 20px 18px 22px;
+  }
+
+  .pdp-compare__side {
+    gap: 8px;
+    max-width: 44%;
+  }
+
+  .pdp-compare__side-label {
+    padding: 4px 10px;
     font-size: 11px;
+  }
+
+  .pdp-compare__point {
+    gap: 5px;
+    font-size: 10.5px;
+  }
+
+  .pdp-compare__point svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pdp-tabs__nav-btn {
+    flex: 0 0 auto;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .pdp-tabs__rte {
+    font-size: 15px;
+  }
+
+  .pdp-highlights {
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .pdp-highlights__item {
+    flex: 0 0 76px;
+    width: 76px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pdp-highlights__icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .pdp-highlights__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pdp-highlights__label {
+    font-size: 10px;
   }
 
   .pdp-tabs__panel { padding-block-start: 22px; }

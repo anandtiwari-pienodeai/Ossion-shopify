@@ -1,0 +1,63 @@
+{%- doc -%}
+  Renders a row of round icon badges with a short label under a PDP info tab's text,
+  e.g. "Anti-yellow technology". Reads the first filled product metafield in the list.
+  Each line is "Label | icon" (or "Label | description | icon", as in custom.pdp_features);
+  the icon is optional. Icons: see snippets/ossian-pdp-icon.liquid.
+
+  @param {string} [fields] - Comma separated namespace.key list, e.g. 'custom.pdp_highlights, custom.pdp_features'
+  @param {string} [fallback] - Badge lines used when no metafield in the list has a value
+
+  @example
+  {% render 'ossian-pdp-tab-highlights', fields: 'custom.pdp_highlights, custom.pdp_features' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign hl_lines = blank
+  assign hl_fields = fields | split: ','
+  for hl_field_raw in hl_fields
+    assign hl_field = hl_field_raw | strip | remove_first: 'product.metafields.'
+    assign hl_parts = hl_field | split: '.'
+    assign hl_mf = product.metafields[hl_parts[0]][hl_parts[1]]
+    if hl_parts[1] != blank and hl_mf.value != blank
+      if hl_mf.type contains 'list.'
+        assign hl_lines = hl_mf.value
+      else
+        assign hl_lines = hl_mf.value | newline_to_br | split: '<br />'
+      endif
+      break
+    endif
+  endfor
+  if hl_lines == blank and fallback != blank
+    assign hl_lines = fallback | newline_to_br | split: '<br />'
+  endif
+  assign default_icons = 'sparkle,shield,arrow-up,leaf' | split: ','
+-%}
+
+{%- if hl_lines != blank -%}
+  <ul class="pdp-highlights" role="list">
+    {%- assign hl_shown = 0 -%}
+    {%- for line in hl_lines -%}
+      {%- liquid
+        assign trimmed = line | strip
+        if trimmed == blank
+          continue
+        endif
+        assign line_parts = trimmed | split: '|'
+        assign hl_label = line_parts[0] | strip
+        assign hl_icon = line_parts.last | strip | downcase
+        if line_parts.size < 2
+          assign hl_icon = blank
+        endif
+        if hl_icon == blank
+          assign icon_index = hl_shown | modulo: default_icons.size
+          assign hl_icon = default_icons[icon_index]
+        endif
+        assign hl_shown = hl_shown | plus: 1
+      -%}
+      <li class="pdp-highlights__item">
+        <span class="pdp-highlights__icon">{%- render 'ossian-pdp-icon', icon: hl_icon -%}</span>
+        <span class="pdp-highlights__label">{{ hl_label | escape }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

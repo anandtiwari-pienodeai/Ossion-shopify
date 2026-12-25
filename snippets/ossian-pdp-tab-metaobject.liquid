@@ -19,6 +19,8 @@
     images_per_row  - {Number} desktop columns for the image grid
     before_label    - {String} slider label for the before image
     after_label     - {String} slider label for the after image
+    before_points   - {String} fallback points over the before image, one per line
+    after_points    - {String} fallback points over the after image, one per line
     check_icon      - {String} markup for the checklist bullet
 {%- endcomment -%}
 
@@ -244,31 +246,27 @@
     {%- endif -%}
 
     {%- if has_comparison -%}
-      {%- assign before_img = mo_before.preview_image | default: mo_before -%}
-      {%- assign after_img = mo_after.preview_image | default: mo_after -%}
-      {%- assign before_alt = before_img.alt | default: before_label -%}
-      {%- assign after_alt = after_img.alt | default: after_label -%}
-      <div class="pdp-compare" data-pdp-compare>
-        {{ after_img | image_url: width: 1400 | image_tag: class: 'pdp-compare__img', loading: 'lazy', widths: '400,600,800,1000,1400', alt: after_alt }}
-        <div class="pdp-compare__clip">
-          {{ before_img | image_url: width: 1400 | image_tag: class: 'pdp-compare__img', loading: 'lazy', widths: '400,600,800,1000,1400', alt: before_alt }}
-        </div>
-        <span class="pdp-compare__tag pdp-compare__tag--before">{{ before_label }}</span>
-        <span class="pdp-compare__tag pdp-compare__tag--after">{{ after_label }}</span>
-        <span class="pdp-compare__divider" aria-hidden="true"></span>
-        <span class="pdp-compare__handle" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </span>
-        <input
-          type="range"
-          class="pdp-compare__range"
-          min="0"
-          max="100"
-          value="50"
-          aria-label="{{ before_label | escape }} / {{ after_label | escape }} comparison slider"
-        >
-      </div>
+      {%- capture cmp_newline %}
+{% endcapture -%}
+      {%- liquid
+        # Points: a list field on the entry wins, then the tab's textarea fallback
+        assign cmp_before_points = before_points
+        assign cmp_after_points = after_points
+        if entry.before_points.value != blank
+          assign cmp_before_points = entry.before_points.value | join: cmp_newline
+        endif
+        if entry.after_points.value != blank
+          assign cmp_after_points = entry.after_points.value | join: cmp_newline
+        endif
+      -%}
+      {%- render 'ossian-pdp-compare',
+        before_image: mo_before,
+        after_image: mo_after,
+        before_label: before_label,
+        after_label: after_label,
+        before_points: cmp_before_points,
+        after_points: cmp_after_points
+      -%}
     {%- elsif mo_images != blank -%}
       {%- assign mo_cols = images_per_row | default: 3 -%}
       {%- if mo_images_is_list -%}
