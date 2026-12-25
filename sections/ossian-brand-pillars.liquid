@@ -94,23 +94,34 @@
                 }}
               {%- endif -%}
               {%- if b.video != blank -%}
-                {%- # The video's own frame; the card image may be a different picture -%}
-                {%- assign video_poster = b.video.preview_image | image_url: width: 800 -%}
-                {{
-                  b.video
-                  | video_tag:
-                    poster: video_poster,
-                    autoplay: false,
-                    loop: true,
-                    controls: false,
-                    muted: true,
-                    playsinline: true,
-                    preload: 'metadata',
-                    class: 'pillar-card__img pillar-card__video',
-                    aria-hidden: 'true',
-                    tabindex: '-1',
-                    data-bpillars-video: ''
-                }}
+                {%- liquid
+                  # Shopify keeps smaller copies of every uploaded video. The strips are narrow,
+                  # so offer the adaptive stream (Safari, iOS) and the 720p MP4, never the original.
+                  assign video_hls = b.video.sources | where: 'format', 'm3u8' | first
+                  assign video_mp4s = b.video.sources | where: 'format', 'mp4' | sort: 'height'
+                  assign video_mp4 = video_mp4s | where: 'height', 720 | first
+                  if video_mp4 == blank
+                    assign video_mp4 = video_mp4s | last
+                  endif
+                -%}
+                <video
+                  class="pillar-card__img pillar-card__video"
+                  {% if b.video.preview_image != blank %}poster="{{ b.video.preview_image | image_url: width: 600 }}"{% endif %}
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                  tabindex="-1"
+                  data-bpillars-video
+                >
+                  {%- if video_hls != blank -%}
+                    <source src="{{ video_hls.url }}" type="application/x-mpegURL">
+                  {%- endif -%}
+                  {%- if video_mp4 != blank -%}
+                    <source src="{{ video_mp4.url }}" type="video/mp4">
+                  {%- endif -%}
+                </video>
               {%- elsif b.video_url != blank -%}
                 {%- # Direct MP4 link (e.g. a cdn.shopify.com/videos URL, as the reels use) -%}
                 <video
