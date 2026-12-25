@@ -38,9 +38,11 @@
 
     assign tab_feature_titles = block.settings.card_1_title | append: block.settings.card_2_title | append: block.settings.card_3_title
     assign tab_feature_titles = tab_feature_titles | append: block.settings.card_4_title | append: block.settings.card_5_title
-    assign card_layouts = 'features,cards' | split: ','
+    # Layout and the "show these cards" switch folded into one key, e.g. 'cards:true'
+    assign card_layouts = 'features:true,cards:true' | split: ','
+    assign tab_card_key = block.settings.layout | append: ':' | append: block.settings.cards_fallback
     assign tab_has_features = false
-    if card_layouts contains block.settings.layout and tab_feature_titles != blank
+    if card_layouts contains tab_card_key and tab_feature_titles != blank
       assign tab_has_features = true
     endif
 
@@ -139,8 +141,6 @@
           assign acc_title_keys_grid = block.settings.accordion_title_field | append: ',name,title,label,heading,step_title'
           assign acc_text_keys_grid = block.settings.accordion_summary_field | append: ',summary,short_description,description,details,body,text'
 
-          assign tab_card_titles = block.settings.card_1_title | append: block.settings.card_2_title | append: block.settings.card_3_title | append: block.settings.card_4_title | append: block.settings.card_5_title
-
           assign is_comparison = false
           if block.settings.layout == 'comparison'
             assign is_comparison = true
@@ -238,7 +238,17 @@
             <h3 class="pdp-tabs__panel-heading">{{ block.settings.panel_heading }}</h3>
           {%- endif -%}
 
-          {%- render 'ossian-pdp-tab-features', tab_settings: block.settings -%}
+          {%- liquid
+            # Product content wins: the tab's template cards only fill in for a product
+            # that has nothing in this tab's metafield, and only when the merchant allows it.
+            # 'true' only when the product has no content here (mo_kind is nil) and the switch is on
+            assign template_cards = nil
+            assign template_cards_key = mo_kind | append: block.settings.cards_fallback
+            if template_cards_key == 'true'
+              assign template_cards = block.settings
+            endif
+          -%}
+          {%- render 'ossian-pdp-tab-features', tab_settings: template_cards -%}
 
           {%- if is_grid_layout and acc_items != blank -%}
             {%- render 'ossian-pdp-tab-cards',
@@ -250,7 +260,7 @@
             -%}
             {%- assign acc_items = nil -%}
             {%- assign mo_kind = nil -%}
-          {%- elsif block.settings.layout == 'cards' and tab_card_titles != blank -%}
+          {%- elsif template_cards.layout == 'cards' -%}
             {%- render 'ossian-pdp-tab-cards', style: 'cards', tab_settings: block.settings -%}
             {%- assign mo_kind = nil -%}
           {%- elsif block.settings.layout == 'steps' and mo_kind == 'plain' -%}
@@ -332,46 +342,14 @@
               {%- endfor -%}
             {%- when 'plain' -%}
               {%- comment -%} The metafield is a value, not a metaobject reference. {%- endcomment -%}
-              <div class="pdp-tabs__entry">
-                {%- if mo_mf.type == 'rich_text_field' -%}
-                  <div class="pdp-tabs__rte rte">{{ mo_mf | metafield_tag }}</div>
-                {%- elsif mo_mf.type == 'multi_line_text_field' -%}
-                  <div class="pdp-tabs__rte rte">{{ mo_value | newline_to_br }}</div>
-                {%- elsif mo_mf.type == 'single_line_text_field' -%}
-                  <div class="pdp-tabs__rte rte"><p>{{ mo_value }}</p></div>
-                {%- elsif mo_mf.type == 'list.single_line_text_field' or mo_mf.type == 'list.multi_line_text_field' -%}
-                  <ul class="pdp-tabs__features">
-                    {%- for item in mo_value -%}
-                      {%- assign trimmed = item | strip -%}
-                      {%- if trimmed != blank -%}
-                        <li class="pdp-tabs__feature-item">{{ check_icon }}{{ trimmed }}</li>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </ul>
-                {%- elsif mo_mf.type contains 'file_reference' -%}
-                  {%- assign mo_cols = block.settings.metaobject_images_per_row | default: 3 -%}
-                  <ul class="pdp-tabs__meta-images" style="--pdp-meta-cols: {{ mo_cols }};">
-                    {%- if mo_mf.type contains 'list.' -%}
-                      {%- for mo_image in mo_value -%}
-                        {%- assign mo_img = mo_image.preview_image | default: mo_image -%}
-                        {%- if mo_img != blank -%}
-                          <li class="pdp-tabs__meta-image">
-                            {{ mo_img | image_url: width: 800 | image_tag: class: 'pdp-tabs__meta-img', loading: 'lazy', widths: '200,300,400,600,800', alt: mo_img.alt }}
-                          </li>
-                        {%- endif -%}
-                      {%- endfor -%}
-                    {%- else -%}
-                      {%- assign mo_img = mo_value.preview_image | default: mo_value -%}
-                      <li class="pdp-tabs__meta-image">
-                        {{ mo_img | image_url: width: 800 | image_tag: class: 'pdp-tabs__meta-img', loading: 'lazy', widths: '200,300,400,600,800', alt: mo_img.alt }}
-                      </li>
-                    {%- endif -%}
-                  </ul>
-                {%- else -%}
-                  <div class="pdp-tabs__rte rte">{{ mo_mf | metafield_tag }}</div>
-                {%- endif -%}
-              </div>
-          {%- endcase -%}
+              {%- render 'ossian-pdp-tab-plain',
+                metafield: mo_mf,
+                layout: block.settings.layout,
+                images_per_row: block.settings.metaobject_images_per_row,
+                check_icon: check_icon,
+                tab_settings: block.settings
+              -%}
+            {%- endcase -%}
 
           {%- if show_split -%}
             {%- render 'ossian-pdp-tab-image-card', tab_settings: block.settings -%}
@@ -712,7 +690,15 @@
         {
           "type": "header",
           "content": "Cards",
-          "info": "Icon cards, or image cards used when the product has no ingredient entries",
+          "info": "Ingredient cards: a library of up to 12 key ingredients. Each product shows the cards whose match words appear in its own ingredients list, with its full list below. Icon cards: shown on products with no content of their own.",
+          "visible_if": "{{ block.settings.layout == 'features' or block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "checkbox",
+          "id": "cards_fallback",
+          "label": "Show these cards on products without their own content",
+          "info": "Turn off to hide this tab on products that have nothing in its metafield.",
+          "default": true,
           "visible_if": "{{ block.settings.layout == 'features' or block.settings.layout == 'cards' }}"
         },
         {
@@ -748,6 +734,13 @@
           "visible_if": "{{ block.settings.layout == 'features' or block.settings.layout == 'cards' }}"
         },
         {
+          "type": "text",
+          "id": "card_1_match",
+          "label": "Card 1 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
           "type": "select",
           "id": "card_2_icon",
           "label": "Card 2 icon",
@@ -778,6 +771,13 @@
           "id": "card_2_image",
           "label": "Card 2 image",
           "visible_if": "{{ block.settings.layout == 'features' or block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_2_match",
+          "label": "Card 2 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
         },
         {
           "type": "select",
@@ -813,6 +813,13 @@
         },
         {
           "type": "text",
+          "id": "card_3_match",
+          "label": "Card 3 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
           "id": "card_4_title",
           "label": "Card 4 title",
           "visible_if": "{{ block.settings.layout == 'cards' }}"
@@ -831,6 +838,13 @@
         },
         {
           "type": "text",
+          "id": "card_4_match",
+          "label": "Card 4 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
           "id": "card_5_title",
           "label": "Card 5 title",
           "visible_if": "{{ block.settings.layout == 'cards' }}"
@@ -845,6 +859,188 @@
           "type": "image_picker",
           "id": "card_5_image",
           "label": "Card 5 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_5_match",
+          "label": "Card 5 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_6_title",
+          "label": "Card 6 title",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "textarea",
+          "id": "card_6_text",
+          "label": "Card 6 text",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_6_image",
+          "label": "Card 6 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_6_match",
+          "label": "Card 6 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_7_title",
+          "label": "Card 7 title",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "textarea",
+          "id": "card_7_text",
+          "label": "Card 7 text",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_7_image",
+          "label": "Card 7 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_7_match",
+          "label": "Card 7 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_8_title",
+          "label": "Card 8 title",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "textarea",
+          "id": "card_8_text",
+          "label": "Card 8 text",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_8_image",
+          "label": "Card 8 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_8_match",
+          "label": "Card 8 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_9_title",
+          "label": "Card 9 title",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "textarea",
+          "id": "card_9_text",
+          "label": "Card 9 text",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_9_image",
+          "label": "Card 9 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_9_match",
+          "label": "Card 9 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_10_title",
+          "label": "Card 10 title",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "textarea",
+          "id": "card_10_text",
+          "label": "Card 10 text",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_10_image",
+          "label": "Card 10 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_10_match",
+          "label": "Card 10 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_11_title",
+          "label": "Card 11 title",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "textarea",
+          "id": "card_11_text",
+          "label": "Card 11 text",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_11_image",
+          "label": "Card 11 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_11_match",
+          "label": "Card 11 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_12_title",
+          "label": "Card 12 title",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "textarea",
+          "id": "card_12_text",
+          "label": "Card 12 text",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_12_image",
+          "label": "Card 12 image",
+          "visible_if": "{{ block.settings.layout == 'cards' }}"
+        },
+        {
+          "type": "text",
+          "id": "card_12_match",
+          "label": "Card 12 match words",
+          "info": "Comma separated. The card shows on products whose ingredients list contains one of these words, e.g. plankton, dead sea",
           "visible_if": "{{ block.settings.layout == 'cards' }}"
         },
         {

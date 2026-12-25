@@ -68,10 +68,13 @@
   outline: none;
 }
 
+/* Keyboard focus: a soft tint and a dotted underline on the label, not a box around the tab */
 .pdp-tabs__nav-btn:focus-visible {
-  outline: 2px solid #2f5aa8;
-  outline-offset: -4px;
-  border-radius: 6px 6px 0 0;
+  outline: none;
+  background: rgb(47 90 168 / 0.08);
+  color: #1e3a5f;
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 6px;
 }
 
 .pdp-tabs__nav-btn--active {
@@ -663,6 +666,56 @@
 .pdp-tabs__panel-text + .pdp-tabs__entry,
 .pdp-tabs__entry + .pdp-tabs__entry {
   margin-block-start: 40px;
+}
+
+/* Ingredient list from a product's text metafield, one chip per ingredient */
+.pdp-tabs__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* Under the key-ingredient cards: a small label and a quieter full list */
+.pdp-tabs__chips-label {
+  margin: 36px 0 14px;
+  color: #5b6475;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.pdp-tabs__chips--compact .pdp-tabs__chip {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.pdp-tabs__chip {
+  padding: 8px 16px;
+  border: 1px solid #dfe5ef;
+  border-radius: 999px;
+  background: #f6f8fc;
+  color: #1a1f2b;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 749px) {
+  .pdp-tabs__chips {
+    gap: 8px;
+  }
+
+  .pdp-tabs__chip {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
 }
 
 .pdp-tabs__entry-text {

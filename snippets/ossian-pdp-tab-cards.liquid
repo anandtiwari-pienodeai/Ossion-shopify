@@ -8,7 +8,8 @@
   @param {string} [title_keys] - Comma separated candidate keys for the card title
   @param {string} [text_keys] - Comma separated candidate keys for the card text
   @param {string} [image_keys] - Comma separated candidate keys for the card image
-  @param {object} [tab_settings] - Tab block settings with card_N_title, card_N_text, card_N_image (N = 1..5), used when there are no entries; a card without an image shows a placeholder
+  @param {object} [tab_settings] - Tab block settings with card_N_title, card_N_text, card_N_image, card_N_match (N = 1..12), used when there are no entries; a card without an image shows a placeholder
+  @param {string} [match_text] - The product's ingredients, lower case. When given, only cards whose match words (card_N_match, comma separated) appear in it are shown
   @param {object} [metafield] - A rich text or multi-line text metafield to split into step cards when there are no entries
 
   @example
@@ -32,14 +33,31 @@
 <button type="button" class="pdp-cards-scroller__arrow pdp-cards-scroller__arrow--prev" data-pdp-scroll="-1" aria-label="{{ 'accessibility.slideshow_previous' | t }}" hidden>{{ scroller_prev_icon }}</button>
 <ol class="pdp-cards pdp-cards--{{ style }}" role="list" data-pdp-scroller-track>
   {%- if items == blank and tab_settings != blank -%}
-    {%- for n in (1..5) -%}
+    {%- for n in (1..12) -%}
       {%- liquid
         assign title_key = 'card_' | append: n | append: '_title'
         assign text_key = 'card_' | append: n | append: '_text'
         assign image_key = 'card_' | append: n | append: '_image'
+        assign match_key = 'card_' | append: n | append: '_match'
         assign card_title = tab_settings[title_key]
         assign card_text = tab_settings[text_key]
         assign card_img = tab_settings[image_key]
+
+        # Matching: keep a card only if one of its words is in this product's ingredients
+        if match_text != blank
+          assign card_found = false
+          assign card_words = tab_settings[match_key] | downcase | split: ','
+          for card_word_raw in card_words
+            assign card_word = card_word_raw | strip
+            if card_word != blank and match_text contains card_word
+              assign card_found = true
+              break
+            endif
+          endfor
+          unless card_found
+            assign card_title = blank
+          endunless
+        endif
       -%}
       {%- if card_title != blank -%}
         <li class="pdp-cards__item">

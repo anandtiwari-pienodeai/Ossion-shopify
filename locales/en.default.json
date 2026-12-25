@@ -570,7 +570,8 @@
       "sort_by": "Sort by:"
     },
     "ossian_tabs": {
-      "step": "Step {{ number }}"
+      "step": "Step {{ number }}",
+      "full_ingredients": "Full ingredients"
     },
     "ossian_reviews": {
       "write_review": "Write a review",

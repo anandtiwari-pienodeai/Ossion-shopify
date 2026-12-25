@@ -77,7 +77,7 @@
             -%}
             <a
               href="{{ b.button_link | default: '#' }}"
-              class="pillar-card"
+              class="pillar-card{% if b.video != blank or b.video_url != blank %} pillar-card--has-video{% endif %}"
               style="--card-shade: {{ opacity }};"
               {{ block.shopify_attributes }}
             >
@@ -94,13 +94,8 @@
                 }}
               {%- endif -%}
               {%- if b.video != blank -%}
-                {%- liquid
-                  if b.image != blank
-                    assign video_poster = b.image | image_url: width: 800
-                  else
-                    assign video_poster = b.video.preview_image | image_url: width: 800
-                  endif
-                -%}
+                {%- # The video's own frame; the card image may be a different picture -%}
+                {%- assign video_poster = b.video.preview_image | image_url: width: 800 -%}
                 {{
                   b.video
                   | video_tag:
@@ -110,7 +105,7 @@
                     controls: false,
                     muted: true,
                     playsinline: true,
-                    preload: 'none',
+                    preload: 'metadata',
                     class: 'pillar-card__img pillar-card__video',
                     aria-hidden: 'true',
                     tabindex: '-1',
@@ -120,16 +115,16 @@
                 {%- # Direct MP4 link (e.g. a cdn.shopify.com/videos URL, as the reels use) -%}
                 <video
                   class="pillar-card__img pillar-card__video"
-                  {% if b.image != blank %}poster="{{ b.image | image_url: width: 800 }}"{% endif %}
                   loop
                   muted
                   playsinline
-                  preload="none"
+                  preload="metadata"
                   aria-hidden="true"
                   tabindex="-1"
                   data-bpillars-video
                 >
-                  <source src="{{ b.video_url | escape }}" type="video/mp4">
+                  {%- # #t=0.001 makes Safari draw the first frame before playback starts -%}
+                  <source src="{{ b.video_url | escape }}#t=0.001" type="video/mp4">
                 </video>
               {%- endif -%}
               <span class="pillar-card__shade" aria-hidden="true"></span>
@@ -183,6 +178,9 @@
   {%- endif -%}
 </section>
 
+{%- comment -%} Without JavaScript no video plays, so the card images show {%- endcomment -%}
+<noscript><style>.pillar-card--has-video img.pillar-card__img { opacity: 1; }</style></noscript>
+
 <script>
   (function () {
     var root = document.getElementById('bpillars-{{ section.id }}');
@@ -228,24 +226,47 @@
     /* Card videos: play only while visible, never with reduced motion */
     var videos = root.querySelectorAll('[data-bpillars-video]');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Shows the card image in place of a video that can't play
+    function fallback(video) {
+      var card = video.closest('.pillar-card');
+      if (card && !video.classList.contains('is-ready')) card.classList.add('is-fallback');
+    }
+
+    videos.forEach(function (video) {
+      video.addEventListener('playing', function () {
+        video.classList.add('is-ready');
+        var card = video.closest('.pillar-card');
+        if (card) card.classList.remove('is-fallback');
+      });
+      video.addEventListener('error', function () { fallback(video); }, true);
+    });
+
+    if (!videos.length) {
+      // nothing to set up
+    } else if (reduceMotion.matches) {
+      videos.forEach(fallback);
+    } else if (!('IntersectionObserver' in window)) {
+      videos.forEach(function (video) { video.muted = true; video.play().catch(function () {}); });
+    }
+
     if (videos.length && 'IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var video = entry.target;
           if (entry.isIntersecting && !reduceMotion.matches) {
             var playing = video.play();
-            if (playing && playing.catch) playing.catch(function () {});
+            if (playing && playing.catch) playing.catch(function () { /* first frame stays shown */ });
           } else {
             video.pause();
           }
         });
-      }, { threshold: 0.25 });
+      }, { rootMargin: '600px 0px' });
       videos.forEach(function (video) {
         video.muted = true;
         observer.observe(video);
       });
       reduceMotion.addEventListener('change', function () {
-        if (reduceMotion.matches) videos.forEach(function (video) { video.pause(); });
+        if (reduceMotion.matches) videos.forEach(function (video) { video.pause(); fallback(video); });
       });
     }
 
@@ -354,6 +375,25 @@
 
   .pillar-card:hover .pillar-card__img {
     transform: scale(1.04);
+  }
+
+  /* Cards with a video show the video straight away (its first frame loads early).
+     The card image is a different picture, so it only shows when the video can't play
+     (load error, reduced motion); otherwise it would flash before playback. */
+  .pillar-card--has-video {
+    background: #eef1f6;
+  }
+
+  .pillar-card--has-video img.pillar-card__img {
+    opacity: 0;
+  }
+
+  .pillar-card--has-video.is-fallback img.pillar-card__img {
+    opacity: 1;
+  }
+
+  .pillar-card--has-video.is-fallback .pillar-card__video {
+    opacity: 0;
   }
 
   /* Darkens the top for the copy and the bottom for the button */
