@@ -1074,7 +1074,8 @@
       "name": "Available On",
       "settings": {
         "heading": "Salon Heritage",
-        "text": "Our journey with 500+ salon partners and hair professionals has taught us one thing — Indian hair deserves professional haircare that's truly made for it."
+        "text": "Our journey with 500+ salon partners and hair professionals has taught us one thing — Indian hair deserves professional haircare that's truly made for it.",
+        "background_color": "#f2f0ef"
       }
     },
     "ossian_newsletter": {
