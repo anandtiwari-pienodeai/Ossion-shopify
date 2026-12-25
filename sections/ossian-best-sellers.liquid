@@ -593,6 +593,8 @@ a.obs__atc {
 /* Phones: shorter cards, matching the collection cards (photo still shown whole) */
 @media (max-width: 749px) {
   .obs__img-wrap { aspect-ratio: 6 / 5; }
+  /* Fill the wide frame so square photos leave no white strips at the sides */
+  .obs__img { object-fit: cover; }
   .obs__info { padding: 10px 12px 8px; }
   .obs__type { margin-bottom: 3px; }
   .obs__size { margin: -2px 0 6px; font-size: 10px; }

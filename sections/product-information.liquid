@@ -613,8 +613,8 @@
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      gap: 10px 12px;
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      gap: 8px 10px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       border-radius: 0;
       border-top: 1px solid #e3e8f1;
       background: #fff;
@@ -622,21 +622,36 @@
     }
 
     .sticky-add-to-cart__image {
-      height: 44px;
+      height: 34px;
+      border-radius: 6px;
+    }
+
+    .sticky-add-to-cart__bar .sticky-add-to-cart__title {
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+
+    .sticky-add-to-cart__bar .sticky-add-to-cart__variant {
+      margin-top: 0;
+      font-size: 0.72rem;
+    }
+
+    .sticky-add-to-cart__bar .sticky-add-to-cart__price {
+      font-size: 0.8rem;
     }
 
     .sticky-add-to-cart__actions {
       display: grid;
       grid-column: 1 / -1;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
 
     .sticky-add-to-cart__bar .sticky-add-to-cart__button,
     .sticky-add-to-cart__buy-now {
       width: 100%;
-      height: 46px;
-      min-height: 46px;
+      height: 40px;
+      min-height: 40px;
       padding: 0 12px;
       border-radius: 0;
       font-size: 0.85rem;
@@ -679,7 +694,7 @@
     .sticky-add-to-cart__actions--salon .shade-chart-popup__open,
     .sticky-add-to-cart__actions--salon .sticky-add-to-cart__enquire {
       width: 100%;
-      height: 46px;
+      height: 40px;
       padding: 0 14px;
       border-radius: 10px;
       justify-content: center;
@@ -859,8 +874,10 @@
 
   /* Phones: compact strip; thumbnails sit below the image */
   @media screen and (max-width: 749px) {
+    /* One row: text and icons scale with the screen width */
     .ossian-media-badges {
-      padding: 28px 8px 14px;
+      flex-wrap: nowrap;
+      padding: 28px 6px 12px;
     }
 
     .product-information slideshow-controls[thumbnails] {
@@ -897,14 +914,14 @@
     }
 
     .ossian-media-badges__item {
-      gap: 5px;
-      padding-inline: 8px;
-      font-size: 0.72rem;
+      gap: 4px;
+      padding-inline: min(8px, 1.6vw);
+      font-size: min(0.72rem, 2.75vw);
     }
 
     .ossian-media-badges__icon {
-      width: 16px;
-      height: 16px;
+      width: min(16px, 3.6vw);
+      height: min(16px, 3.6vw);
     }
   }
 
@@ -982,8 +999,56 @@
       padding-top: 18px;
     }
 
+    /* Less empty space between the last accordion and the next section */
+    .product-information.section {
+      padding-block-end: 8px !important;
+    }
+
+    .product-information .product-details {
+      padding-block-end: 0 !important;
+    }
+
     .product-information .product-details .ossian-pdp-wish-row--icons {
       top: 18px;
+    }
+
+    /* Smaller icons on phones need less room beside the title */
+    .product-information .product-details:has(.ossian-pdp-wish-row--icons) .ossian-product-type,
+    .product-information .product-details:has(.ossian-pdp-wish-row--icons) .text-block {
+      margin-inline-end: 76px;
+    }
+
+    .product-information .product-details .group-block-content > .text-block:has(.price) {
+      margin-inline-end: 0;
+    }
+
+    /* Phones: the details wrap as rows so the price and the net-weight badge share one line.
+       Every other block keeps a full row of its own. */
+    .product-information .product-details .group-block-content {
+      flex-flow: row wrap;
+      align-items: center;
+    }
+
+    .product-information .product-details .group-block-content > * {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+
+    .product-information .product-details .group-block-content > .ossian-product-type {
+      flex: 0 0 auto;
+      margin-inline-end: 100%;
+    }
+
+    .product-information .product-details .group-block-content > .text-block:has(.price) {
+      flex: 1 1 0;
+      width: auto;
+      white-space: nowrap;
+    }
+
+    .product-information .product-details .group-block-content > ossian-size-badge .ossian-size-badge {
+      flex: 0 0 auto;
+      align-self: center;
+      margin-inline-start: auto;
     }
 
     .product-information .product-details .ossian-size-badge {
@@ -1107,6 +1172,46 @@
 
   .product-information .product-form-buttons > :not(.quantity-selector-wrapper, .quantity-rules, .quantity-label, .volume-pricing, .product-form-text__error, .ossian-net-weight) {
     flex: 1 1 100%;
+  }
+
+  /* Phones: quantity and Add to cart share one row; Buy it now stays full width below */
+  @media screen and (max-width: 749px) {
+    .product-information .product-form-buttons > .quantity-selector-wrapper {
+      flex: 0 0 auto;
+    }
+
+    .product-information .product-form-buttons .quantity-selector {
+      flex: 0 0 108px;
+      width: 108px;
+      overflow: hidden;
+    }
+
+    /* Narrow +/- buttons so the number has room and nothing spills past the border */
+    .product-information .product-form-buttons .quantity-selector :is(.quantity-minus, .quantity-plus) {
+      width: 32px;
+      height: 100%;
+    }
+
+    .product-information .product-form-buttons .quantity-selector input {
+      flex: 1 1 0;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .product-information .product-form-buttons .add-to-cart-button.button {
+      padding-inline: 12px;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    /* :not() matches the specificity of the full-width rule above so this one wins */
+    .product-information .product-form-buttons > :has(> add-to-cart-component):not(.quantity-selector-wrapper) {
+      flex: 1 1 0;
+      min-width: 0;
+    }
   }
 
   /* Sized to the design's proportions: 48px tall, 15px label */

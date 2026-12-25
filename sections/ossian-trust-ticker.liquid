@@ -195,6 +195,33 @@
     opacity: 0.8;
   }
 
+  /* Phones: less space around the strip and smaller markers */
+  @media screen and (max-width: 749px) {
+    .trust-ticker-section {
+      margin: 0;
+    }
+
+    /* Overrides the inline top/bottom padding from the section settings, which suit desktop */
+    .trust-ticker {
+      padding-block: 10px !important;
+    }
+
+    .trust-ticker__item {
+      gap: 8px;
+      padding: 4px 14px;
+    }
+
+    .trust-ticker__icon svg,
+    .trust-ticker__custom-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .trust-ticker__text {
+      font-size: 11.5px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .trust-ticker__track-outer {
       overflow-x: auto;
