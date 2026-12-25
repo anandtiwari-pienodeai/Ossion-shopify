@@ -222,8 +222,9 @@
     flex-shrink: 0;
   }
 
+  /* Width follows the screen height too, so the whole chart fits without scrolling */
   .shade-chart-popup__dialog {
-    width: min(680px, calc(100vw - 24px));
+    width: min(560px, calc(100vw - 24px), calc((100dvh - 150px) * 0.9));
     max-height: calc(100dvh - 24px);
     padding: 0;
     border: none;
@@ -339,7 +340,7 @@
     padding: 0;
     border: none;
     font: inherit;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 5 / 4;
     min-width: 0;
     overflow: hidden;
     background: #fff;
@@ -352,7 +353,7 @@
     position: absolute;
     inset-block-end: 4%;
     inset-inline-start: 4%;
-    width: 72%;
+    width: 56%;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     background: var(--shade-swatch-color, transparent);
@@ -379,7 +380,7 @@
   }
 
   .shade-chart__code {
-    font-size: clamp(0.95rem, 3.4vw, 1.7rem);
+    font-size: clamp(0.9rem, 2.6vw, 1.3rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;

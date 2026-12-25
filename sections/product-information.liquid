@@ -24,9 +24,22 @@
   {% content_for 'blocks' %}
 {% endcapture %}
 
-{%- # Salon-only products have no cart button, so no sticky bar either -%}
-{% if section.settings.enable_sticky_add_to_cart and product.metafields.custom.salon_only.value != true %}
+{%- # Salon-only products get the same bar with Color shades and Enquire to Purchase in place of the cart buttons -%}
+{% if section.settings.enable_sticky_add_to_cart %}
   {% liquid
+    assign is_salon_only = false
+    if product.metafields.custom.salon_only.value == true
+      assign is_salon_only = true
+    endif
+    assign has_shade_option = false
+    for option in product.options_with_values
+      assign option_name_lc = option.name | downcase | strip
+      if option.values.size > 1
+        if option_name_lc == 'color' or option_name_lc == 'colour' or option_name_lc == 'shade'
+          assign has_shade_option = true
+        endif
+      endif
+    endfor
     assign current_variant = product.selected_or_first_available_variant
     # Get the initial quantity based on quantity rules
     assign initial_quantity = current_variant.quantity_rule.min | default: 1
@@ -34,7 +47,7 @@
 
   <sticky-add-to-cart
     class="sticky-add-to-cart"
-    data-variant-available="{{ current_variant.available }}"
+    data-variant-available="{% if is_salon_only %}true{% else %}{{ current_variant.available }}{% endif %}"
     data-product-id="{{ product.id }}"
     data-current-variant-id="{{ current_variant.id }}"
     data-initial-quantity="{{ initial_quantity }}"
@@ -117,6 +130,13 @@
         {% render 'price', product_resource: product, show_sale_price_first: true %}
       </div>
 
+      <div class="sticky-add-to-cart__actions{% if is_salon_only %} sticky-add-to-cart__actions--salon{% endif %}">
+      {%- if is_salon_only -%}
+        {%- if has_shade_option -%}
+          {%- render 'ossian-shade-chart-trigger' -%}
+        {%- endif -%}
+        {%- render 'salon-enquiry-button', product: product, variant: current_variant, class: 'salon-enquiry-cta--block sticky-add-to-cart__enquire', compact: true -%}
+      {%- else -%}
       <button
         type="button"
         class="sticky-add-to-cart__button add-to-cart-button button"
@@ -164,6 +184,18 @@
           </span>
         </span>
       </button>
+      {%- # Ossion: phones get Buy now beside Add to cart; it runs the page's own Buy it now button -%}
+      {%- if current_variant.available -%}
+        <button
+          type="button"
+          class="sticky-add-to-cart__buy-now button button-secondary"
+          on:click="/handleBuyNowClick"
+        >
+          {{- 'products.product.buy_now' | t -}}
+        </button>
+      {%- endif -%}
+      {%- endif -%}
+      </div>
     </div>
   </sticky-add-to-cart>
 {% endif %}
@@ -177,17 +209,6 @@
   additional_blocks: additional_blocks
 %}
 
-{%- comment -%} Brand display font for the product name (uppercase-only face, bundled in assets) {%- endcomment -%}
-{% style %}
-  @font-face {
-    font-family: 'Capsule X Pro';
-    src: url('{{ 'font-capsule-x-pro-medium-uc.otf' | asset_url }}') format('opentype');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-  }
-{% endstyle %}
-
 {% stylesheet %}
   @media screen and (max-width: 749px) {
     /* base.css adds 20px padding inside every section on top of the 16px page margin;
@@ -199,6 +220,7 @@
 
   /* ── Category badge (product type) ──────────── */
   .product-information .ossian-product-type {
+    align-self: flex-start;
     margin-bottom: 6px;
   }
 
@@ -206,13 +228,12 @@
   .product-information .product-details h1 {
     font-size: clamp(1.7rem, 2.6vw, 2.5rem);
     line-height: 1.15;
-    /* Capsule X Pro ships only the Medium weight; 700 makes the browser embolden it */
+    /* Mixed-case bold title in the body font, as in the product page design */
     font-weight: 700;
-    font-synthesis: weight;
-    letter-spacing: 0.02em;
-    color: #101828;
+    letter-spacing: -0.01em;
+    color: #13233f;
     margin: 0;
-    font-family: 'Capsule X Pro', var(--font-heading--family, sans-serif);
+    font-family: var(--font-body--family);
   }
 
   /* ── Product subtitle (metafield) ────────────── */
@@ -524,6 +545,56 @@
     position: relative;
   }
 
+  /* Same look as the page's Add to cart: brand blue, bold uppercase */
+  .sticky-add-to-cart__bar .sticky-add-to-cart__button {
+    border: 1.5px solid #1e3a5f;
+    border-radius: 10px;
+    background: #1e3a5f;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .sticky-add-to-cart__bar .sticky-add-to-cart__button:hover {
+    border-color: #13233f;
+    background: #13233f;
+  }
+
+  /* Desktop: the buttons sit straight in the bar, and Buy now is phone-only */
+  .sticky-add-to-cart__actions {
+    display: contents;
+  }
+
+  .sticky-add-to-cart__buy-now {
+    display: none;
+  }
+
+  /* Salon-only: Color shades (outlined) and Enquire to Purchase (filled), same blue as the page */
+  .sticky-add-to-cart__bar:has(.sticky-add-to-cart__actions--salon) {
+    width: min(780px, calc(100vw - 40px));
+  }
+
+  .sticky-add-to-cart__bar:has(.sticky-add-to-cart__actions--salon) .sticky-add-to-cart__price {
+    white-space: nowrap;
+  }
+
+  .sticky-add-to-cart__actions--salon .shade-chart-popup__open {
+    flex-shrink: 0;
+    height: var(--height-buy-buttons);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .sticky-add-to-cart__actions--salon .sticky-add-to-cart__enquire {
+    width: auto;
+    height: var(--height-buy-buttons);
+    min-height: 0;
+    margin: 0;
+    padding: 0 22px;
+    white-space: nowrap;
+  }
+
   /* Mobile adjustments */
   @media screen and (max-width: 749px) {
     .sticky-add-to-cart__bar {
@@ -535,6 +606,89 @@
       &::before {
         --border: 1px;
       }
+    }
+
+    /* Ossion: bottom sheet with product row on top, Add to cart and Buy now below */
+    .sticky-add-to-cart__bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px 12px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-radius: 0;
+      border-top: 1px solid #e3e8f1;
+      background: #fff;
+      box-shadow: 0 -6px 18px rgb(19 35 63 / 0.08);
+    }
+
+    .sticky-add-to-cart__image {
+      height: 44px;
+    }
+
+    .sticky-add-to-cart__actions {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sticky-add-to-cart__bar .sticky-add-to-cart__button,
+    .sticky-add-to-cart__buy-now {
+      width: 100%;
+      height: 46px;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 0;
+      font-size: 0.85rem;
+    }
+
+    /* Same colours as the page's buttons: filled blue Add to cart, outlined blue Buy now */
+    .sticky-add-to-cart__bar .sticky-add-to-cart__button {
+      border: 1.5px solid #1e3a5f;
+      background: #1e3a5f;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .sticky-add-to-cart__buy-now {
+      box-shadow: none;
+    }
+
+    .sticky-add-to-cart__bar .sticky-add-to-cart__button .add-to-cart-text__content {
+      display: initial;
+    }
+
+    .sticky-add-to-cart__buy-now {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #1e3a5f;
+      background: #fff;
+      color: #1e3a5f;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .sticky-add-to-cart__actions--salon:has(.shade-chart-popup__open) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .sticky-add-to-cart__actions--salon .shade-chart-popup__open,
+    .sticky-add-to-cart__actions--salon .sticky-add-to-cart__enquire {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 10px;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    /* A single button fills the row when Buy now is not shown */
+    .sticky-add-to-cart__actions:not(:has(.sticky-add-to-cart__buy-now, .shade-chart-popup__open)) {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .sticky-add-to-cart__bar .add-to-cart-text__content {
@@ -559,6 +713,10 @@
 
     .sticky-add-to-cart__button {
       width: var(--height-buy-buttons);
+    }
+
+    .sticky-add-to-cart__actions .sticky-add-to-cart__button {
+      width: 100%;
     }
 
     sticky-add-to-cart:not([data-variant-available='true']) .add-to-cart-text__content {
@@ -786,19 +944,36 @@
     position: relative;
   }
 
-  @media screen and (min-width: 750px) {
-    .product-information .product-details .ossian-size-badge {
-      position: absolute;
-      top: 0;
-      inset-inline-end: 0;
-      z-index: 1;
-    }
+  /* Wishlist and share icons pinned to the top-right corner of the details */
+  .product-information .product-details .ossian-pdp-wish-row--icons {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+  }
 
-    /* Keep the eyebrow, title and subtitle clear of the badge */
-    .product-information .product-details:has(.ossian-size-badge) .ossian-product-type,
-    .product-information .product-details:has(.ossian-size-badge) .text-block {
-      padding-inline-end: 200px;
-    }
+  /* Keep the label, title and subtitle clear of the icons */
+  .product-information .product-details:has(.ossian-pdp-wish-row--icons) .ossian-product-type,
+  .product-information .product-details:has(.ossian-pdp-wish-row--icons) .text-block {
+    margin-inline-end: 96px;
+  }
+
+  .product-information .product-details .ossian-size-badge {
+    align-self: flex-start;
+  }
+
+  /* "29% off" beside the sale and crossed-out prices */
+  .product-information .price__sale:not(.price__hidden) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+
+  .product-information .price-item__discount {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1f8a3b;
   }
 
   @media screen and (max-width: 749px) {
@@ -807,23 +982,27 @@
       padding-top: 18px;
     }
 
+    .product-information .product-details .ossian-pdp-wish-row--icons {
+      top: 18px;
+    }
+
     .product-information .product-details .ossian-size-badge {
       align-self: flex-start;
-      gap: 10px;
-      padding: 8px 12px;
+      gap: 8px;
+      padding: 6px 10px;
     }
 
     .product-information .ossian-size-badge__icon svg {
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
     }
 
     .product-information .ossian-size-badge__value {
-      font-size: 1rem;
+      font-size: 0.9rem;
     }
 
     .product-information .ossian-size-badge__label {
-      font-size: 0.62rem;
+      font-size: 0.58rem;
     }
 
     .product-information .product-details h1 {

@@ -3,7 +3,7 @@
 -%}
 
 <div
-  class="ossian-pdp-wish-row spacing-style"
+  class="ossian-pdp-wish-row ossian-pdp-wish-row--{{ block.settings.style | default: 'buttons' }} spacing-style"
   style="{% render 'spacing-style', settings: block.settings %}"
   {{ block.shopify_attributes }}
 >
@@ -99,8 +99,40 @@
   stroke: #e53935;
 }
 
+/* Icon style: square icon buttons, labels kept for screen readers */
+.ossian-pdp-wish-row--icons {
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.ossian-pdp-wish-row--icons .ossian-pdp-wish-btn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 8px;
+  border-color: #1e3a5f;
+  color: #1e3a5f;
+}
+
+.ossian-pdp-wish-row--icons .ossian-pdp-wish-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ossian-pdp-wish-row--icons .ossian-pdp-wish-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 @media (max-width: 480px) {
-  .ossian-pdp-wish-btn {
+  .ossian-pdp-wish-row--buttons .ossian-pdp-wish-btn {
     font-size: 12px;
     padding: 9px 12px;
     min-width: 90px;
@@ -113,6 +145,17 @@
   "name": "PDP Wishlist / Share",
   "tag": null,
   "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "default": "buttons",
+      "options": [
+        { "value": "buttons", "label": "Buttons with labels" },
+        { "value": "icons", "label": "Icons in the top corner" }
+      ],
+      "info": "Icons sit in the top-right corner of the product details."
+    },
     {
       "type": "checkbox",
       "id": "show_share",

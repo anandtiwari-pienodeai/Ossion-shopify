@@ -26,9 +26,9 @@ import { onAnimationEnd } from '@theme/utilities';
 /**
  * @typedef {Object} StickyAddToCartRefs
  * @property {HTMLElement} stickyBar - The floating bar container
- * @property {HTMLButtonElement} addToCartButton - Sticky bar's button
- * @property {HTMLElement} quantityDisplay - Quantity display container
- * @property {HTMLElement} quantityNumber - Quantity number element
+ * @property {HTMLButtonElement} [addToCartButton] - Sticky bar's button (absent for salon-only products)
+ * @property {HTMLElement} [quantityDisplay] - Quantity display container
+ * @property {HTMLElement} [quantityNumber] - Quantity number element
  * @property {HTMLImageElement} productImage - Product image element
  */
 
@@ -39,7 +39,8 @@ import { onAnimationEnd } from '@theme/utilities';
  * @extends {Component<StickyAddToCartRefs>}
  */
 class StickyAddToCartComponent extends Component {
-  requiredRefs = ['stickyBar', 'addToCartButton', 'quantityDisplay', 'quantityNumber'];
+  // Salon-only products show Enquire (and Color shades) instead of the cart button, so only the bar is required
+  requiredRefs = ['stickyBar'];
 
   /** @type {IntersectionObserver | null} */
   #buyButtonsIntersectionObserver = null;
@@ -100,9 +101,11 @@ class StickyAddToCartComponent extends Component {
    */
   #setupIntersectionObserver() {
     const productForm = this.#getProductForm();
-    if (!productForm) return;
 
-    const buyButtonsBlock = productForm.closest('.buy-buttons-block');
+    // Salon-only products have no product form: watch their Enquire block instead
+    const buyButtonsBlock =
+      productForm?.closest('.buy-buttons-block') ??
+      this.closest('.shopify-section')?.querySelector('.salon-enquiry-block');
     if (!buyButtonsBlock) return;
 
     // In themes migrated from 2.0, the footer element doesn't exist
@@ -155,7 +158,7 @@ class StickyAddToCartComponent extends Component {
 
     this.#buyButtonsIntersectionObserver.observe(buyButtonsBlock);
     this.#mainBottomObserver.observe(footer);
-    this.#targetAddToCartButton = productForm.querySelector('[ref="addToCartButton"]');
+    this.#targetAddToCartButton = productForm?.querySelector('[ref="addToCartButton"]') ?? null;
   }
 
   // Public action handlers
@@ -168,6 +171,7 @@ class StickyAddToCartComponent extends Component {
     this.#targetAddToCartButton.click();
     const cartIcon = document.querySelector('.header-actions__cart-icon');
 
+    if (!this.refs.addToCartButton) return;
     if (this.refs.addToCartButton.dataset.added !== 'true') {
       this.refs.addToCartButton.dataset.added = 'true';
     }
@@ -190,6 +194,22 @@ class StickyAddToCartComponent extends Component {
     this.#resetTimeout = setTimeout(() => {
       this.refs.addToCartButton.removeAttribute('data-added');
     }, 800);
+  };
+
+  /**
+   * Buy now in the phone sticky sheet: runs the product form's own Buy it now
+   * (Shopify's dynamic checkout button) so checkout follows the same path.
+   */
+  handleBuyNowClick = () => {
+    const productForm = this.#getProductForm();
+    const buyItNow = productForm?.querySelector('.shopify-payment-button__button');
+    if (buyItNow instanceof HTMLElement) {
+      buyItNow.click();
+      return;
+    }
+
+    // No dynamic checkout button on the page: take the visitor back to the buy buttons
+    productForm?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   /**
@@ -339,6 +359,7 @@ class StickyAddToCartComponent extends Component {
    */
   #updateButtonText() {
     const { addToCartButton, quantityDisplay, quantityNumber } = this.refs;
+    if (!addToCartButton || !quantityDisplay || !quantityNumber) return;
 
     const available = !addToCartButton.disabled;
 

@@ -69,7 +69,7 @@
             "custom_width_mobile": 100,
             "height": "fit",
             "details_position": "flex-start",
-            "gap": 16,
+            "gap": 10,
             "sticky_details_desktop": true,
             "inherit_color_scheme": true,
             "color_scheme": "scheme-1",
@@ -89,9 +89,9 @@
             "ossian_product_type_badge": {
               "type": "ossian-product-type",
               "settings": {
-                "source": "vendor",
+                "source": "type",
                 "custom_text": "",
-                "style": "eyebrow",
+                "style": "soft",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -108,7 +108,7 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "h2",
-                "font": "var(--font-primary--family)",
+                "font": "var(--font-body--family)",
                 "font_size": "",
                 "line_height": "normal",
                 "letter_spacing": "normal",
@@ -213,8 +213,8 @@
               "settings": {
                 "use_default_features": false,
                 "features": "Anti-yellow Technology | Keeps hair brighter & healthier | sparkle\nFibre Plex Protection | Protects hair structure | shield\nUp to 9 Levels Lift | Salon-grade performance | arrow-up\nNon-Damaging Formula | Gentle yet effective care | leaf\nEnriched with Marine actives | Nourishes & strengthens hair | coral",
-                "padding-block-start": 8,
-                "padding-block-end": 8,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
@@ -270,7 +270,7 @@
                 "item_4_icon": "headset",
                 "item_4_title": "Customer Support",
                 "item_4_text": "Mon - Sat, 10AM - 7PM",
-                "padding-block-start": 8,
+                "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -308,31 +308,31 @@
             },
             "ossian_pdp_wishlist_mW8kXp": {
               "type": "ossian-pdp-wishlist",
-              "disabled": true,
               "settings": {
-                "show_share": false,
+                "show_share": true,
                 "show_compare": false,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "style": "icons"
               },
               "blocks": {}
             }
           },
           "block_order": [
+            "ossian_pdp_wishlist_mW8kXp",
             "ossian_product_type_badge",
             "text_xrnftG",
             "text_subtitle",
-            "ossian_pdp_size_badge",
             "review_nniWtf",
             "price_tVjtKg",
+            "ossian_pdp_size_badge",
             "variant_picker_R3rGDr",
             "ossian_pdp_features_block",
             "buy_buttons_eYQEYi",
             "ossian_pdp_trust",
-            "ossian_pdp_info_accordion",
-            "ossian_pdp_wishlist_mW8kXp"
+            "ossian_pdp_info_accordion"
           ]
         }
       },
