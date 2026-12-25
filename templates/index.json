@@ -26,7 +26,7 @@
           "type": "slide",
           "settings": {
             "media_type": "image",
-            "image": "shopify://shop_images/Category_banner_skin_care.png",
+            "image": "shopify://shop_images/IMG_0022.jpg",
             "image_mobile": "shopify://shop_images/Category_banner_color.png",
             "link": "",
             "link_label": ""
@@ -53,7 +53,6 @@
         "pillar_science": {
           "type": "pillar",
           "settings": {
-            "image": "shopify://shop_images/hair_care.webp",
             "video_url": "https://cdn.shopify.com/videos/c/o/v/d435e9e75d364502a5a38aca9aef1d2e.mp4",
             "label": "",
             "heading_line1": "",
