@@ -1,4 +1,4 @@
-<div class="ossian-available">
+<div class="ossian-available" style="--ossian-available-band-bg: {{ section.settings.background_color | default: 'transparent' }};">
   {%- if section.settings.heading != blank or section.settings.text != blank -%}
     <div class="page-width ossian-available__intro">
       {%- if section.settings.heading != blank -%}
@@ -10,6 +10,8 @@
     </div>
   {%- endif -%}
 
+  {%- comment -%} The band carries the background colour; the track inside fades at its edges {%- endcomment -%}
+  <div class="ossian-available__band">
   <div class="ossian-available__track-outer">
     <div class="ossian-available__track">
       {%- comment -%}
@@ -109,6 +111,7 @@
       {%- endfor -%}
     </div>
   </div>
+  </div>
 </div>
 
 {% stylesheet %}
@@ -143,6 +146,12 @@
   color: rgb(30 58 95 / 0.8);
   text-align: center;
   text-wrap: pretty;
+}
+
+/* ── Logo band: full width strip behind the logos ── */
+.ossian-available__band {
+  background: var(--ossian-available-band-bg, transparent);
+  padding-block: 18px;
 }
 
 /* ── Marquee outer: full bleed ── */
@@ -327,6 +336,13 @@
       "id": "text",
       "label": "Text",
       "info": "Short line under the heading."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Logo strip background",
+      "info": "Colour of the band behind the logos. The heading area stays white.",
+      "default": "#ffffff"
     }
   ],
   "blocks": [
