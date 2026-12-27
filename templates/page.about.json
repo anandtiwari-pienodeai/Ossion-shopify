@@ -347,7 +347,7 @@
       "type": "ossian-about-split",
       "name": "Ossian About Image + Text",
       "settings": {
-        "image": "shopify://shop_images/Untitled-1_a029134e-f56b-43c3-9b13-25c0e5f550ec.png",
+        "image": "shopify://shop_images/grey_coverage.webp",
         "image_side": "right",
         "bleed": true,
         "image_ratio": "4 / 3",
