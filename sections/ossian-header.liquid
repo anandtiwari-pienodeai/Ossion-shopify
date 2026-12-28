@@ -247,7 +247,7 @@
         <span>{{ section.settings.search_placeholder | default: 'Search products, collections...' }}</span>
       </button>
 
-      {% render 'header-actions', section: section, display_style: 'icon', show_wishlist: false %}
+      {% render 'header-actions', section: section, display_style: 'icon', show_wishlist: false, account_popover: section.settings.account_popover %}
     </div>
   </div>
 </header-component>
@@ -2044,6 +2044,13 @@
   "tag": "section",
   "class": "ossian-header-section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "account_popover",
+      "label": "Account pop-up with Shop sign-in",
+      "info": "Adds about 40 Shopify scripts to every page. When off, the account icon opens the account page instead, where customers can still sign in.",
+      "default": false
+    },
     {
       "type": "header",
       "content": "Logo"

@@ -325,6 +325,11 @@ p:empty {
 }
 
 /* Set up page widths & margins */
+/* Hero content placed in the page-width grid column (sections/hero.liquid) */
+.hero__content-wrapper.page-width {
+  grid-column: 2 / 3;
+}
+
 .page-width-wide,
 .page-width-normal,
 .page-width-narrow,

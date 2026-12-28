@@ -8,6 +8,8 @@
   @param {string} [display_style] - Controls display mode for header actions: 'icon' or 'text'.
   @param {string} [customer_account_menu] - The menu handle passed to the shopify-account component.
   @param {boolean} [show_wishlist] - Whether to show the wishlist icon. Defaults to true.
+  @param {boolean} [account_popover] - false renders a plain link to the account page instead of the
+    shopify-account pop-up, which loads Shop sign-in scripts on every page. Defaults to true.
 
   @example
   {% render 'header-actions', section: section %}
@@ -98,6 +100,11 @@
     <div
       class="account-button header-actions__action{% if display_style == 'text' %} account-button--text{% endif %} color-{{ settings.popover_color_scheme }}"
     >
+      {%- if account_popover == false -%}
+        <a href="{{ routes.account_url }}" class="account-button__link" aria-label="{{ 'content.account_title' | t | escape }}">
+          {{ account_icon }}
+        </a>
+      {%- else -%}
       <shopify-account
         menu="{{ customer_account_menu }}"
         {% if account_actions_style != blank %}
@@ -123,6 +130,7 @@
           </span>
         {% endif %}
       </shopify-account>
+      {%- endif -%}
     </div>
   {% endif %}
 
