@@ -71,6 +71,9 @@
 .oabs .oab-text p { margin-bottom: 1em; }
 .oabs .oab-text p:last-child { margin-bottom: 0; }
 .oabs .oab-text strong { font-weight: 700; color: var(--oab-ink); }
+/* Headings written in the rich text (e.g. "The Thinking Behind Ossion") use the brand blue */
+.oabs .oab-text :is(h1, h2, h3, h4, h5, h6),
+.oabs .oab-text :is(h1, h2, h3, h4, h5, h6) strong { color: var(--oab-accent-dark); }
 
 .oabs__features {
   display: grid;
