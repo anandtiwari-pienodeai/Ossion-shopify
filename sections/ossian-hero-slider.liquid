@@ -21,6 +21,10 @@
   data-speed="{{ section.settings.autoplay_speed }}"
   style="--hero-height: {{ section.settings.banner_height }}vh; --hero-height-mobile: {{ section.settings.banner_height_mobile }}vh; --hero-ratio-mobile: {{ mobile_ratio }}; --hero-ratio-desktop: {{ desktop_ratio }};"
 >
+  {%- if section.settings.seo_heading != blank -%}
+    {%- comment -%} The page's main heading for search engines and screen readers; the banners show the visual headline {%- endcomment -%}
+    <h1 class="visually-hidden">{{ section.settings.seo_heading | escape }}</h1>
+  {%- endif -%}
   <div class="hero-carousel__track">
     {%- for block in section.blocks -%}
       {%- liquid
@@ -39,6 +43,7 @@
         if desktop_image == blank
           assign desktop_image = mobile_image
         endif
+        assign slide_alt = desktop_image.alt | default: block.settings.link_label | default: shop.name
       -%}
       <div class="hero-carousel__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
         {%- if block.settings.link != blank -%}
@@ -103,6 +108,7 @@
               | image_url: width: 1920
               | image_tag:
                 class: 'hero-carousel__media',
+                alt: slide_alt,
                 loading: img_loading,
                 fetchpriority: img_fetchpriority,
                 widths: '750,1100,1500,1920',
@@ -457,6 +463,13 @@
   "tag": "section",
   "class": "hero-carousel-section",
   "settings": [
+    {
+      "type": "text",
+      "id": "seo_heading",
+      "label": "Page heading (H1)",
+      "info": "Read by search engines and screen readers, not shown on the banner. Describe the store in one line with your main keywords.",
+      "default": "Professional Hair Care & Skin Care Products for Salons in India"
+    },
     {
       "type": "checkbox",
       "id": "autoplay",

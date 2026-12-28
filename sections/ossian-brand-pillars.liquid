@@ -95,13 +95,16 @@
               {%- endif -%}
               {%- if b.video != blank -%}
                 {%- liquid
-                  # Shopify keeps smaller copies of every uploaded video. The strips are narrow,
-                  # so offer the adaptive stream (Safari, iOS) and the 720p MP4, never the original.
-                  assign video_hls = b.video.sources | where: 'format', 'm3u8' | first
-                  assign video_mp4s = b.video.sources | where: 'format', 'mp4' | sort: 'height'
-                  assign video_mp4 = video_mp4s | where: 'height', 720 | first
-                  if video_mp4 == blank
-                    assign video_mp4 = video_mp4s | last
+                  # Shopify keeps 480p and 720p copies of every uploaded video, but Liquid only lists
+                  # the 1080p MP4. The copies sit beside it with a fixed name, so derive their URLs.
+                  # The cards are about 300px wide: phones get 480p, larger screens 720p.
+                  # If the name ever changes, both fall back to the listed MP4.
+                  assign video_mp4 = b.video.sources | where: 'format', 'mp4' | sort: 'height' | last
+                  assign video_mp4_url = video_mp4.url
+                  assign video_small_url = video_mp4.url
+                  if video_mp4_url contains '.HD-1080p-7.2Mbps-'
+                    assign video_mp4_url = video_mp4.url | replace: '.HD-1080p-7.2Mbps-', '.HD-720p-4.5Mbps-'
+                    assign video_small_url = video_mp4.url | replace: '.HD-1080p-7.2Mbps-', '.SD-480p-1.5Mbps-'
                   endif
                 -%}
                 <video
@@ -115,11 +118,9 @@
                   tabindex="-1"
                   data-bpillars-video
                 >
-                  {%- if video_hls != blank -%}
-                    <source src="{{ video_hls.url }}" type="application/x-mpegURL">
-                  {%- endif -%}
                   {%- if video_mp4 != blank -%}
-                    <source src="{{ video_mp4.url }}" type="video/mp4">
+                    <source src="{{ video_small_url }}" type="video/mp4" media="(max-width: 749px)">
+                    <source src="{{ video_mp4_url }}" type="video/mp4">
                   {%- endif -%}
                 </video>
               {%- elsif b.video_url != blank -%}
