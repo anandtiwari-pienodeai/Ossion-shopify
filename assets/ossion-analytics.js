@@ -11,14 +11,15 @@
  *   new CustomEvent('ossion:track', { bubbles: true, detail: { name: 'my_event', params: { ... } } })
  * Never pass personal data (names, emails, phone numbers): Google Analytics forbids it.
  *
- * Add ?ga_debug=1 to a page URL to log events in the console and show them in GA4's DebugView.
+ * Debug mode logs events in the console and shows them in GA4's DebugView. It is always on for the local dev
+ * server; elsewhere add ?ga_debug=1 to a page URL (kept for the browser tab, ?ga_debug=0 turns it off).
  */
 (() => {
   const script = document.currentScript;
   const measurementId = script?.dataset.measurementId?.trim();
   if (!measurementId || window.Shopify?.designMode) return;
 
-  const debug = new URLSearchParams(window.location.search).get('ga_debug') === '1';
+  const debug = isDebugging();
   const TAG_CHECK_INTERVAL = 500;
   const TAG_CHECK_LIMIT = debug ? 4 : 40;
 
@@ -28,8 +29,20 @@
   /** @type {[string, Record<string, unknown>][]} */
   let queue = [];
   let checks = 0;
+  let isTagMissing = false;
   /** @type {number | undefined} */
   let timer;
+
+  function isDebugging() {
+    if (['127.0.0.1', 'localhost'].includes(window.location.hostname)) return true;
+    const requested = new URLSearchParams(window.location.search).get('ga_debug');
+    try {
+      if (requested !== null) sessionStorage.setItem('ossion-ga-debug', requested);
+      return sessionStorage.getItem('ossion-ga-debug') === '1';
+    } catch {
+      return requested === '1';
+    }
+  }
 
   const isTagReady = () => Boolean(window.google_tag_manager?.[measurementId]);
 
@@ -55,7 +68,10 @@
     const isLastCheck = checks + 1 >= TAG_CHECK_LIMIT;
     // While debugging, show events in dataLayer even when there is no tag to send them.
     if (isTagReady() || (debug && isLastCheck)) {
-      if (!isTagReady()) console.warn('[ossion-analytics] No Google tag on this page: events are not sent to Google.');
+      if (!isTagReady()) {
+        isTagMissing = true;
+        console.warn('[ossion-analytics] No Google tag on this page: events are not sent to Google.');
+      }
       const pending = queue;
       queue = [];
       timer = undefined;
@@ -78,7 +94,7 @@
     );
     if (debug) console.info('[ossion-analytics]', name, filled);
 
-    if (isTagReady()) {
+    if (isTagReady() || isTagMissing) {
       send(name, filled);
       return;
     }
@@ -88,6 +104,9 @@
       timer = window.setTimeout(flush, TAG_CHECK_INTERVAL);
     }
   }
+
+  // Look for the tag right away while debugging, so clicks show in dataLayer without a delay.
+  if (debug) timer = window.setTimeout(flush, TAG_CHECK_INTERVAL);
 
   /** @param {Element} element */
   const locationOf = (element) =>
