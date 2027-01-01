@@ -58,6 +58,8 @@ class OssianSearch {
     this.abortController = null;
     /** @type {ReturnType<typeof setTimeout> | undefined} */
     this.debounceTimer = undefined;
+    /** @type {ReturnType<typeof setTimeout> | undefined} */
+    this.noResultsTimer = undefined;
     /** @type {HTMLElement | null} */
     this.opener = null;
 
@@ -160,6 +162,7 @@ class OssianSearch {
   async search(rawQuery) {
     const query = rawQuery.trim();
     this.abortController?.abort();
+    clearTimeout(this.noResultsTimer);
 
     if (!query) {
       this.showDefault();
@@ -198,6 +201,11 @@ class OssianSearch {
         this.resultsGrid.replaceChildren();
         this.emptyMessage.textContent = `No products found for “${query}”. Try a different term or browse a category.`;
         this.emptyMessage.hidden = false;
+        // Reported to assets/ossion-analytics.js once the shopper stops typing, so half-typed words are not counted.
+        this.noResultsTimer = setTimeout(() => {
+          const detail = { name: 'search_no_results', params: { search_term: query } };
+          document.dispatchEvent(new CustomEvent('ossion:track', { detail }));
+        }, 1500);
         return;
       }
 

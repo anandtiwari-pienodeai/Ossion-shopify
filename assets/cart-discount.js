@@ -80,6 +80,7 @@ class CartDiscount extends Component {
         })
       ) {
         discountCode.value = '';
+        this.#track('coupon_failed', discountCodeValue);
         this.#handleDiscountError('discount_code');
         return;
       }
@@ -108,6 +109,7 @@ class CartDiscount extends Component {
         }
       }
 
+      this.#track('coupon_applied', discountCodeValue);
       document.dispatchEvent(new DiscountUpdateEvent(data, this.id));
       morphSection(this.dataset.sectionId, newHtml);
     } catch (error) {
@@ -116,6 +118,15 @@ class CartDiscount extends Component {
       cartPerformance.measureFromEvent('discount-update:user-action', event);
     }
   };
+
+  /**
+   * Reports to assets/ossion-analytics.js.
+   * @param {string} name
+   * @param {string} coupon
+   */
+  #track(name, coupon) {
+    this.dispatchEvent(new CustomEvent('ossion:track', { bubbles: true, detail: { name, params: { coupon } } }));
+  }
 
   /**
    * Handles removing a discount from the cart.

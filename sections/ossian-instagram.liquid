@@ -1484,6 +1484,13 @@
     popup.removeAttribute('inert');
     popup.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    trackReel('reel_open', { reel_position: idx + 1 });
+  }
+
+  // Reports to assets/ossion-analytics.js
+  function trackReel(name, params) {
+    const detail = { name: name, params: Object.assign({ product_name: currentReel.productTitle }, params) };
+    document.dispatchEvent(new CustomEvent('ossion:track', { detail: detail }));
   }
 
   function buildProductPanel(data) {
@@ -1847,6 +1854,7 @@
   // Share
   shareBtn.addEventListener('click', function() {
     if (navigator.share && currentReel && currentReel.productUrl) {
+      trackReel('share', { method: 'reel', content_type: 'product', item_id: currentReel.productUrl });
       navigator.share({ url: window.location.origin + currentReel.productUrl }).catch(function(){});
     }
   });

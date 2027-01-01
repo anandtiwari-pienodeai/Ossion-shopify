@@ -2151,6 +2151,22 @@
     ]
   },
   {
+    "name": "t:google_analytics.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:google_analytics.intro"
+      },
+      {
+        "type": "text",
+        "id": "ga_measurement_id",
+        "label": "t:google_analytics.measurement_id",
+        "info": "t:google_analytics.measurement_id_info",
+        "placeholder": "G-XXXXXXXXXX"
+      }
+    ]
+  },
+  {
     "name": "t:salon_enquiry.name",
     "settings": [
       {

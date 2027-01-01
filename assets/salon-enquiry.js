@@ -138,6 +138,7 @@ class SalonEnquiryComponent extends DialogComponent {
     this.#renderProduct();
     this.#showForm();
     this.showDialog();
+    this.#track('salon_enquiry_open');
 
     // showDialog opens on the next frame; focus the first field once it is visible.
     requestAnimationFrame(() => {
@@ -308,6 +309,7 @@ class SalonEnquiryComponent extends DialogComponent {
     const url = `https://wa.me/${number}?text=${encodeURIComponent(this.#buildMessage())}`;
 
     this.#setBusy(true);
+    this.#track('generate_lead', { lead_source: 'salon_enquiry' });
     // Open synchronously inside the submit gesture so pop-up blockers allow it. On phones
     // wa.me hands over to the WhatsApp app; on desktop it opens WhatsApp Web.
     const whatsappWindow = window.open(url, '_blank');
@@ -326,6 +328,21 @@ class SalonEnquiryComponent extends DialogComponent {
       this.refs.dialog.dataset.view = 'success';
       this.refs.successHeading?.focus();
     }, 400);
+  }
+
+  /**
+   * Reports to assets/ossion-analytics.js. Product details only: never the salon's name or number.
+   * @param {string} name
+   * @param {Record<string, string>} [params]
+   */
+  #track(name, params = {}) {
+    const { title: product_name, variant: product_variant } = this.#product || { title: '', variant: '' };
+    this.dispatchEvent(
+      new CustomEvent('ossion:track', {
+        bubbles: true,
+        detail: { name, params: { product_name, product_variant, ...params } },
+      })
+    );
   }
 
   #buildMessage() {

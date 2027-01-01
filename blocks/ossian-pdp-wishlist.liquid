@@ -27,6 +27,7 @@
     type="button"
     class="ossian-pdp-wish-btn"
     aria-label="Share this product"
+    data-product-share
     onclick="if(navigator.share){navigator.share({url:window.location.href,title:document.title}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(window.location.href).then(function(){var l=this.querySelector('.ossian-pdp-wish-label');if(l){var o=l.textContent;l.textContent='Copied!';setTimeout(function(){l.textContent=o;},2000);}}.bind(this))}"
   >
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

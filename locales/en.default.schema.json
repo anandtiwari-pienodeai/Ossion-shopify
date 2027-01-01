@@ -856,6 +856,12 @@
     "picks_heading": "Popular picks heading",
     "picks_count": "Number of picks"
   },
+  "google_analytics": {
+    "name": "Google Analytics",
+    "intro": "Tracks quiz, salon enquiry, sign-up, contact and share actions. Store events such as add to cart and purchase come from the Google & YouTube app, which must be connected first.",
+    "measurement_id": "Measurement ID",
+    "measurement_id_info": "Use the same ID as the Google & YouTube app. Leave empty to turn these events off."
+  },
   "salon_enquiry": {
     "name": "Salon enquiry",
     "intro": "Products whose \"Salon only\" metafield (custom.salon_only) is on show an enquiry button instead of Add to Cart. Shoppers fill in their salon details and send them to you on WhatsApp.",

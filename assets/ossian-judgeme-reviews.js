@@ -250,6 +250,17 @@ class OssianJudgemeReviews extends HTMLElement {
     if (status) status.textContent = '';
     dialog.showModal();
     dialog.querySelector('input[name="rating"]')?.focus();
+    this.#track('review_form_open');
+  }
+
+  /**
+   * Reports to assets/ossion-analytics.js. Never pass the reviewer's name or email.
+   * @param {string} name
+   * @param {Record<string, unknown>} [params]
+   */
+  #track(name, params = {}) {
+    const detail = { name, params: { page: window.location.pathname, ...params } };
+    this.dispatchEvent(new CustomEvent('ossion:track', { bubbles: true, detail }));
   }
 
   /** @param {SubmitEvent} event */
@@ -299,6 +310,7 @@ class OssianJudgemeReviews extends HTMLElement {
         const detail = await response.json().catch(() => null);
         throw new Error(detail?.message ?? `HTTP ${response.status}`);
       }
+      this.#track('review_submitted', { rating });
       form.reset();
       say(form.dataset.msgSuccess ?? '', 'success');
     } catch (error) {

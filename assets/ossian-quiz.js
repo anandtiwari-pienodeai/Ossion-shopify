@@ -273,7 +273,8 @@ class OssianQuiz extends Component {
     this.#focusHeading(this.refs.landing.querySelector('h1'));
   }
 
-  #showResult() {
+  /** @param {{ restored?: boolean }} [options] - `restored` when a finished quiz is reopened, so it is not counted again */
+  #showResult({ restored = false } = {}) {
     const journey = this.state.journey;
     if (!journey) return;
 
@@ -298,14 +299,16 @@ class OssianQuiz extends Component {
     this.#save();
     this.#setScreen('result');
     this.#renderResult(recommendation);
-    this.#track('quiz_completed', { answers });
+    if (!restored) this.#track('quiz_completed', { answers });
 
     if (recommendation) {
-      this.#track('quiz_recommendation_viewed', {
-        product: recommendation.primaryProduct.handle,
-        supporting: recommendation.supportingProducts.map((product) => product.handle),
-        matchedConcerns: recommendation.matchedConcerns,
-      });
+      if (!restored) {
+        this.#track('quiz_recommendation_viewed', {
+          product: recommendation.primaryProduct.handle,
+          supporting: recommendation.supportingProducts.map((product) => product.handle),
+          matchedConcerns: recommendation.matchedConcerns,
+        });
+      }
       this.#announce(this.dataset.resultReady ?? '');
     }
 
@@ -505,7 +508,7 @@ class OssianQuiz extends Component {
         view: saved.view === 'result' ? 'result' : 'flow',
       };
       this.#syncInputs();
-      if (this.state.view === 'result') this.#showResult();
+      if (this.state.view === 'result') this.#showResult({ restored: true });
       else this.#showFlow(0);
       return;
     }
