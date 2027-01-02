@@ -1,11 +1,14 @@
 // @ts-check
 
 /**
- * Sends Ossion-specific interactions to Google Analytics 4.
+ * Sends shop interactions to Google Analytics 4.
  *
- * The Google & YouTube app owns the Google tag and all standard store events (page_view, view_item,
- * add_to_cart, begin_checkout, purchase...). This file adds only what the app cannot see and reuses the
- * tag the app loads: it never loads or configures gtag.js itself, so nothing is counted twice.
+ * The Google tag has one owner, chosen in Theme settings → Google Analytics:
+ * - The theme (`data-load-tag`): this file loads gtag.js and also sends page_view, view_item, view_item_list,
+ *   add_to_cart and remove_from_cart. Checkout pages are out of a theme's reach: begin_checkout and purchase
+ *   come from a custom pixel (Shopify admin → Settings → Customer events).
+ * - The Google & YouTube app: it sends all standard store events, and this file only adds what it cannot see.
+ * Never use both, or everything is counted twice.
  *
  * Any component can report an event by dispatching a bubbling CustomEvent:
  *   new CustomEvent('ossion:track', { bubbles: true, detail: { name: 'my_event', params: { ... } } })
@@ -19,11 +22,12 @@
   const measurementId = script?.dataset.measurementId?.trim();
   if (!measurementId || window.Shopify?.designMode) return;
 
+  const ownsTag = script?.hasAttribute('data-load-tag') ?? false;
   const debug = isDebugging();
   const TAG_CHECK_INTERVAL = 500;
   const TAG_CHECK_LIMIT = debug ? 4 : 40;
 
-  // Google's shared queue. Created here so it can be inspected before the app's tag loads.
+  // Google's shared queue. Created here so it can be inspected before the tag loads.
   window.dataLayer = window.dataLayer || [];
 
   /** @type {[string, Record<string, unknown>][]} */
@@ -44,7 +48,8 @@
     }
   }
 
-  const isTagReady = () => Boolean(window.google_tag_manager?.[measurementId]);
+  // The theme's own tag replays dataLayer when it loads, so there is nothing to wait for.
+  const isTagReady = () => ownsTag || Boolean(window.google_tag_manager?.[measurementId]);
 
   /** Shopify returns false only where the visitor must consent and has not. */
   const isAllowed = () => window.Shopify?.customerPrivacy?.analyticsProcessingAllowed?.() !== false;
@@ -105,6 +110,41 @@
     }
   }
 
+  if (ownsTag) startTag();
+
+  /** Queues the tag's settings at once, but contacts Google only when the visitor's consent allows it. */
+  function startTag() {
+    // @ts-ignore gtag reads `arguments`.
+    gtag('js', new Date());
+    // `traffic_type: internal` lets GA4's internal traffic filter leave out the local dev server.
+    // @ts-ignore
+    gtag('config', measurementId, {
+      ...(debug && { debug_mode: true }),
+      ...(['127.0.0.1', 'localhost'].includes(window.location.hostname) && { traffic_type: 'internal' }),
+    });
+
+    let isLoaded = false;
+    const load = () => {
+      if (isLoaded || !isAllowed()) return;
+      isLoaded = true;
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId ?? '')}`;
+      tag.onerror = () => {
+        if (debug) console.warn('[ossion-analytics] The Google tag was blocked, e.g. by an ad blocker or Brave Shields.');
+      };
+      document.head.append(tag);
+    };
+
+    document.addEventListener('visitorConsentCollected', load);
+    if (!window.Shopify?.loadFeatures) return load();
+    // @ts-ignore Not listed in the theme's ShopifyFeature type.
+    window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], (error) => {
+      if (error && debug) console.warn('[ossion-analytics] Consent API unavailable.', error);
+      load();
+    });
+  }
+
   // Look for the tag right away while debugging, so clicks show in dataLayer without a delay.
   if (debug) timer = window.setTimeout(flush, TAG_CHECK_INTERVAL);
 
@@ -137,27 +177,124 @@
     });
   });
 
+  /* ---------- Store events, unless the Google & YouTube app sends them ---------- */
+
+  /**
+   * @typedef {{ variant_id: number, product_id: number, product_title: string, variant_title: string | null, vendor: string, product_type: string, final_price: number, quantity: number }} CartLine
+   */
+
+  /** @returns {Promise<{ currency: string, total_price: number, item_count: number, items: CartLine[] } | null>} */
+  async function fetchCart() {
+    try {
+      const response = await fetch(`${window.Shopify?.routes?.root ?? '/'}cart.js`, {
+        headers: { Accept: 'application/json' },
+      });
+      return response.ok ? await response.json() : null;
+    } catch {
+      // Analytics must never break the cart.
+      return null;
+    }
+  }
+
+  /**
+   * @param {CartLine} line
+   * @param {number} [quantity]
+   */
+  const toItem = (line, quantity = line.quantity) => ({
+    item_id: String(line.product_id),
+    item_name: line.product_title,
+    item_brand: line.vendor || undefined,
+    item_category: line.product_type || undefined,
+    item_variant: line.variant_title || undefined,
+    price: line.final_price / 100,
+    quantity,
+  });
+
+  /**
+   * One entry per variant: a discount can split a variant over several lines.
+   * @param {CartLine[]} lines
+   */
+  function byVariant(lines) {
+    /** @type {Map<number, CartLine>} */
+    const variants = new Map();
+    for (const line of lines) {
+      const known = variants.get(line.variant_id);
+      variants.set(line.variant_id, { ...line, quantity: line.quantity + (known?.quantity ?? 0) });
+    }
+    return variants;
+  }
+
+  if (ownsTag) trackStore();
+
+  function trackStore() {
+    /** @type {{ currency?: string, product?: Record<string, any>, list?: { id: string, name: string, items: Record<string, any>[] }, cart?: CartLine[] }} */
+    let data = {};
+    try {
+      data = JSON.parse(document.getElementById('ossion-analytics-data')?.textContent ?? '{}');
+    } catch (error) {
+      if (debug) console.warn('[ossion-analytics] Unreadable page data.', error);
+    }
+
+    const { product, list } = data;
+    if (product) track('view_item', { currency: data.currency, value: product.price, items: [product] });
+    if (list) {
+      track('view_item_list', {
+        item_list_id: list.id,
+        item_list_name: list.name,
+        items: list.items.map((item) => ({ ...item, item_list_id: list.id, item_list_name: list.name })),
+      });
+    }
+
+    let known = byVariant(data.cart ?? []);
+
+    /** @param {boolean} isCounted */
+    async function syncCart(isCounted) {
+      const cart = await fetchCart();
+      if (!cart) return;
+      const current = byVariant(cart.items);
+      const previous = known;
+      known = current;
+      if (!isCounted) return;
+
+      const added = [];
+      const removed = [];
+      for (const [id, line] of new Map([...previous, ...current])) {
+        const change = (current.get(id)?.quantity ?? 0) - (previous.get(id)?.quantity ?? 0);
+        if (change > 0) added.push(toItem(line, change));
+        if (change < 0) removed.push(toItem(line, -change));
+      }
+      for (const [name, items] of /** @type {const} */ ([['add_to_cart', added], ['remove_from_cart', removed]])) {
+        if (!items.length) continue;
+        const value = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        track(name, { currency: cart.currency, value: Math.round(value * 100) / 100, items });
+      }
+    }
+
+    // Every cart change in the theme dispatches this event. One at a time, so no change is counted twice.
+    let pending = Promise.resolve();
+    document.addEventListener('cart:update', () => {
+      pending = pending.then(() => syncCart(true));
+    });
+    // Back button: the restored page may hold an older cart.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) pending = pending.then(() => syncCart(false));
+    });
+  }
+
   /* ---------- Cart drawer: replaces the cart page, so the app never sees a cart view ---------- */
 
   document.addEventListener(
     'dialog:open',
     async (event) => {
       if (!(event.target instanceof Element) || !event.target.closest('cart-drawer-component')) return;
-      try {
-        const response = await fetch(`${window.Shopify?.routes?.root ?? '/'}cart.js`, {
-          headers: { Accept: 'application/json' },
-        });
-        if (!response.ok) return;
-        const cart = await response.json();
-        if (!cart.item_count) return;
-        track('view_cart', {
-          currency: cart.currency,
-          value: cart.total_price / 100,
-          item_count: cart.item_count,
-        });
-      } catch {
-        // Analytics must never break the cart.
-      }
+      const cart = await fetchCart();
+      if (!cart?.item_count) return;
+      track('view_cart', {
+        currency: cart.currency,
+        value: cart.total_price / 100,
+        item_count: cart.item_count,
+        items: cart.items.map((line) => toItem(line)),
+      });
     },
     true
   );

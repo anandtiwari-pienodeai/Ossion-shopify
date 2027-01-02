@@ -1,0 +1,81 @@
+{%- doc -%}
+  Loads assets/ossion-analytics.js with the store data it reports to Google Analytics 4.
+  Renders nothing until a Measurement ID is set in Theme settings → Google Analytics.
+
+  @param {string} measurement_id - GA4 Measurement ID, e.g. G-XXXXXXXXXX
+  @param {boolean} load_tag - Load the Google tag and send the store events from the theme. False when the Google & YouTube app does both.
+
+  @example
+  {% render 'ossion-analytics', measurement_id: settings.ga_measurement_id, load_tag: settings.ga_load_tag %}
+{%- enddoc -%}
+
+{%- liquid
+  assign measurement_id = measurement_id | strip
+  assign list_limit = 12
+-%}
+
+{%- if measurement_id != blank -%}
+  {%- if load_tag -%}
+    <script type="application/json" id="ossion-analytics-data">
+      {
+        "currency": {{ cart.currency.iso_code | json }},
+        {%- if template.name == 'product' and product -%}
+          {%- assign variant = product.selected_or_first_available_variant -%}
+          "product": {
+            "item_id": {{ product.id | append: '' | json }},
+            "item_name": {{ product.title | json }},
+            "item_brand": {{ product.vendor | json }},
+            "item_category": {{ product.type | json }},
+            {%- unless product.has_only_default_variant -%}
+              "item_variant": {{ variant.title | json }},
+            {%- endunless -%}
+            "price": {{ variant.price | default: 0 | divided_by: 100.0 | json }},
+            "quantity": 1
+          },
+        {%- endif -%}
+        {%- if template.name == 'collection' and collection -%}
+          "list": {
+            "id": {{ collection.handle | json }},
+            "name": {{ collection.title | json }},
+            "items": [
+              {%- if current_page == 1 -%}
+                {%- for item in collection.products limit: list_limit -%}
+                  {
+                    "item_id": {{ item.id | append: '' | json }},
+                    "item_name": {{ item.title | json }},
+                    "item_brand": {{ item.vendor | json }},
+                    "item_category": {{ item.type | json }},
+                    "price": {{ item.price | default: 0 | divided_by: 100.0 | json }},
+                    "index": {{ forloop.index0 }}
+                  }{%- unless forloop.last -%},{%- endunless -%}
+                {%- endfor -%}
+              {%- endif -%}
+            ]
+          },
+        {%- endif -%}
+        "cart": [
+          {%- for line in cart.items -%}
+            {
+              "variant_id": {{ line.variant_id | json }},
+              "product_id": {{ line.product_id | json }},
+              "product_title": {{ line.product.title | json }},
+              "variant_title": {% if line.product.has_only_default_variant %}null{% else %}{{ line.variant.title | json }}{% endif %},
+              "vendor": {{ line.vendor | json }},
+              "product_type": {{ line.product.type | json }},
+              "final_price": {{ line.final_price | json }},
+              "quantity": {{ line.quantity | json }}
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+  <script
+    src="{{ 'ossion-analytics.js' | asset_url }}"
+    data-measurement-id="{{ measurement_id | escape }}"
+    {% if load_tag %}
+      data-load-tag
+    {% endif %}
+    defer="defer"
+  ></script>
+{%- endif -%}

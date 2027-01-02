@@ -269,13 +269,7 @@
   defer="defer"
 ></script>
 
-{%- if settings.ga_measurement_id != blank -%}
-  <script
-    src="{{ 'ossion-analytics.js' | asset_url }}"
-    data-measurement-id="{{ settings.ga_measurement_id | strip | escape }}"
-    defer="defer"
-  ></script>
-{%- endif -%}
+{%- render 'ossion-analytics', measurement_id: settings.ga_measurement_id, load_tag: settings.ga_load_tag -%}
 
 <script>
   const Theme = {

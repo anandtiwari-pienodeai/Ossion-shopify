@@ -2163,6 +2163,14 @@
         "label": "t:google_analytics.measurement_id",
         "info": "t:google_analytics.measurement_id_info",
         "placeholder": "G-XXXXXXXXXX"
+      },
+      {
+        "type": "checkbox",
+        "id": "ga_load_tag",
+        "label": "t:google_analytics.load_tag",
+        "info": "t:google_analytics.load_tag_info",
+        "default": true,
+        "visible_if": "{{ settings.ga_measurement_id != blank }}"
       }
     ]
   },
