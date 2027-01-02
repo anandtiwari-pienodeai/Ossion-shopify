@@ -19,6 +19,12 @@
         "banner_height_mobile": 220
       }
     },
+    "collection_heading": {
+      "type": "ossian-collection-text",
+      "settings": {
+        "content": "heading"
+      }
+    },
     "collection_tabs": {
       "type": "ossian-collection-tabs",
       "blocks": {
@@ -135,6 +141,12 @@
         "padding-block-end": 40
       }
     },
+    "collection_description": {
+      "type": "ossian-collection-text",
+      "settings": {
+        "content": "text"
+      }
+    },
     "marine_banner": {
       "type": "ossian-marine-banner",
       "settings": {
@@ -224,8 +236,10 @@
   },
   "order": [
     "collection_hero",
+    "collection_heading",
     "collection_tabs",
     "main",
+    "collection_description",
     "marine_banner",
     "explore_category"
   ]

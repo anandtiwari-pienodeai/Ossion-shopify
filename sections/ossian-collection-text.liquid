@@ -1,0 +1,104 @@
+{%- comment -%}
+  Section contract.
+  Shows the collection's own title (the page's only H1) and/or its description, both edited on the collection
+  in Shopify admin. Used twice in templates/collection.json: the title above the products, the text below them.
+  The text is left out on page 2 and later, so the same copy is not repeated across pages.
+  @example
+  <!-- Add "Collection title and text" to a collection template and choose what it shows -->
+{%- endcomment -%}
+
+{%- liquid
+  assign show_heading = false
+  assign show_text = false
+  if section.settings.content != 'text' and collection.title != blank
+    assign show_heading = true
+  endif
+  if section.settings.content != 'heading' and collection.description != blank and current_page == 1
+    assign show_text = true
+  endif
+-%}
+
+{%- if show_heading or show_text -%}
+  <div class="collection-text page-width">
+    {%- if show_heading -%}
+      <h1 class="collection-text__heading">{{ collection.title | escape }}</h1>
+    {%- endif -%}
+    {%- if show_text -%}
+      <div class="collection-text__body rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .collection-text {
+    padding-block: 24px;
+    padding-inline: 16px;
+  }
+
+  .collection-text__heading {
+    margin: 0;
+    color: var(--color-foreground-heading, var(--color-foreground));
+    font-family: var(--font-heading--family, sans-serif);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .collection-text__body {
+    max-width: 860px;
+    margin-inline: auto;
+    color: var(--color-foreground);
+    font-family: var(--font-body--family, sans-serif);
+    line-height: 1.7;
+  }
+
+  .collection-text__heading + .collection-text__body {
+    margin-block-start: 16px;
+  }
+
+  .collection-text__body h2 {
+    margin-block: 24px 8px;
+    color: var(--color-foreground-heading, var(--color-foreground));
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .collection-text__body > :first-child {
+    margin-block-start: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:collection_text.name",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:collection_text.intro"
+    },
+    {
+      "type": "select",
+      "id": "content",
+      "label": "t:collection_text.content",
+      "options": [
+        { "value": "both", "label": "t:collection_text.content_both" },
+        { "value": "heading", "label": "t:collection_text.content_heading" },
+        { "value": "text", "label": "t:collection_text.content_text" }
+      ],
+      "default": "both"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:collection_text.name"
+    }
+  ]
+}
+{% endschema %}

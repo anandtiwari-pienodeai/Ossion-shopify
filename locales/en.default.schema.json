@@ -856,6 +856,14 @@
     "picks_heading": "Popular picks heading",
     "picks_count": "Number of picks"
   },
+  "collection_text": {
+    "name": "Collection title and text",
+    "intro": "Shows the title and description set on each collection in Products > Collections.",
+    "content": "Show",
+    "content_both": "Title and description",
+    "content_heading": "Title only",
+    "content_text": "Description only"
+  },
   "google_analytics": {
     "name": "Google Analytics",
     "intro": "Tracks page views, product views, cart changes, and quiz, salon enquiry, sign-up, contact and share actions. Checkout and purchases need a custom pixel in Settings > Customer events.",
